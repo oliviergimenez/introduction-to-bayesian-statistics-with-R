@@ -2,7 +2,7 @@
 title: "Introduction to Bayesian Statistics with R"
 subtitle: "using NIMBLE and brms"
 author: "Olivier Gimenez"
-date: "2026-03-08"
+date: "2026-04-02"
 knit: "bookdown::render_book"
 site: bookdown::bookdown_site
 output:
@@ -15,8 +15,8 @@ output:
     toc: true
     number_sections: true
     keep_tex: false
-#documentclass: book
-documentclass: krantz
+documentclass: book
+#documentclass: krantz
 bibliography: [book.bib]
 biblio-style: apalike
 link-citations: true
