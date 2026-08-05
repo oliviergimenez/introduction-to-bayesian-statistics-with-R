@@ -81,7 +81,7 @@
 <li><a class="active" href="software.html"><span class="header-section-number">3</span> Practical implementation</a></li>
 <li><a class="" href="prior.html"><span class="header-section-number">4</span> Prior distributions</a></li>
 <li><a class="" href="lms.html"><span class="header-section-number">5</span> Regression</a></li>
-<li><a class="" href="glms.html"><span class="header-section-number">6</span> Generalized linear models, and generalized linear mixed models</a></li>
+<li><a class="" href="glms.html"><span class="header-section-number">6</span> Generalized linear (mixed) models</a></li>
 <li><a class="" href="conclusions.html">Conclusions</a></li>
 <li><a class="" href="r%C3%A9f%C3%A9rences.html">Références</a></li>
 </ul>
@@ -188,7 +188,7 @@
 <span>                          data <span class="op">=</span> <span class="va">dat</span>, <span class="co"># data</span></span>
 <span>                          inits <span class="op">=</span> <span class="va">inits</span>, <span class="co"># initial values</span></span>
 <span>                          monitors <span class="op">=</span> <span class="va">par</span>, <span class="co"># parameters to monitor</span></span>
-<span>                          niter <span class="op">=</span> <span class="va">n.iter</span>, <span class="co"># total number of iterations</span></span>
+<span>                          niter <span class="op">=</span> <span class="va">n.iter</span>, <span class="co"># total iterations</span></span>
 <span>                          nburnin <span class="op">=</span> <span class="va">n.burnin</span>, <span class="co"># burn-in iterations</span></span>
 <span>                          nchains <span class="op">=</span> <span class="va">n.chains</span><span class="op">)</span> <span class="co"># number of chains</span></span>
 <span><span class="co">#&gt; |-------------|-------------|-------------|-------------|</span></span>
@@ -351,7 +351,7 @@ Figure 3.5: Histogram of the posterior distribution of life expectancy.
 <span><span class="fu"><a href="https://rdrr.io/pkg/MCMCvis/man/MCMCsummary.html">MCMCsummary</a></span><span class="op">(</span>object <span class="op">=</span> <span class="va">mcmc.output</span>, round <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/MCMCvis/man/MCMCplot.html">MCMCplot</a></span><span class="op">(</span>object <span class="op">=</span> <span class="va">mcmc.output</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/MCMCvis/man/MCMCtrace.html">MCMCtrace</a></span><span class="op">(</span>object <span class="op">=</span> <span class="va">mcmc.output</span>, pdf <span class="op">=</span> <span class="cn">FALSE</span>, ind <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p>In this section, we introduced the bare minimum to get started with <code>NIMBLE</code>. But <code>NIMBLE</code> is much more than a simple MCMC engine: it is a programming environment that gives you full control over model construction and parameter estimation. You can write your own functions and distributions, choose MCMC methods yourself, or even code your own algorithms. See the manual <a href="https://r-nimble.org/html_manual/cha-welcome-nimble.html" class="uri">https://r-nimble.org/html_manual/cha-welcome-nimble.html</a> for more details.</p>
+<p>In this section, we introduced the bare minimum to get started with <code>NIMBLE</code>. But <code>NIMBLE</code> is much more than a simple MCMC engine: it is a programming environment that gives you full control over model construction and parameter estimation. You can write your own functions and distributions, choose MCMC methods yourself, or even code your own algorithms. See the manual <a href="https://r-nimble.org/manual/cha-welcome-nimble.html" class="uri">https://r-nimble.org/manual/cha-welcome-nimble.html</a> for more details.</p>
 </div>
 <div id="brms" class="section level2" number="3.3">
 <h2>
@@ -367,8 +367,8 @@ Figure 3.5: Histogram of the posterior distribution of life expectancy.
 <p>The likelihood is binomial in our running example. In <code>brms</code>, we can express this simply:</p>
 <div class="sourceCode" id="cb49"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">bayes.brms</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brm.html">brm</a></span><span class="op">(</span></span>
-<span>  <span class="va">y</span> <span class="op">|</span> <span class="fu">trials</span><span class="op">(</span><span class="va">n</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, <span class="co"># the number of successes is a function of an intercept</span></span>
-<span>  family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/family.html">binomial</a></span><span class="op">(</span><span class="st">"logit"</span><span class="op">)</span>, <span class="co"># binomial family with logit link function</span></span>
+<span>  <span class="va">y</span> <span class="op">|</span> <span class="fu">trials</span><span class="op">(</span><span class="va">n</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, <span class="co"># number of successes is fn of an intercept</span></span>
+<span>  family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/family.html">binomial</a></span><span class="op">(</span><span class="st">"logit"</span><span class="op">)</span>, <span class="co"># binomial family w logit link fn</span></span>
 <span>  data <span class="op">=</span> <span class="va">dat</span>, <span class="co"># data used</span></span>
 <span>  chains <span class="op">=</span> <span class="fl">3</span>, <span class="co"># number of MCMC chains</span></span>
 <span>  iter <span class="op">=</span> <span class="fl">2000</span>, <span class="co"># total number of iterations per chain</span></span>
@@ -551,11 +551,11 @@ Figure 3.8: Histogram of the posterior distribution of life expectancy. The x-ax
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>Introduction to Bayesian Statistics with R</strong> using NIMBLE and brms" was written by Olivier Gimenez. Last updated 2026-08-05.</p>
+    <p>"<strong>Introduction to Bayesian Statistics with R</strong>: using NIMBLE and brms" was written by Olivier Gimenez. It was last built on 2026-08-05.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">
-    <p>This book was built with the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
   </div>
 
 </div></div>

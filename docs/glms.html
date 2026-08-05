@@ -4,16 +4,16 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Chapter 6 Generalized linear models, and generalized linear mixed models | Introduction to Bayesian Statistics with R</title>
+<title>Chapter 6 Generalized linear (mixed) models | Introduction to Bayesian Statistics with R</title>
 <meta name="author" content="Olivier Gimenez">
 <meta name="description" content="6.1 Introduction This chapter presents the application of Bayesian statistics to extensions of the linear model seen in the previous chapter: generalized linear models (GLMs) and generalized...">
 <meta name="generator" content="bookdown 0.43 with bs4_book()">
-<meta property="og:title" content="Chapter 6 Generalized linear models, and generalized linear mixed models | Introduction to Bayesian Statistics with R">
+<meta property="og:title" content="Chapter 6 Generalized linear (mixed) models | Introduction to Bayesian Statistics with R">
 <meta property="og:type" content="book">
 <meta property="og:url" content="https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/glms.html">
 <meta property="og:description" content="6.1 Introduction This chapter presents the application of Bayesian statistics to extensions of the linear model seen in the previous chapter: generalized linear models (GLMs) and generalized...">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Chapter 6 Generalized linear models, and generalized linear mixed models | Introduction to Bayesian Statistics with R">
+<meta name="twitter:title" content="Chapter 6 Generalized linear (mixed) models | Introduction to Bayesian Statistics with R">
 <meta name="twitter:description" content="6.1 Introduction This chapter presents the application of Bayesian statistics to extensions of the linear model seen in the previous chapter: generalized linear models (GLMs) and generalized...">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -81,7 +81,7 @@
 <li><a class="" href="software.html"><span class="header-section-number">3</span> Practical implementation</a></li>
 <li><a class="" href="prior.html"><span class="header-section-number">4</span> Prior distributions</a></li>
 <li><a class="" href="lms.html"><span class="header-section-number">5</span> Regression</a></li>
-<li><a class="active" href="glms.html"><span class="header-section-number">6</span> Generalized linear models, and generalized linear mixed models</a></li>
+<li><a class="active" href="glms.html"><span class="header-section-number">6</span> Generalized linear (mixed) models</a></li>
 <li><a class="" href="conclusions.html">Conclusions</a></li>
 <li><a class="" href="r%C3%A9f%C3%A9rences.html">Références</a></li>
 </ul>
@@ -93,7 +93,7 @@
 </div>
   </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="glms" class="section level1" number="6">
 <h1>
-<span class="header-section-number">6</span> Generalized linear models, and generalized linear mixed models<a class="anchor" aria-label="anchor" href="#glms"><i class="fas fa-link"></i></a>
+<span class="header-section-number">6</span> Generalized linear (mixed) models<a class="anchor" aria-label="anchor" href="#glms"><i class="fas fa-link"></i></a>
 </h1>
 <div id="introduction-6" class="section level2" number="6.1">
 <h2>
@@ -188,19 +188,24 @@ Figure 6.4: Diagram of the coypu data under a sampling protocol with 10 points i
 <div class="sourceCode" id="cb101"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">123</span><span class="op">)</span> <span class="co"># for reproducibility</span></span>
 <span><span class="va">transects</span> <span class="op">&lt;-</span> <span class="fl">10</span> <span class="co"># total number of transects</span></span>
-<span><span class="va">nb_points</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">10</span>, <span class="fl">10</span>, <span class="fl">3</span>, <span class="fl">2</span>, <span class="fl">10</span>, <span class="fl">10</span>, <span class="fl">3</span>, <span class="fl">10</span>, <span class="fl">10</span><span class="op">)</span> <span class="co"># number of points per transect</span></span>
+<span><span class="va">nb_points</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">10</span>, <span class="fl">10</span>, <span class="fl">3</span>, <span class="fl">2</span>, </span>
+<span>               <span class="fl">10</span>, <span class="fl">10</span>, <span class="fl">3</span>, <span class="fl">10</span>, <span class="fl">10</span><span class="op">)</span> <span class="co"># number of points per transect</span></span>
 <span><span class="va">data</span> <span class="op">&lt;-</span> <span class="cn">NULL</span> <span class="co"># object that will store the simulated data</span></span>
 <span><span class="kw">for</span> <span class="op">(</span><span class="va">tr</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="va">transects</span><span class="op">)</span><span class="op">{</span></span>
 <span>  <span class="va">ref</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">.3</span><span class="op">)</span> <span class="co"># transect random effect (N(0, 0.3^2))</span></span>
 <span>  <span class="co"># temperature simulated along the transect:</span></span>
-<span>  <span class="co"># random starting point between 18 and 22 °C, then a slight slope per segment</span></span>
+<span>  <span class="co"># random starting point between 18 and 22 °C, </span></span>
+<span>  <span class="co"># then a slight slope per segment</span></span>
 <span>  <span class="va">t</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">18</span>, <span class="fl">22</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">0.2</span>, <span class="fl">0.2</span><span class="op">)</span> <span class="op">*</span> <span class="fl">1</span><span class="op">:</span><span class="fl">10</span></span>
-<span>  <span class="co"># expected intensity (log scale): linear relationship with temperature</span></span>
+<span>  <span class="co"># expected intensity (log scale): </span></span>
+<span>  <span class="co"># linear relationship with temperature</span></span>
 <span>  <span class="va">ans</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">ref</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">*</span> <span class="va">t</span><span class="op">)</span></span>
 <span>  <span class="co"># Poisson counts of coypu at each point</span></span>
 <span>  <span class="va">an</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Poisson.html">rpois</a></span><span class="op">(</span><span class="va">nb_points</span><span class="op">[</span><span class="va">tr</span><span class="op">]</span>, <span class="va">ans</span><span class="op">)</span></span>
 <span>  <span class="co"># stack the points from the current transect</span></span>
-<span>  <span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span><span class="va">data</span>, <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="va">tr</span>, <span class="va">nb_points</span><span class="op">[</span><span class="va">tr</span><span class="op">]</span><span class="op">)</span>, <span class="va">t</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="va">nb_points</span><span class="op">[</span><span class="va">tr</span><span class="op">]</span><span class="op">]</span>, <span class="va">an</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span><span class="va">data</span>, </span>
+<span>                <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="va">tr</span>, <span class="va">nb_points</span><span class="op">[</span><span class="va">tr</span><span class="op">]</span><span class="op">)</span>, </span>
+<span>                      <span class="va">t</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="va">nb_points</span><span class="op">[</span><span class="va">tr</span><span class="op">]</span><span class="op">]</span>, <span class="va">an</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span><span class="co"># put everything into a data.frame</span></span>
 <span><span class="va">sim_simple</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
@@ -245,8 +250,9 @@ Figure 6.5: Relationship between the number of coypu and temperature by transect
 <span></span>
 <span><span class="co"># complete pooling model</span></span>
 <span><span class="va">fit_complete</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brm.html">brm</a></span><span class="op">(</span><span class="va">Ragondins</span> <span class="op">~</span> <span class="va">Temp</span>,</span>
-<span>                    data <span class="op">=</span> <span class="va">sim_simple</span>,              <span class="co"># simulated data</span></span>
-<span>                    family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/family.html">poisson</a></span><span class="op">(</span><span class="st">"log"</span><span class="op">)</span><span class="op">)</span>         <span class="co"># Poisson distribution, log link</span></span></code></pre></div>
+<span>                    data <span class="op">=</span> <span class="va">sim_simple</span>, <span class="co"># simulated data</span></span>
+<span>                    family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/family.html">poisson</a></span><span class="op">(</span><span class="st">"log"</span><span class="op">)</span><span class="op">)</span> <span class="co"># Poisson distribution, </span></span>
+<span>                                             <span class="co"># log link</span></span></code></pre></div>
 <p>The results are:</p>
 <div class="sourceCode" id="cb103"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fit_complete</span><span class="op">)</span></span>
@@ -315,7 +321,8 @@ Figure 6.6: Model-check for the complete pooling model. The x-axis shows possibl
 <span><span class="va">coefs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/nlme/man/fixed.effects.html">fixef</a></span><span class="op">(</span><span class="va">fit_nopool</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># effects associated with the other transects</span></span>
-<span><span class="va">coefs_transects</span> <span class="op">&lt;-</span> <span class="va">coefs</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grep</a></span><span class="op">(</span><span class="st">"as.factor"</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">coefs</span><span class="op">)</span><span class="op">)</span>, <span class="st">"Estimate"</span><span class="op">]</span></span>
+<span><span class="va">coefs_transects</span> <span class="op">&lt;-</span> <span class="va">coefs</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grep</a></span><span class="op">(</span><span class="st">"as.factor"</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">coefs</span><span class="op">)</span><span class="op">)</span>, </span>
+<span>                         <span class="st">"Estimate"</span><span class="op">]</span></span>
 <span></span>
 <span><span class="co"># compute intercepts by transect (on the log scale)</span></span>
 <span><span class="va">intercepts_log</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
@@ -386,7 +393,8 @@ Figure 6.8: Comparison between complete pooling (black) and no pooling (red) mod
 <p>We first fit the partial pooling GLMM with <code>brms</code>:</p>
 <div class="sourceCode" id="cb107"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># partial pooling model (transect random intercept)</span></span>
-<span><span class="va">fit_partial</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brm.html">brm</a></span><span class="op">(</span><span class="va">Ragondins</span> <span class="op">~</span> <span class="va">Temp</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">|</span> <span class="va">Transect</span><span class="op">)</span>, <span class="co"># count ~ temperature with a transect random intercept</span></span>
+<span><span class="co"># count ~ temperature with a transect random intercept</span></span>
+<span><span class="va">fit_partial</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brm.html">brm</a></span><span class="op">(</span><span class="va">Ragondins</span> <span class="op">~</span> <span class="va">Temp</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">|</span> <span class="va">Transect</span><span class="op">)</span>, </span>
 <span>                   data <span class="op">=</span> <span class="va">sim_simple</span>,</span>
 <span>                   family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/family.html">poisson</a></span><span class="op">(</span><span class="st">"log"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>In this syntax, the random intercept is specified as <code>(1 | Transect)</code>, where <code>1</code> means we are modelling the intercept, and <code>|</code> indicates “one intercept per transect”. If we wanted to include a random slope as well, we would write <code>(1 + Temp | Transect)</code>.</p>
@@ -525,18 +533,19 @@ Figure 6.13: Posterior distribution of the temperature effect (original scale). 
 <div class="sourceCode" id="cb115"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/nimble/man/nimbleCode.html">nimbleCode</a></span><span class="op">(</span><span class="op">{</span></span>
 <span>  <span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="va">n</span><span class="op">)</span><span class="op">{</span></span>
-<span>    <span class="va">count</span><span class="op">[</span><span class="va">i</span><span class="op">]</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/stats/Poisson.html">dpois</a></span><span class="op">(</span><span class="va">theta</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span>                <span class="co"># Poisson likelihood</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">theta</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">intercept</span><span class="op">[</span><span class="va">transect</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">]</span> <span class="op">+</span> <span class="co"># random intercept by transect</span></span>
-<span>                     <span class="va">beta1</span> <span class="op">*</span> <span class="va">x</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>             <span class="co"># temperature effect</span></span>
+<span>    <span class="va">count</span><span class="op">[</span><span class="va">i</span><span class="op">]</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/stats/Poisson.html">dpois</a></span><span class="op">(</span><span class="va">theta</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span> <span class="co"># Poisson likelihood</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">theta</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">intercept</span><span class="op">[</span><span class="va">transect</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">]</span> <span class="op">+</span> <span class="co"># random intercept</span></span>
+<span>                     <span class="va">beta1</span> <span class="op">*</span> <span class="va">x</span><span class="op">[</span><span class="va">i</span><span class="op">]</span> <span class="co"># temperature effect</span></span>
 <span>  <span class="op">}</span></span>
 <span></span>
 <span>  <span class="kw">for</span> <span class="op">(</span><span class="va">j</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="va">nbtransects</span><span class="op">)</span><span class="op">{</span></span>
-<span>    <span class="va">intercept</span><span class="op">[</span><span class="va">j</span><span class="op">]</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">dnorm</a></span><span class="op">(</span><span class="va">beta0</span>, sd <span class="op">=</span> <span class="va">sigma</span><span class="op">)</span>   <span class="co"># intercepts ~ Normal(beta0, sigma)</span></span>
+<span>    <span class="co"># intercepts ~ Normal(beta0, sigma)</span></span>
+<span>    <span class="va">intercept</span><span class="op">[</span><span class="va">j</span><span class="op">]</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">dnorm</a></span><span class="op">(</span><span class="va">beta0</span>, sd <span class="op">=</span> <span class="va">sigma</span><span class="op">)</span>   </span>
 <span>  <span class="op">}</span></span>
 <span></span>
-<span>  <span class="va">beta0</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">dnorm</a></span><span class="op">(</span><span class="fl">0</span>, sd <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span>                  <span class="co"># prior for the mean intercept</span></span>
-<span>  <span class="va">sigma</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html">dexp</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>                             <span class="co"># prior for the random-effect SD</span></span>
-<span>  <span class="va">beta1</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">dnorm</a></span><span class="op">(</span><span class="fl">0</span>, sd <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span>                  <span class="co"># prior for the slope</span></span>
+<span>  <span class="va">beta0</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">dnorm</a></span><span class="op">(</span><span class="fl">0</span>, sd <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span> <span class="co"># prior for the mean intercept</span></span>
+<span>  <span class="va">sigma</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html">dexp</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span> <span class="co"># prior for the random-effect SD</span></span>
+<span>  <span class="va">beta1</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">dnorm</a></span><span class="op">(</span><span class="fl">0</span>, sd <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span> <span class="co"># prior for the slope</span></span>
 <span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
 <p>Let us comment briefly on this code. In the loop <code>for (i in 1:n)</code>, we define a Poisson likelihood for each observation, <code>count[i] ~ dpois(theta[i])</code>. The intensity <code>theta[i]</code> (the expected number of coypus) depends on two components: <code>intercept[transect[i]]</code> is the intercept specific to the transect to which observation <span class="math inline">\(i\)</span> belongs, and <code>beta1 * x[i]</code> is the linear temperature effect.</p>
 <p>The term <code>intercept[transect[i]]</code> illustrates <strong>nested indexing</strong>: for each observation <span class="math inline">\(i\)</span>, we retrieve the appropriate intercept from a vector of transect-specific intercepts (<code>intercept[j]</code>) using the index <code>transect[i]</code>. The vector <code>transect</code> contains, for each observation <span class="math inline">\(i\)</span>, the identifier of the transect it belongs to. For example, if observation 5 belongs to transect 3, then <code>transect[5] = 3</code> and we use <code>intercept[3]</code>. This avoids writing a double loop over transects: each observation dynamically picks the intercept that corresponds to its group.</p>
@@ -544,14 +553,14 @@ Figure 6.13: Posterior distribution of the temperature effect (original scale). 
 <p>We read constants and data:</p>
 <div class="sourceCode" id="cb116"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">my.constants</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
-<span>  n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">sim_simple</span><span class="op">)</span>,       <span class="co"># number of observations</span></span>
-<span>  nbtransects <span class="op">=</span> <span class="va">transects</span>     <span class="co"># number of transects</span></span>
+<span>  n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">sim_simple</span><span class="op">)</span>, <span class="co"># number of observations</span></span>
+<span>  nbtransects <span class="op">=</span> <span class="va">transects</span> <span class="co"># number of transects</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">my.data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
-<span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">as.vector</a></span><span class="op">(</span><span class="va">sim_simple</span><span class="op">$</span><span class="va">Temp</span><span class="op">)</span>,               <span class="co"># standardised covariate</span></span>
-<span>  count <span class="op">=</span> <span class="va">sim_simple</span><span class="op">$</span><span class="va">Ragondins</span>,                 <span class="co"># counts</span></span>
-<span>  transect <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">sim_simple</span><span class="op">$</span><span class="va">Transect</span><span class="op">)</span>    <span class="co"># transect ID</span></span>
+<span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">as.vector</a></span><span class="op">(</span><span class="va">sim_simple</span><span class="op">$</span><span class="va">Temp</span><span class="op">)</span>, <span class="co"># standardised covariate</span></span>
+<span>  count <span class="op">=</span> <span class="va">sim_simple</span><span class="op">$</span><span class="va">Ragondins</span>, <span class="co"># counts</span></span>
+<span>  transect <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">sim_simple</span><span class="op">$</span><span class="va">Transect</span><span class="op">)</span> <span class="co"># transect ID</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>We specify initial values for two MCMC chains:</p>
 <div class="sourceCode" id="cb117"><pre class="downlit sourceCode r">
@@ -573,9 +582,9 @@ Figure 6.13: Posterior distribution of the temperature effect (original scale). 
 <p>We also specify parameters to monitor and MCMC settings:</p>
 <div class="sourceCode" id="cb118"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">parameters.to.save</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"beta1"</span>, <span class="st">"beta0"</span>, <span class="st">"sigma"</span><span class="op">)</span></span>
-<span><span class="va">n.iter</span>   <span class="op">&lt;-</span> <span class="fl">5000</span>   <span class="co"># total iterations</span></span>
-<span><span class="va">n.burnin</span> <span class="op">&lt;-</span> <span class="fl">1000</span>   <span class="co"># burn-in</span></span>
-<span><span class="va">n.chains</span> <span class="op">&lt;-</span> <span class="fl">2</span>      <span class="co"># number of chains</span></span></code></pre></div>
+<span><span class="va">n.iter</span>   <span class="op">&lt;-</span> <span class="fl">5000</span> <span class="co"># total iterations</span></span>
+<span><span class="va">n.burnin</span> <span class="op">&lt;-</span> <span class="fl">1000</span> <span class="co"># burn-in</span></span>
+<span><span class="va">n.chains</span> <span class="op">&lt;-</span> <span class="fl">2</span> <span class="co"># number of chains</span></span></code></pre></div>
 <p>Finally, we run <code>NIMBLE</code>:</p>
 <div class="sourceCode" id="cb119"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mcmc.output</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/nimble/man/nimbleMCMC.html">nimbleMCMC</a></span><span class="op">(</span></span>
@@ -609,16 +618,16 @@ Figure 6.13: Posterior distribution of the temperature effect (original scale). 
 <span><span class="va">samples</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span><span class="va">mcmc.output</span><span class="op">$</span><span class="va">chain1</span>, <span class="va">mcmc.output</span><span class="op">$</span><span class="va">chain2</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># posterior draws for coefficients (standardised scale)</span></span>
-<span><span class="va">sbzero</span> <span class="op">&lt;-</span> <span class="va">samples</span><span class="op">[</span>, <span class="st">"beta0"</span><span class="op">]</span>  <span class="co"># beta0 (standardised)</span></span>
-<span><span class="va">sbun</span>   <span class="op">&lt;-</span> <span class="va">samples</span><span class="op">[</span>, <span class="st">"beta1"</span><span class="op">]</span>  <span class="co"># beta1 (standardised)</span></span>
+<span><span class="va">sbzero</span> <span class="op">&lt;-</span> <span class="va">samples</span><span class="op">[</span>, <span class="st">"beta0"</span><span class="op">]</span> <span class="co"># beta0 (standardised)</span></span>
+<span><span class="va">sbun</span>   <span class="op">&lt;-</span> <span class="va">samples</span><span class="op">[</span>, <span class="st">"beta1"</span><span class="op">]</span> <span class="co"># beta1 (standardised)</span></span>
 <span></span>
 <span><span class="co"># mean and SD of temperature</span></span>
 <span><span class="va">mu</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html">attr</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/scale.html">scale</a></span><span class="op">(</span><span class="va">sim_simple</span><span class="op">$</span><span class="va">Temperature</span><span class="op">)</span>, <span class="st">"scaled:center"</span><span class="op">)</span></span>
 <span><span class="va">sg</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html">attr</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/scale.html">scale</a></span><span class="op">(</span><span class="va">sim_simple</span><span class="op">$</span><span class="va">Temperature</span><span class="op">)</span>, <span class="st">"scaled:scale"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># convert to original scale</span></span>
-<span><span class="va">bun</span>   <span class="op">&lt;-</span> <span class="va">sbun</span> <span class="op">/</span> <span class="va">sg</span>                 <span class="co"># beta1 (original scale)</span></span>
-<span><span class="va">bzero</span> <span class="op">&lt;-</span> <span class="va">sbzero</span> <span class="op">-</span> <span class="va">sbun</span> <span class="op">*</span> <span class="va">mu</span> <span class="op">/</span> <span class="va">sg</span>   <span class="co"># beta0 (original scale)</span></span></code></pre></div>
+<span><span class="va">bun</span>   <span class="op">&lt;-</span> <span class="va">sbun</span> <span class="op">/</span> <span class="va">sg</span> <span class="co"># beta1 (original scale)</span></span>
+<span><span class="va">bzero</span> <span class="op">&lt;-</span> <span class="va">sbzero</span> <span class="op">-</span> <span class="va">sbun</span> <span class="op">*</span> <span class="va">mu</span> <span class="op">/</span> <span class="va">sg</span> <span class="co"># beta0 (original scale)</span></span></code></pre></div>
 <p>We can then visualise coefficients on the original scale and compare to the simulation values (Figures <a href="glms.html#fig:hist-b0-original">6.14</a> and <a href="glms.html#fig:hist-b1-original">6.15</a>):</p>
 <div class="sourceCode" id="cb122"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">tibble</span><span class="op">(</span>b0 <span class="op">=</span> <span class="va">bzero</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
@@ -713,9 +722,9 @@ Figure 6.15: Posterior distribution of the temperature effect (original scale). 
 <p>Then we fit the GLMM (note that <code>brms</code> syntax is inspired by <code>lme4</code>):</p>
 <div class="sourceCode" id="cb127"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_lme4</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/lme4/man/glmer.html">glmer</a></span><span class="op">(</span></span>
-<span>  <span class="va">Ragondins</span> <span class="op">~</span> <span class="va">Temp</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">|</span> <span class="va">Transect</span><span class="op">)</span>,  <span class="co"># full formula</span></span>
-<span>  data   <span class="op">=</span> <span class="va">sim_simple</span>,               <span class="co"># simulated data set</span></span>
-<span>  family <span class="op">=</span> <span class="va">poisson</span>                   <span class="co"># Poisson family for counts</span></span>
+<span>  <span class="va">Ragondins</span> <span class="op">~</span> <span class="va">Temp</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">|</span> <span class="va">Transect</span><span class="op">)</span>, <span class="co"># full formula</span></span>
+<span>  data   <span class="op">=</span> <span class="va">sim_simple</span>, <span class="co"># simulated data set</span></span>
+<span>  family <span class="op">=</span> <span class="va">poisson</span> <span class="co"># Poisson family for counts</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>Results:</p>
 <div class="sourceCode" id="cb128"><pre class="downlit sourceCode r">
@@ -796,7 +805,7 @@ Figure 6.15: Posterior distribution of the temperature effect (original scale). 
 </div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
-<li><a class="nav-link" href="#glms"><span class="header-section-number">6</span> Generalized linear models, and generalized linear mixed models</a></li>
+<li><a class="nav-link" href="#glms"><span class="header-section-number">6</span> Generalized linear (mixed) models</a></li>
 <li><a class="nav-link" href="#introduction-6"><span class="header-section-number">6.1</span> Introduction</a></li>
 <li><a class="nav-link" href="#generalized-linear-models-glms"><span class="header-section-number">6.2</span> Generalized linear models (GLMs)</a></li>
 <li>
@@ -825,11 +834,11 @@ Figure 6.15: Posterior distribution of the temperature effect (original scale). 
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>Introduction to Bayesian Statistics with R</strong> using NIMBLE and brms" was written by Olivier Gimenez. Last updated 2026-08-05.</p>
+    <p>"<strong>Introduction to Bayesian Statistics with R</strong>: using NIMBLE and brms" was written by Olivier Gimenez. It was last built on 2026-08-05.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">
-    <p>This book was built with the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
   </div>
 
 </div></div>

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.26)  2 APR 2026 08:12
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.26)  5 AUG 2026 19:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -988,39 +988,30 @@ File: 02-mcmcmethods_files/figure-latex/posterior-numerique-plot-1.pdf Graphic f
 <use 02-mcmcmethods_files/figure-latex/posterior-numerique-plot-1.pdf>
 File: 02-mcmcmethods_files/figure-latex/posterior-comparaison-1.pdf Graphic file (type pdf)
 <use 02-mcmcmethods_files/figure-latex/posterior-comparaison-1.pdf>
-[24] [25] [26] [27] [28] [29] [30]
+[24] [25] [26] [27] [28] [29] [30] [31]
 File: 02-mcmcmethods_files/figure-latex/traceplot-1.pdf Graphic file (type pdf)
 <use 02-mcmcmethods_files/figure-latex/traceplot-1.pdf>
-[31] [32]
+[32]
 File: 02-mcmcmethods_files/figure-latex/traceplot2-1.pdf Graphic file (type pdf)
 <use 02-mcmcmethods_files/figure-latex/traceplot2-1.pdf>
 [33]
 File: 02-mcmcmethods_files/figure-latex/traceplot3-1.pdf Graphic file (type pdf)
 <use 02-mcmcmethods_files/figure-latex/traceplot3-1.pdf>
-
-Underfull \vbox (badness 3108) has occurred while \output is active []
-
 [34]
 File: 02-mcmcmethods_files/figure-latex/burnin-1.pdf Graphic file (type pdf)
 <use 02-mcmcmethods_files/figure-latex/burnin-1.pdf>
 [35]
 File: 02-mcmcmethods_files/figure-latex/bgr-1.pdf Graphic file (type pdf)
 <use 02-mcmcmethods_files/figure-latex/bgr-1.pdf>
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
 [36]
 File: 02-mcmcmethods_files/figure-latex/trace-away-1.pdf Graphic file (type pdf)
 <use 02-mcmcmethods_files/figure-latex/trace-away-1.pdf>
 File: 02-mcmcmethods_files/figure-latex/acf-1.pdf Graphic file (type pdf)
 <use 02-mcmcmethods_files/figure-latex/acf-1.pdf>
-[37] [38]
-Underfull \vbox (badness 1490) has occurred while \output is active []
-
-[39] [40]
+[37] [38] [39] [40]
 Chapter 3.
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <14.4> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 1090.
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 1118.
 [41
 
 ] [42] [43] [44] [45]
@@ -1061,21 +1052,24 @@ Missing character: There is no ≈ (U+2248) in font [lmmono10-italic]:!
 [66]
 File: 04-priors_files/figure-latex/prior-normal-viz-1.pdf Graphic file (type pdf)
 <use 04-priors_files/figure-latex/prior-normal-viz-1.pdf>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
 [67]
 File: 04-priors_files/figure-latex/prior-combined-ggplot-1.pdf Graphic file (type pdf)
 <use 04-priors_files/figure-latex/prior-combined-ggplot-1.pdf>
 [68] [69]
-Overfull \hbox (19.07045pt too wide) in paragraph at lines 2086--2086
+Overfull \hbox (19.07045pt too wide) in paragraph at lines 2119--2119
 []|\TU/lmr/m/n/10 Informative|  
  []
 
 
-Overfull \hbox (18.24045pt too wide) in paragraph at lines 2088--2088
+Overfull \hbox (18.24045pt too wide) in paragraph at lines 2121--2121
 \TU/lmr/m/n/10 informative|  
  []
 
 
-Overfull \hbox (10.58046pt too wide) in paragraph at lines 2089--2089
+Overfull \hbox (10.58046pt too wide) in paragraph at lines 2122--2122
 []|\TU/lmr/m/n/10 Reference 
  []
 
@@ -1087,7 +1081,7 @@ Chapter 5.
 File: 05-regression_files/figure-latex/donnees-simulees-1.pdf Graphic file (type pdf)
 <use 05-regression_files/figure-latex/donnees-simulees-1.pdf>
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <12> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 2155.
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 2189.
 [73]
 File: 05-regression_files/figure-latex/fig-posterior-regression-1.pdf Graphic file (type pdf)
 <use 05-regression_files/figure-latex/fig-posterior-regression-1.pdf>
@@ -1117,184 +1111,97 @@ File: 05-regression_files/figure-latex/brms-fit-plot-1.pdf Graphic file (type pd
 [84]
 File: 05-regression_files/figure-latex/nimble-fit-plot-1.pdf Graphic file (type pdf)
 <use 05-regression_files/figure-latex/nimble-fit-plot-1.pdf>
+[85]
 File: 05-regression_files/figure-latex/ppcheck-brms-1.pdf Graphic file (type pdf)
 <use 05-regression_files/figure-latex/ppcheck-brms-1.pdf>
-[85] [86] [87]
+[86] [87] [88]
 File: 05-regression_files/figure-latex/ppcheck-nimble-1.pdf Graphic file (type pdf)
 <use 05-regression_files/figure-latex/ppcheck-nimble-1.pdf>
-[88] [89] [90] [91]
-Underfull \vbox (badness 10000) detected at line 2831
+[89] [90] [91] [92]
+Underfull \vbox (badness 10000) detected at line 2898
  []
 
 
-Underfull \vbox (badness 10000) detected at line 2831
+Underfull \vbox (badness 10000) detected at line 2898
  []
 
-[92] [93] [94
+[93] [94]
+Chapter 6.
+[95
 
 ]
-Chapter 6.
-[95]
 File: 06-glms_files/figure-latex/logit-link-1.pdf Graphic file (type pdf)
 <use 06-glms_files/figure-latex/logit-link-1.pdf>
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-
-Overfull \hbox (120.37343pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 96 \TU/lmr/m/sl/10 CHAPTER 6.  GENERALIZED LINEAR MODELS, AND GENERALIZED LINEAR MIXED MODELS
- []
-
 [96] [97]
 File: 06-glms_files/figure-latex/gelman-rule-1.pdf Graphic file (type pdf)
 <use 06-glms_files/figure-latex/gelman-rule-1.pdf>
-
-Overfull \hbox (120.37343pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 98 \TU/lmr/m/sl/10 CHAPTER 6.  GENERALIZED LINEAR MODELS, AND GENERALIZED LINEAR MIXED MODELS
- []
-
 [98]
 File: 06-glms_files/figure-latex/logit-vs-gaussian-1.pdf Graphic file (type pdf)
 <use 06-glms_files/figure-latex/logit-vs-gaussian-1.pdf>
 [99]
 File: 06-glms_files/figure-latex/protocole-1.pdf Graphic file (type pdf)
 <use 06-glms_files/figure-latex/protocole-1.pdf>
-
-Overfull \hbox (125.37343pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 100 \TU/lmr/m/sl/10 CHAPTER 6.  GENERALIZED LINEAR MODELS, AND GENERALIZED LINEAR MIXED MODELS
- []
-
 [100] [101]
 File: 06-glms_files/figure-latex/plotsimple-1.pdf Graphic file (type pdf)
 <use 06-glms_files/figure-latex/plotsimple-1.pdf>
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Overfull \hbox (125.37343pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 102 \TU/lmr/m/sl/10 CHAPTER 6.  GENERALIZED LINEAR MODELS, AND GENERALIZED LINEAR MIXED MODELS
- []
-
 [102] [103]
 File: 06-glms_files/figure-latex/ppcheck-complete-1.pdf Graphic file (type pdf)
 <use 06-glms_files/figure-latex/ppcheck-complete-1.pdf>
-
-Overfull \hbox (125.37343pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 104 \TU/lmr/m/sl/10 CHAPTER 6.  GENERALIZED LINEAR MODELS, AND GENERALIZED LINEAR MIXED MODELS
- []
-
 [104]
-Underfull \vbox (badness 10000) detected at line 3112
+Underfull \vbox (badness 10000) detected at line 3185
  []
 
 
-Underfull \vbox (badness 10000) detected at line 3112
+Underfull \vbox (badness 10000) detected at line 3185
  []
 
-[105]
-Overfull \hbox (125.37343pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 106 \TU/lmr/m/sl/10 CHAPTER 6.  GENERALIZED LINEAR MODELS, AND GENERALIZED LINEAR MIXED MODELS
- []
-
-[106]
+[105] [106]
 File: 06-glms_files/figure-latex/ppcheck-nopool-1.pdf Graphic file (type pdf)
 <use 06-glms_files/figure-latex/ppcheck-nopool-1.pdf>
 File: 06-glms_files/figure-latex/pooling-coypus-1.pdf Graphic file (type pdf)
 <use 06-glms_files/figure-latex/pooling-coypus-1.pdf>
-[107]
-Overfull \hbox (125.37343pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 108 \TU/lmr/m/sl/10 CHAPTER 6.  GENERALIZED LINEAR MODELS, AND GENERALIZED LINEAR MIXED MODELS
- []
-
-[108] [109]
+[107] [108] [109]
 File: 06-glms_files/figure-latex/model-diagnostics-1.pdf Graphic file (type pdf)
 <use 06-glms_files/figure-latex/model-diagnostics-1.pdf>
 File: 06-glms_files/figure-latex/partial-coypus-1.pdf Graphic file (type pdf)
 <use 06-glms_files/figure-latex/partial-coypus-1.pdf>
 File: 06-glms_files/figure-latex/ppcheck-partial-1.pdf Graphic file (type pdf)
 <use 06-glms_files/figure-latex/ppcheck-partial-1.pdf>
-
-Overfull \hbox (125.37343pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 110 \TU/lmr/m/sl/10 CHAPTER 6.  GENERALIZED LINEAR MODELS, AND GENERALIZED LINEAR MIXED MODELS
- []
-
-[110] [111]
-Overfull \hbox (125.37343pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 112 \TU/lmr/m/sl/10 CHAPTER 6.  GENERALIZED LINEAR MODELS, AND GENERALIZED LINEAR MIXED MODELS
- []
-
-[112] [113]
+[110] [111] [112] [113]
 File: 06-glms_files/figure-latex/hist-b0-original-brms-1.pdf Graphic file (type pdf)
 <use 06-glms_files/figure-latex/hist-b0-original-brms-1.pdf>
 File: 06-glms_files/figure-latex/hist-b1-original-brms-1.pdf Graphic file (type pdf)
 <use 06-glms_files/figure-latex/hist-b1-original-brms-1.pdf>
-
-Overfull \hbox (125.37343pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 114 \TU/lmr/m/sl/10 CHAPTER 6.  GENERALIZED LINEAR MODELS, AND GENERALIZED LINEAR MIXED MODELS
- []
-
-[114] [115]
-Overfull \hbox (125.37343pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 116 \TU/lmr/m/sl/10 CHAPTER 6.  GENERALIZED LINEAR MODELS, AND GENERALIZED LINEAR MIXED MODELS
- []
-
-[116] [117]
-Overfull \hbox (125.37343pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 118 \TU/lmr/m/sl/10 CHAPTER 6.  GENERALIZED LINEAR MODELS, AND GENERALIZED LINEAR MIXED MODELS
- []
-
-[118]
+[114] [115] [116] [117] [118]
 File: 06-glms_files/figure-latex/hist-b0-original-1.pdf Graphic file (type pdf)
 <use 06-glms_files/figure-latex/hist-b0-original-1.pdf>
 File: 06-glms_files/figure-latex/hist-b1-original-1.pdf Graphic file (type pdf)
 <use 06-glms_files/figure-latex/hist-b1-original-1.pdf>
 [119]
-Underfull \vbox (badness 10000) detected at line 3631
+Underfull \vbox (badness 10000) detected at line 3707
  []
 
 
-Underfull \vbox (badness 10000) detected at line 3631
- []
-
-
-Overfull \hbox (125.37343pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 120 \TU/lmr/m/sl/10 CHAPTER 6.  GENERALIZED LINEAR MODELS, AND GENERALIZED LINEAR MIXED MODELS
+Underfull \vbox (badness 10000) detected at line 3707
  []
 
 [120] [121]
 Underfull \vbox (badness 2644) has occurred while \output is active []
 
+[122] [123] [124
 
-Overfull \hbox (125.37343pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 122 \TU/lmr/m/sl/10 CHAPTER 6.  GENERALIZED LINEAR MODELS, AND GENERALIZED LINEAR MIXED MODELS
- []
-
-[122] [123]
-Overfull \hbox (125.37343pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 124 \TU/lmr/m/sl/10 CHAPTER 6.  GENERALIZED LINEAR MODELS, AND GENERALIZED LINEAR MIXED MODELS
- []
-
-[124
-
-] [125]
-Overfull \hbox (125.37343pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 126 \TU/lmr/m/sl/10 CHAPTER 6.  GENERALIZED LINEAR MODELS, AND GENERALIZED LINEAR MIXED MODELS
- []
-
-[126] [127]
-Overfull \hbox (125.37343pt too wide) has occurred while \output is active
-\TU/lmr/m/n/10 128 \TU/lmr/m/sl/10 CHAPTER 6.  GENERALIZED LINEAR MODELS, AND GENERALIZED LINEAR MIXED MODELS
- []
-
-[128
+] [125] [126] [127] [128
 
 ]
-Underfull \hbox (badness 1072) in paragraph at lines 3805--3806
+Underfull \hbox (badness 1072) in paragraph at lines 3881--3882
 []\TU/lmr/m/n/10 Gelman, Andrew, Aki Vehtari, Daniel Simpson, Charles C. Margossian,
  []
 
 
-Underfull \hbox (badness 2285) in paragraph at lines 3805--3806
+Underfull \hbox (badness 2285) in paragraph at lines 3881--3882
 \TU/lmr/m/n/10 Bob Carpenter, Yuling Yao, Lauren Kennedy, Jonah Gabry, Paul-
  []
 
@@ -1308,12 +1215,12 @@ LaTeX Warning: There were undefined references.
 
  ) 
 Here is how much of TeX's memory you used:
- 20134 strings out of 470147
- 390866 string characters out of 5475884
- 979228 words of memory out of 5000000
- 48406 multiletter control sequences out of 15000+600000
- 634252 words of font info for 103 fonts, out of 8000000 for 9000
+ 20125 strings out of 470147
+ 390638 string characters out of 5475884
+ 979177 words of memory out of 5000000
+ 48401 multiletter control sequences out of 15000+600000
+ 634236 words of font info for 101 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 90i,10n,114p,1482b,504s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,10n,114p,1482b,491s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on _main.pdf (129 pages).

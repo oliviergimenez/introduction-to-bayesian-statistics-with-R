@@ -32,13 +32,14 @@ Then we simulate $n = 100$ values $x_i$ of our explanatory variable from a norma
 ```{r}
 set.seed(666) # to make the simulation reproducible
 n <- 100 # number of observations
-x <- rnorm(n = n, mean = 0, sd = 1) # covariate x simulated from a standard normal distribution
+x <- rnorm(n = n, mean = 0, sd = 1) # covariate x simulated from 
+                                    # a standard normal distribution
 ```
 
 Finally, we simulate the values of the response variable by adding a normal error `epsilon` to the linear relationship `beta0 + beta1 * x` : 
 ```{r}
 epsilon <- rnorm(n, mean = 0, sd = sigma) # generate normal errors
-y <- beta0 + beta1 * x + epsilon # add errors to the linear relationship
+y <- beta0 + beta1 * x + epsilon # add errors to linear relationship
 data <- data.frame(y = y, x = x)
 ```
 
@@ -186,8 +187,8 @@ Let us specify these priors:
 ```{r}
 myprior <- c(
   prior(normal(0, 1.5), class = b), # prior on the coefficient of x
-  prior(normal(0, 1.5), class = Intercept), # prior on the intercept
-  prior(exponential(1), class = sigma) # prior on the standard deviation of the error
+  prior(normal(0, 1.5), class = Intercept), # prior on intercept
+  prior(exponential(1), class = sigma) # prior on the std dev of error
 )
 ```
 
@@ -229,7 +230,8 @@ model <- nimbleCode({
   sigma ~ dexp(1) # exponential prior on standard deviation
   # likelihood
   for(i in 1:n) {
-    y[i] ~ dnorm(beta0 + beta1 * x[i], sd = sigma) # equiv of yi = beta0 + beta1 * xi + epsiloni
+    # equiv of yi = beta0 + beta1 * xi + epsiloni
+    y[i] ~ dnorm(beta0 + beta1 * x[i], sd = sigma) 
   }
 })
 ```
@@ -239,9 +241,10 @@ In this code block, we start by specifying priors on the three model parameters:
 The next steps are to put the data into a list, specify initial values, and indicate the parameters for which we want output:  
 ```{r}
 dat <- list(x = x, y = y, n = n) # data
-inits <- list(list(beta0 = -0.5, beta1 = -0.5, sigma = 0.1), # inits chain 1
-              list(beta0 = 0, beta1 = 0, sigma = 1), # inits chain 2
-              list(beta0 = 0.5, beta1 = 0.5, sigma = 0.5)) # inits chain 3
+inits <- list(
+  list(beta0 = -0.5, beta1 = -0.5, sigma = 0.1), # inits chain 1
+  list(beta0 = 0, beta1 = 0, sigma = 1), # inits chain 2
+  list(beta0 = 0.5, beta1 = 0.5, sigma = 0.5)) # inits chain 3
 par <- c("beta0", "beta1", "sigma")
 ```
 
@@ -410,7 +413,9 @@ In the case of linear regression, the model rests on several assumptions. These 
 post <- as_draws_df(lm.brms)
 
 # create grid of x values
-grille_x <- tibble(x = seq(min(data$x), max(data$x), length.out = 100))
+grille_x <- tibble(x = seq(min(data$x), 
+                           max(data$x), 
+                           length.out = 100))
 
 # for each x, simulate y values
 pred <- post %>%
@@ -432,8 +437,15 @@ slope <- summary(lm.brms)$fixed[2,1]
 # dataviz
 ggplot(data, aes(x = x, y = y)) +
   geom_point(alpha = 0.6) +
-  geom_ribbon(data = pred, aes(x = x, ymin = lower, ymax = upper), fill = "blue", alpha = 0.2, inherit.aes = FALSE) +
-  geom_line(data = pred, aes(x = x, y = mean), color = "blue", size = 1.2) +
+  geom_ribbon(data = pred, 
+              aes(x = x, ymin = lower, ymax = upper), 
+              fill = "blue", 
+              alpha = 0.2, 
+              inherit.aes = FALSE) +
+  geom_line(data = pred, 
+            aes(x = x, y = mean), 
+            color = "blue", 
+            size = 1.2) +
   labs(x = "x", y = "y") +
   coord_cartesian(xlim = range(grille_x$x)) +
   theme_minimal()
@@ -444,7 +456,9 @@ With `NIMBLE`, this is Figure \@ref(fig:nimble-fit-plot):
 x <- data$x
 y <- data$y
 
-posterior <- rbind(lm.nimble$chain1, lm.nimble$chain2, lm.nimble$chain3)
+posterior <- rbind(lm.nimble$chain1, 
+                   lm.nimble$chain2, 
+                   lm.nimble$chain3)
 beta0 <- posterior[,'beta0']
 beta1 <- posterior[,'beta1']
 
@@ -463,8 +477,14 @@ true_df <- tibble(x = x_seq, y_true = 0.1 + 1 * x_seq)
 
 ggplot() +
   geom_point(data = data, aes(x = x, y = y), alpha = 0.6) +
-  geom_ribbon(data = pred_df, aes(x = x, ymin = y_lower, ymax = y_upper), fill = "blue", alpha = 0.2) +
-  geom_line(data = pred_df, aes(x = x, y = y_mean), color = "blue", size = 1.2) +
+  geom_ribbon(data = pred_df, 
+              aes(x = x, ymin = y_lower, ymax = y_upper), 
+              fill = "blue", 
+              alpha = 0.2) +
+  geom_line(data = pred_df, 
+            aes(x = x, y = y_mean), 
+            color = "blue", 
+            size = 1.2) +
  # geom_line(data = true_df, aes(x = x, y = y_true), color = "red", size = 1.2) +
   labs(x = "x", y = "y") +
   theme_minimal()
@@ -486,8 +506,10 @@ model <- nimbleCode({
   beta1 ~ dnorm(0, sd = 1.5) # normal prior on coefficient
   sigma ~ dexp(1) # exponential prior on standard deviation
   for(i in 1:n) {
-    y[i] ~ dnorm(beta0 + beta1 * x[i], sd = sigma) # model for observed data
-    y_sim[i] ~ dnorm(beta0 + beta1 * x[i], sd = sigma) # model for simulated data
+    # model for observed data
+    y[i] ~ dnorm(beta0 + beta1 * x[i], sd = sigma) 
+    # model for simulated data
+    y_sim[i] ~ dnorm(beta0 + beta1 * x[i], sd = sigma) 
   }
 })
 ```
@@ -513,7 +535,9 @@ lm.nimble <- nimbleMCMC(
 We then merge the 3 chains, and select only the columns corresponding to `y_sim`: 
 ```{r}
 # merge
-y_sim_mcmc <- rbind(lm.nimble$chain1, lm.nimble$chain2, lm.nimble$chain3)
+y_sim_mcmc <- rbind(lm.nimble$chain1, 
+                    lm.nimble$chain2, 
+                    lm.nimble$chain3)
 # get columns corresponding to simulated y (y_sim[i])
 y_sim_cols <- grep("^y_sim\\[", colnames(y_sim_mcmc))
 # extract
@@ -537,8 +561,15 @@ simulations_df <- data.frame(
 Finally, we obtain the posterior predictive checks plot in Figure \@ref(fig:ppcheck-nimble): 
 ```{r ppcheck-nimble, echo = TRUE, fig.cap = "Posterior predictive checks produced with NIMBLE. The black curve corresponds to the observed data; the blue curves to data simulated under the model. The x-axis shows the possible values of the simulated or observed response. The y-axis shows their estimated density."}
 ggplot() +
-  geom_density(aes(x = y_sim, group = Replicate), color = "lightblue", alpha = 0.2, data = simulations_df) +
-  geom_density(aes(x = y), color = "black", alpha = 0.5, size = 1.2, data = data.frame(y = y)) +
+  geom_density(aes(x = y_sim, group = Replicate), 
+               color = "lightblue", 
+               alpha = 0.2, 
+               data = simulations_df) +
+  geom_density(aes(x = y), 
+               color = "black", 
+               alpha = 0.5, 
+               size = 1.2, 
+               data = data.frame(y = y)) +
   labs(x = "",
        y = "") +
   theme_minimal(base_size = 14)
@@ -552,7 +583,8 @@ T_obs <- mean(y)
 # Simulated test stat
 T_sim <- apply(y_sim_matrix, 1, mean)
 
-# Bayesian p-value: proportion of simulations where T_sim is more extreme than T_obs
+# Bayesian p-value: proportion of simulations 
+# where T_sim is more extreme than T_obs
 bayes_pval <- mean(T_sim >= T_obs)
 bayes_pval
 ```
@@ -683,12 +715,14 @@ model_sans <- nimbleCode({
 
 # Data, initial values
 dat <- list(x = x, y = y, n = n) # données
-inits_avec <- list(list(beta0 = -0.5, beta1 = -0.5, sigma = 0.1), # inits chain 1
-                   list(beta0 = 0, beta1 = 0, sigma = 1), # inits chain 2
-                   list(beta0 = 0.5, beta1 = 0.5, sigma = 0.5)) # inits chain 3
-inits_sans <- list(list(beta0 = -0.5, sigma = 0.1), # inits chain 1
-                   list(beta0 = 0, sigma = 1), # inits chain 2
-                   list(beta0 = 0.5, sigma = 0.5)) # inits chain 3
+inits_avec <- list(
+  list(beta0 = -0.5, beta1 = -0.5, sigma = 0.1), # inits chain 1
+  list(beta0 = 0, beta1 = 0, sigma = 1), # inits chain 2
+  list(beta0 = 0.5, beta1 = 0.5, sigma = 0.5)) # inits chain 3
+inits_sans <- list(
+  list(beta0 = -0.5, sigma = 0.1), # inits chain 1
+  list(beta0 = 0, sigma = 1), # inits chain 2
+  list(beta0 = 0.5, sigma = 0.5)) # inits chain 3
 
 # Model with covariate
 lm.avec <- nimbleMCMC(

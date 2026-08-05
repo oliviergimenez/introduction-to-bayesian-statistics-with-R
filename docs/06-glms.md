@@ -1,4 +1,4 @@
-# Generalized linear models, and generalized linear mixed models {#glms}
+# Generalized linear (mixed) models {#glms}
 
 ## Introduction 
 
@@ -99,19 +99,24 @@ Starting from this protocol, let us simulate data with the following script. We 
 ``` r
 set.seed(123) # for reproducibility
 transects <- 10 # total number of transects
-nb_points <- c(10, 10, 10, 3, 2, 10, 10, 3, 10, 10) # number of points per transect
+nb_points <- c(10, 10, 10, 3, 2, 
+               10, 10, 3, 10, 10) # number of points per transect
 data <- NULL # object that will store the simulated data
 for (tr in 1:transects){
   ref <- rnorm(1, 0, .3) # transect random effect (N(0, 0.3^2))
   # temperature simulated along the transect:
-  # random starting point between 18 and 22 °C, then a slight slope per segment
+  # random starting point between 18 and 22 °C, 
+  # then a slight slope per segment
   t <- runif(1, 18, 22) + runif(1, -0.2, 0.2) * 1:10
-  # expected intensity (log scale): linear relationship with temperature
+  # expected intensity (log scale): 
+  # linear relationship with temperature
   ans <- exp(ref + 0.2 * t)
   # Poisson counts of coypu at each point
   an <- rpois(nb_points[tr], ans)
   # stack the points from the current transect
-  data <- rbind(data, cbind(rep(tr, nb_points[tr]), t[1:nb_points[tr]], an))
+  data <- rbind(data, 
+                cbind(rep(tr, nb_points[tr]), 
+                      t[1:nb_points[tr]], an))
 }
 # put everything into a data.frame
 sim_simple <- data.frame(
@@ -163,8 +168,9 @@ sim_simple$Temp <- scale(sim_simple$Temperature)
 
 # complete pooling model
 fit_complete <- brm(Ragondins ~ Temp,
-                    data = sim_simple,              # simulated data
-                    family = poisson("log"))         # Poisson distribution, log link
+                    data = sim_simple, # simulated data
+                    family = poisson("log")) # Poisson distribution, 
+                                             # log link
 ```
 
 The results are:
@@ -252,7 +258,8 @@ beta0 <- fixef(fit_nopool)["Intercept", "Estimate"]
 coefs <- fixef(fit_nopool)
 
 # effects associated with the other transects
-coefs_transects <- coefs[grep("as.factor", rownames(coefs)), "Estimate"]
+coefs_transects <- coefs[grep("as.factor", rownames(coefs)), 
+                         "Estimate"]
 
 # compute intercepts by transect (on the log scale)
 intercepts_log <- c(
@@ -331,7 +338,8 @@ We first fit the partial pooling GLMM with `brms`:
 
 ``` r
 # partial pooling model (transect random intercept)
-fit_partial <- brm(Ragondins ~ Temp + (1 | Transect), # count ~ temperature with a transect random intercept
+# count ~ temperature with a transect random intercept
+fit_partial <- brm(Ragondins ~ Temp + (1 | Transect), 
                    data = sim_simple,
                    family = poisson("log"))
 ```
@@ -508,18 +516,19 @@ We now repeat the analysis with a GLMM in `NIMBLE`. We start by writing the mode
 ``` r
 model <- nimbleCode({
   for (i in 1:n){
-    count[i] ~ dpois(theta[i])                # Poisson likelihood
-    log(theta[i]) <- intercept[transect[i]] + # random intercept by transect
-                     beta1 * x[i]             # temperature effect
+    count[i] ~ dpois(theta[i]) # Poisson likelihood
+    log(theta[i]) <- intercept[transect[i]] + # random intercept
+                     beta1 * x[i] # temperature effect
   }
 
   for (j in 1:nbtransects){
-    intercept[j] ~ dnorm(beta0, sd = sigma)   # intercepts ~ Normal(beta0, sigma)
+    # intercepts ~ Normal(beta0, sigma)
+    intercept[j] ~ dnorm(beta0, sd = sigma)   
   }
 
-  beta0 ~ dnorm(0, sd = 1.5)                  # prior for the mean intercept
-  sigma ~ dexp(1)                             # prior for the random-effect SD
-  beta1 ~ dnorm(0, sd = 1.5)                  # prior for the slope
+  beta0 ~ dnorm(0, sd = 1.5) # prior for the mean intercept
+  sigma ~ dexp(1) # prior for the random-effect SD
+  beta1 ~ dnorm(0, sd = 1.5) # prior for the slope
 })
 ```
 
@@ -534,14 +543,14 @@ We read constants and data:
 
 ``` r
 my.constants <- list(
-  n = nrow(sim_simple),       # number of observations
-  nbtransects = transects     # number of transects
+  n = nrow(sim_simple), # number of observations
+  nbtransects = transects # number of transects
 )
 
 my.data <- list(
-  x = as.vector(sim_simple$Temp),               # standardised covariate
-  count = sim_simple$Ragondins,                 # counts
-  transect = as.numeric(sim_simple$Transect)    # transect ID
+  x = as.vector(sim_simple$Temp), # standardised covariate
+  count = sim_simple$Ragondins, # counts
+  transect = as.numeric(sim_simple$Transect) # transect ID
 )
 ```
 
@@ -571,9 +580,9 @@ We also specify parameters to monitor and MCMC settings:
 
 ``` r
 parameters.to.save <- c("beta1", "beta0", "sigma")
-n.iter   <- 5000   # total iterations
-n.burnin <- 1000   # burn-in
-n.chains <- 2      # number of chains
+n.iter   <- 5000 # total iterations
+n.burnin <- 1000 # burn-in
+n.chains <- 2 # number of chains
 ```
 
 Finally, we run `NIMBLE`:
@@ -624,16 +633,16 @@ In `R`:
 samples <- rbind(mcmc.output$chain1, mcmc.output$chain2)
 
 # posterior draws for coefficients (standardised scale)
-sbzero <- samples[, "beta0"]  # beta0 (standardised)
-sbun   <- samples[, "beta1"]  # beta1 (standardised)
+sbzero <- samples[, "beta0"] # beta0 (standardised)
+sbun   <- samples[, "beta1"] # beta1 (standardised)
 
 # mean and SD of temperature
 mu <- attr(scale(sim_simple$Temperature), "scaled:center")
 sg <- attr(scale(sim_simple$Temperature), "scaled:scale")
 
 # convert to original scale
-bun   <- sbun / sg                 # beta1 (original scale)
-bzero <- sbzero - sbun * mu / sg   # beta0 (original scale)
+bun   <- sbun / sg # beta1 (original scale)
+bzero <- sbzero - sbun * mu / sg # beta0 (original scale)
 ```
 
 We can then visualise coefficients on the original scale and compare to the simulation values (Figures \@ref(fig:hist-b0-original) and \@ref(fig:hist-b1-original)):
@@ -751,9 +760,9 @@ Then we fit the GLMM (note that `brms` syntax is inspired by `lme4`):
 
 ``` r
 fit_lme4 <- glmer(
-  Ragondins ~ Temp + (1 | Transect),  # full formula
-  data   = sim_simple,               # simulated data set
-  family = poisson                   # Poisson family for counts
+  Ragondins ~ Temp + (1 | Transect), # full formula
+  data   = sim_simple, # simulated data set
+  family = poisson # Poisson family for counts
 )
 ```
 

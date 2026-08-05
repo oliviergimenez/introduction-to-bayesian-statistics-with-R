@@ -135,7 +135,7 @@ mcmc.output <- nimbleMCMC(code = model, # model
                           data = dat, # data
                           inits = inits, # initial values
                           monitors = par, # parameters to monitor
-                          niter = n.iter, # total number of iterations
+                          niter = n.iter, # total iterations
                           nburnin = n.burnin, # burn-in iterations
                           nchains = n.chains) # number of chains
 #> |-------------|-------------|-------------|-------------|
@@ -365,7 +365,7 @@ MCMCplot(object = mcmc.output)
 MCMCtrace(object = mcmc.output, pdf = FALSE, ind = TRUE)
 ```
 
-In this section, we introduced the bare minimum to get started with `NIMBLE`. But `NIMBLE` is much more than a simple MCMC engine: it is a programming environment that gives you full control over model construction and parameter estimation. You can write your own functions and distributions, choose MCMC methods yourself, or even code your own algorithms. See the manual <https://r-nimble.org/html_manual/cha-welcome-nimble.html> for more details.
+In this section, we introduced the bare minimum to get started with `NIMBLE`. But `NIMBLE` is much more than a simple MCMC engine: it is a programming environment that gives you full control over model construction and parameter estimation. You can write your own functions and distributions, choose MCMC methods yourself, or even code your own algorithms. See the manual <https://r-nimble.org/manual/cha-welcome-nimble.html> for more details.
 
 ## `brms`
 
@@ -389,8 +389,8 @@ The likelihood is binomial in our running example. In `brms`, we can express thi
 
 ``` r
 bayes.brms <- brm(
-  y | trials(n) ~ 1, # the number of successes is a function of an intercept
-  family = binomial("logit"), # binomial family with logit link function
+  y | trials(n) ~ 1, # number of successes is fn of an intercept
+  family = binomial("logit"), # binomial family w logit link fn
   data = dat, # data used
   chains = 3, # number of MCMC chains
   iter = 2000, # total number of iterations per chain

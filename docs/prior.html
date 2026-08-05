@@ -81,7 +81,7 @@
 <li><a class="" href="software.html"><span class="header-section-number">3</span> Practical implementation</a></li>
 <li><a class="active" href="prior.html"><span class="header-section-number">4</span> Prior distributions</a></li>
 <li><a class="" href="lms.html"><span class="header-section-number">5</span> Regression</a></li>
-<li><a class="" href="glms.html"><span class="header-section-number">6</span> Generalized linear models, and generalized linear mixed models</a></li>
+<li><a class="" href="glms.html"><span class="header-section-number">6</span> Generalized linear (mixed) models</a></li>
 <li><a class="" href="conclusions.html">Conclusions</a></li>
 <li><a class="" href="r%C3%A9f%C3%A9rences.html">Références</a></li>
 </ul>
@@ -228,7 +228,8 @@ Figure 4.2: Comparison of posterior estimates of dipper survival according to th
 <code class="sourceCode R"><span><span class="co"># desired mean and standard deviation for the beta distribution</span></span>
 <span><span class="va">mu</span> <span class="op">&lt;-</span> <span class="fl">0.57</span> <span class="co"># mean probability</span></span>
 <span><span class="va">sigma</span> <span class="op">&lt;-</span> <span class="fl">0.075</span> <span class="co"># standard deviation on that probability</span></span>
-<span><span class="co"># inverse formulas to obtain the parameters a and b of a beta distribution</span></span>
+<span><span class="co"># inverse formulas to obtain  </span></span>
+<span><span class="co"># parameters a and b of a beta distribution</span></span>
 <span><span class="va">a</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">mu</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="va">sigma</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span> <span class="op">/</span> <span class="va">mu</span><span class="op">)</span> <span class="op">*</span> <span class="va">mu</span><span class="op">^</span><span class="fl">2</span></span>
 <span><span class="va">b</span> <span class="op">&lt;-</span> <span class="va">a</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">/</span> <span class="va">mu</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co"># display a and b rounded</span></span>
@@ -237,14 +238,17 @@ Figure 4.2: Comparison of posterior estimates of dipper survival according to th
 <span><span class="co">#&gt; 24.3 18.3</span></span></code></pre></div>
 <p>We can check that this beta distribution indeed has the mean and standard deviation given by the meta-analysis:</p>
 <div class="sourceCode" id="cb64"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># generate 10,000 values from a Beta distribution with parameters a = 24.3 and b = 18.3</span></span>
+<code class="sourceCode R"><span><span class="co"># generate 10,000 values from a Beta distribution </span></span>
+<span><span class="co"># with parameters a = 24.3 and b = 18.3</span></span>
 <span><span class="va">ech_prior</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Beta.html">rbeta</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">10000</span>, shape1 <span class="op">=</span> <span class="fl">24.3</span>, shape2 <span class="op">=</span> <span class="fl">18.3</span><span class="op">)</span></span>
-<span><span class="co"># empirical mean of the draws (should be close to 0.57)</span></span>
+<span><span class="co"># empirical mean of the draws </span></span>
+<span><span class="co"># (should be close to 0.57)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">ech_prior</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.5685004</span></span>
-<span><span class="co"># empirical standard deviation of the draws (should be close to 0.075)</span></span>
+<span><span class="co">#&gt; [1] 0.5706608</span></span>
+<span><span class="co"># empirical standard deviation of the draws </span></span>
+<span><span class="co"># (should be close to 0.075)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">ech_prior</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.07496597</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.07393642</span></span></code></pre></div>
 <p>We can therefore adopt a prior <span class="math inline">\(\text{Beta}(a=24.3,\,b=18.3)\)</span> to incorporate the mean information and its variability obtained from the allometric survival–mass relationship.</p>
 <p>The moment-matching method does not apply only to probabilities. It can also be used to construct a prior for a real-valued parameter, for example the effect of coypu body mass on survival (see Chapter <a href="lms.html#lms">5</a>). Suppose an expert says: “I am 80% sure that parameter <span class="math inline">\(\theta\)</span> lies between –0.15 and 0.25.” This sentence defines an 80% credible interval: <span class="math inline">\(\Pr(\theta \in [-0.15,0.25]) = 0.80\)</span>. We seek a normal prior <span class="math inline">\(\theta \sim N(\mu,\sigma^2)\)</span> that reflects exactly this information.</p>
 <p>We can start with the mean <span class="math inline">\(\mu\)</span>. The interval is symmetric, so we can directly deduce that the mean <span class="math inline">\(\mu\)</span> of the prior is the midpoint of the interval: <span class="math inline">\(\displaystyle{\mu = \frac{-0.15+0.25}{2}}=0.05\)</span>.</p>
@@ -277,7 +281,8 @@ Figure 4.2: Comparison of posterior estimates of dipper survival according to th
 <span><span class="va">sigma</span> <span class="op">&lt;-</span> <span class="fl">0.1560608</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">pnorm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.15</span>, <span class="fl">0.25</span><span class="op">)</span>, mean <span class="op">=</span> <span class="va">mu</span>, sd <span class="op">=</span> <span class="va">sigma</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.09999996 0.90000004</span></span>
-<span><span class="co">#&gt; 0.10 0.90    # OK: 10% on the left, 90% on the right → 80% in the center</span></span></code></pre></div>
+<span><span class="co">#&gt; 0.10 0.90    </span></span>
+<span><span class="co"># OK: 10% on the left, 90% on the right → 80% in the center</span></span></code></pre></div>
 <p>Visually, Figure <a href="prior.html#fig:prior-normal-viz">4.3</a> shows the density of a normal distribution with mean <span class="math inline">\(\mu=0.05\)</span> and standard deviation <span class="math inline">\(\sigma=0.156\)</span>. The light-blue interval corresponds to the central 80% credible interval, that is, the interval [−0.15; 0.25] which contains 80% of the probability mass. The grey dotted lines indicate the bounds of this interval, while the black dashed line marks the position of the mean. We see that, thanks to the symmetry of the normal distribution, the interval is centered around the mean, and that 10% of the mass lies on each side outside this interval.</p>
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:prior-normal-viz"></span>
@@ -403,11 +408,11 @@ Figure 4.4: Comparison of two priors obtained for the probability <span class="m
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>Introduction to Bayesian Statistics with R</strong> using NIMBLE and brms" was written by Olivier Gimenez. Last updated 2026-08-05.</p>
+    <p>"<strong>Introduction to Bayesian Statistics with R</strong>: using NIMBLE and brms" was written by Olivier Gimenez. It was last built on 2026-08-05.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">
-    <p>This book was built with the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
   </div>
 
 </div></div>

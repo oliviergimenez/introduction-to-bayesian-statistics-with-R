@@ -94,7 +94,8 @@ When the prior information is available in the form of a mean \(\mu\) and a stan
 # desired mean and standard deviation for the beta distribution
 mu <- 0.57 # mean probability
 sigma <- 0.075 # standard deviation on that probability
-# inverse formulas to obtain the parameters a and b of a beta distribution
+# inverse formulas to obtain  
+# parameters a and b of a beta distribution
 a <- ((1 - mu) / (sigma^2) - 1 / mu) * mu^2
 b <- a * (1 / mu - 1)
 # display a and b rounded
@@ -106,14 +107,17 @@ c(a = round(a, 1), b = round(b, 1))
 We can check that this beta distribution indeed has the mean and standard deviation given by the meta-analysis:
 
 ``` r
-# generate 10,000 values from a Beta distribution with parameters a = 24.3 and b = 18.3
+# generate 10,000 values from a Beta distribution 
+# with parameters a = 24.3 and b = 18.3
 ech_prior <- rbeta(n = 10000, shape1 = 24.3, shape2 = 18.3)
-# empirical mean of the draws (should be close to 0.57)
+# empirical mean of the draws 
+# (should be close to 0.57)
 mean(ech_prior)
-#> [1] 0.5685004
-# empirical standard deviation of the draws (should be close to 0.075)
+#> [1] 0.5706608
+# empirical standard deviation of the draws 
+# (should be close to 0.075)
 sd(ech_prior)
-#> [1] 0.07496597
+#> [1] 0.07393642
 ```
 
 We can therefore adopt a prior \(\text{Beta}(a=24.3,\,b=18.3)\) to incorporate the mean information and its variability obtained from the allometric survival–mass relationship.
@@ -155,7 +159,8 @@ mu    <- 0.05
 sigma <- 0.1560608
 pnorm(c(-0.15, 0.25), mean = mu, sd = sigma)
 #> [1] 0.09999996 0.90000004
-#> 0.10 0.90    # OK: 10% on the left, 90% on the right → 80% in the center
+#> 0.10 0.90    
+# OK: 10% on the left, 90% on the right → 80% in the center
 ```
 
 Visually, Figure \@ref(fig:prior-normal-viz) shows the density of a normal distribution with mean \(\mu=0.05\) and standard deviation \(\sigma=0.156\). The light-blue interval corresponds to the central 80% credible interval, that is, the interval [−0.15; 0.25] which contains 80% of the probability mass. The grey dotted lines indicate the bounds of this interval, while the black dashed line marks the position of the mean. We see that, thanks to the symmetry of the normal distribution, the interval is centered around the mean, and that 10% of the mass lies on each side outside this interval.

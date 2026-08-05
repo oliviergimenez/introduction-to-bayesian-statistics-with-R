@@ -34,11 +34,12 @@ We then obtain a numerical approximation of the posterior distribution of winter
 
 
 ``` r
-# Create a grid of possible values for the survival probability (between 0 and 1)
+# Create a grid of values for survival (between 0 and 1)
 grid <- seq(0, 1, 0.01)
 
 # Compute posterior density values on the grid
-# num(grid) is likelihood * prior, and den is the normalizing constant
+# num(grid) is likelihood * prior, 
+# and den is the normalizing constant
 posterior <- data.frame(
   survival = grid,
   ratio = num(grid) / den  # normalized posterior density
@@ -129,18 +130,19 @@ Now, what is a Markov chain? A Markov chain is a random sequence of numbers in w
 \end{array}
 \]
 
-Rows indicate today’s weather and columns indicate tomorrow’s. The cells give the probability of having a sunny or rainy day tomorrow depending on today’s weather (conditional probabilities; see Chapter \@ref(principles)).
+Rows indicate today's weather and columns indicate tomorrow's. The cells give the probability of having a sunny or rainy day tomorrow depending on today's weather (conditional probabilities; see Chapter \@ref(principles)).
 
 Under certain conditions, a Markov chain converges to a unique stationary distribution. In our weather example, let us iterate the chain for 20 steps:
 
 
 ``` r
-temps <- matrix(c(0.8, 0.2, 0.9, 0.1), nrow = 2, byrow = T) # transition matrix
-etapes <- 20
-for (i in 1:etapes){
-  temps <- temps %*% temps # matrix multiplication
+# transition matrix
+mat <- matrix(c(0.8, 0.2, 0.9, 0.1), nrow = 2, byrow = T) 
+steps <- 20
+for (i in 1:steps){
+  mat <- mat %*% mat # matrix multiplication
 }
-round(temps, 2) # matrix product after 20 steps
+round(mat, 2) # matrix product after 20 steps
 #>      [,1] [,2]
 #> [1,] 0.82 0.18
 #> [2,] 0.82 0.18
@@ -199,7 +201,7 @@ Enough theory: let us implement it. We start by initializing:
 ``` r
 steps <- 100 # number of steps (iterations) of the chain
 theta.post <- rep(NA, steps) # vector to store simulated values
-accept <- rep(NA, steps) # vector to record accept/reject decisions
+accept <- rep(NA, steps) # vector to record accept/reject
 set.seed(666) # for reproducibility
 ```
 
@@ -210,7 +212,7 @@ We choose a starting value:
 
 ``` r
 inits <- 0.5 # chosen starting value for theta
-theta.post[1] <- inits # record this value as the first position of the chain
+theta.post[1] <- inits # inits in first position of chain
 accept[1] <- 1 # the initial value is accepted by default
 ```
 
@@ -221,10 +223,14 @@ Next, we write a function to propose a candidate value from the current value:
 
 ``` r
 move <- function(x, away = 1){
-  logitx <- log(x / (1 - x)) # logit transform: maps x from (0,1) to (-∞,+∞)
-  logit_candidate <- logitx + rnorm(1, 0, away) # add centered normal noise, sd controlled by away
-  candidate <- plogis(logit_candidate) # inverse transform (logit^-1): returns a value between 0 and 1
-  return(candidate) # return proposed value
+  # logit transform: maps x from (0,1) to (-∞,+∞)
+  logitx <- log(x / (1 - x)) 
+  # add centered normal noise, sd controlled by away
+  logit_candidate <- logitx + rnorm(1, 0, away) 
+  # inverse transform (logit^-1): returns a value between 0 and 1
+  candidate <- plogis(logit_candidate) 
+  # return proposed value
+  return(candidate) 
 }
 ```
 
@@ -237,22 +243,33 @@ We then implement steps 2 to 4 of the algorithm in a loop (this is step 5: repea
 for (t in 2:steps){ # for each iteration, starting at the 2nd
 
   # Step 2: propose a new value for theta
-  theta_star <- move(theta.post[t-1])  # candidate drawn from the previous value
+  # candidate drawn from the previous value
+  theta_star <- move(theta.post[t-1])  
 
   # Step 3: compute the ratio of posterior densities (log scale)
-  pstar <- posterior(y, p = theta_star) # posterior density at candidate
-  pprev <- posterior(y, p = theta.post[t-1]) # posterior density at current value
-  logR <- pstar - pprev # difference on the log scale
-  R <- exp(logR) # back to the natural scale (density ratio)
+  # posterior density at candidate
+  pstar <- posterior(y, p = theta_star) 
+  # posterior density at current value
+  pprev <- posterior(y, p = theta.post[t-1]) 
+  # difference on the log scale
+  logR <- pstar - pprev 
+  # back to the natural scale (density ratio)
+  R <- exp(logR) 
 
   # Step 4: accept or reject the proposal
-  X <- runif(1, 0, 1) # random draw between 0 and 1: the acceptance "roulette"
-  if (X < R){ # if the proposal is more plausible (or not too much worse)
-    theta.post[t] <- theta_star # accept and store the candidate
-    accept[t] <- 1 # record acceptance
+  # random draw between 0 and 1: the acceptance "roulette"
+  X <- runif(1, 0, 1) 
+  # if the proposal is more plausible (or not too much worse)
+  if (X < R){ 
+    # accept and store the candidate
+    theta.post[t] <- theta_star 
+    # record acceptance
+    accept[t] <- 1 
   } else {
-    theta.post[t] <- theta.post[t-1] # otherwise keep the previous value
-    accept[t] <- 0 # record rejection
+    # otherwise keep the previous value
+    theta.post[t] <- theta.post[t-1] 
+    # record rejection
+    accept[t] <- 0 
   }
 }
 ```
@@ -272,8 +289,8 @@ tail(theta.post)
 We can now visualize the chain’s evolution with a trace plot, i.e. a curve showing the simulated values of `theta` across iterations (Figure \@ref(fig:traceplot)):
 
 <div class="figure" style="text-align: center">
-<img src="02-mcmcmethods_files/figure-html/traceplot-1.png" alt="Trace plot of simulated values of the survival probability \\(\\theta\\) across iterations." width="90%" />
-<p class="caption">(\#fig:traceplot)Trace plot of simulated values of the survival probability \\(\\theta\\) across iterations.</p>
+<img src="02-mcmcmethods_files/figure-html/traceplot-1.png" alt="Trace plot of simulated values of the survival probability across iterations." width="90%" />
+<p class="caption">(\#fig:traceplot)Trace plot of simulated values of the survival probability across iterations.</p>
 </div>
 
 What does this trace plot tell us? The horizontal axis represents iterations (or “time” in the Markov chain). The vertical axis shows the simulated values of the survival probability at each step. In the figure, we see that the chain sometimes stays at the same value for several consecutive iterations. This happens when the candidate value proposed by the algorithm is rejected—the chain then retains the previous (more precisely, current) value. At other times, we see jumps to new values, corresponding to accepted proposals.
@@ -284,22 +301,30 @@ We can then wrap the algorithm into a reusable function, making it easy to run m
 ``` r
 metropolis <- function(steps = 100, inits = 0.5, away = 1){
 
-  theta.post <- rep(NA, steps) # vector to store samples
-  theta.post[1] <- inits # initialize with starting value
+  # vector to store samples
+  theta.post <- rep(NA, steps) 
+  # initialize with starting value
+  theta.post[1] <- inits 
 
-  for (t in 2:steps){ # loop over steps (starting at the 2nd)
+  # loop over steps (starting at the 2nd)
+  for (t in 2:steps){ 
 
-    theta_star <- move(theta.post[t-1], away) # propose a new value
+    # propose a new value
+    theta_star <- move(theta.post[t-1], away) 
 
-    # log-ratio of posterior density between candidate and current value
+    # log-ratio of posterior density 
+    # between candidate and current value
     logR <- posterior(y, theta_star) -
             posterior(y, theta.post[t-1])
-    R <- exp(logR) # back to non-log scale
+    # back to non-log scale
+    R <- exp(logR) 
 
-    X <- runif(1, 0, 1) # draw a uniform random number
-    theta.post[t] <- ifelse(X < R, # if draw < acceptance probability...
-                            theta_star, # ... accept proposed value
-                            theta.post[t-1]) # otherwise keep previous
+    # draw a uniform random number
+    X <- runif(1, 0, 1) 
+    theta.post[t] <- ifelse(
+      X < R, # if draw < acceptance prob
+      theta_star, # accept proposed value
+      theta.post[t-1]) # otherwise keep prev
   }
 
   return(theta.post) # return simulated sample
@@ -318,8 +343,8 @@ Note that we often talk about “running multiple MCMC chains” to diagnose con
 We then plot both chains together, as in Figure \@ref(fig:traceplot2):
 
 <div class="figure" style="text-align: center">
-<img src="02-mcmcmethods_files/figure-html/traceplot2-1.png" alt="Trace plot of simulated values of the survival probability \\(\\theta\\) across iterations. Two chains were run with different initial values, 0.5 in blue and 0.2 in yellow." width="90%" />
-<p class="caption">(\#fig:traceplot2)Trace plot of simulated values of the survival probability \\(\\theta\\) across iterations. Two chains were run with different initial values, 0.5 in blue and 0.2 in yellow.</p>
+<img src="02-mcmcmethods_files/figure-html/traceplot2-1.png" alt="Trace plot of simulated values of the survival probability across iterations. Two chains were run with different initial values, 0.5 in blue and 0.2 in yellow." width="90%" />
+<p class="caption">(\#fig:traceplot2)Trace plot of simulated values of the survival probability across iterations. Two chains were run with different initial values, 0.5 in blue and 0.2 in yellow.</p>
 </div>
 
 Note that we do not obtain exactly the same results because the algorithm is stochastic. We observe the parallel evolution of two chains started from different initial values. If the two chains quickly meet and then oscillate around the same values, this indicates good convergence toward the desired stationary distribution. This is a key step in MCMC convergence diagnostics, which we will cover later in this chapter. To observe convergence over a longer period, we run a chain with 1,000 iterations. This gives a smoother trace plot showing chain stability, as in Figure \@ref(fig:traceplot3):
@@ -406,9 +431,12 @@ d <- tibble(away = c(0.1, 1, 10)) %>%
             iter = rep(1:n_steps, times = 3))
 
 # Compute effective sample size
-neff1 <- coda::effectiveSize(d$accepted_traj[d$proposal_sd=="SD = 0.1"][-c(1:300)])
-neff2 <- coda::effectiveSize(d$accepted_traj[d$proposal_sd=="SD = 1"][-c(1:300)])
-neff3 <- coda::effectiveSize(d$accepted_traj[d$proposal_sd=="SD = 10"][-c(1:300)])
+neff1 <- coda::effectiveSize(
+  d$accepted_traj[d$proposal_sd=="SD = 0.1"][-c(1:300)])
+neff2 <- coda::effectiveSize(
+  d$accepted_traj[d$proposal_sd=="SD = 1"][-c(1:300)])
+neff3 <- coda::effectiveSize(
+  d$accepted_traj[d$proposal_sd=="SD = 10"][-c(1:300)])
 tibble("SD" = c(0.1, 1, 10),
        "n.eff" = round(c(neff1, neff2, neff3)))
 #> # A tibble: 3 × 2
