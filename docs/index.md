@@ -2,7 +2,7 @@
 title: "Introduction to Bayesian Statistics with R"
 subtitle: "using NIMBLE and brms"
 author: "Olivier Gimenez"
-date: "2026-08-05"
+date: "2026-10-17"
 knit: "bookdown::render_book"
 site: bookdown::bookdown_site
 output:
@@ -14,9 +14,11 @@ output:
     latex_engine: xelatex
     toc: true
     number_sections: true
-    keep_tex: false
-documentclass: book
-#documentclass: krantz
+    keep_tex: true
+    pandoc_args:
+      - "--top-level-division=chapter"
+#documentclass: book
+documentclass: krantz
 bibliography: [book.bib]
 biblio-style: apalike
 link-citations: true
@@ -28,11 +30,11 @@ description: "Introduction to Bayesian statistics with R"
 
 
 
-# Introduction {.unnumbered}
+# Introduction {.unnumbered .unlisted}
 
 Bayesian statistics can be found almost everywhere in science. For example, in epidemiology to predict the spread of viruses, in ecology to understand the extinction of plant and animal species, or in computer science to filter unwanted emails. The widespread adoption of Bayesian methods over the past decades has largely been driven by advances in computing power. But it is also due to the nature of the approach itself, which closely matches how we learn, reason, and accumulate knowledge.
 
-In this book, I offer an introduction to Bayesian statistics. You are  reading the the English version of a book published in French by Quae in March 2026 at <https://www.quae.com/produit/1988/9782759242580/introduction-a-la-statistique-bayesienne>.
+In this book, I offer an introduction to Bayesian statistics. You are  reading the English version of a book published in French by Quae in March 2026 at <https://www.quae.com/produit/1988/9782759242580/introduction-a-la-statistique-bayesienne>.
 
 <!-- ```{r echo=FALSE, fig.align='center', out.width='100%'} -->
 <!-- knitr::include_graphics("images/cover.png") -->
@@ -53,14 +55,14 @@ Rather than adopting a formal academic style, I chose to write this book as if w
 
 ## Why learn Bayesian statistics? {.unnumbered}
 
-Bayesian statistics provides a framework for analyzing data and making decisions under uncertainty, much like predicting the weather or rolling a die: we cannot know exactly what will happen, but we can estimate the probability of different outcomes.
+Bayesian statistics provides a framework for analyzing data and making decisions under uncertainty, much like predicting the weather or rolling a die. We cannot know exactly what will happen, but we can estimate the probability of different outcomes.
 
 Why adopt this approach? Several reasons may motivate its use:
 
--   **A natural interpretation of probability**: in Bayesian statistics, probability represents a degree of belief in a hypothesis or parameter, aligning well with how we intuitively reason under uncertainty;\
--   **Great flexibility**: the Bayesian framework handles incomplete, heterogeneous, or scarce data, as well as complex models (hierarchical, nonlinear, dynamic, etc.);\
--   **Integration of prior knowledge**: previous studies or expert knowledge can be incorporated transparently and formally;\
--   **Explicit uncertainty quantification**: Bayesian inference provides not only parameter estimates but also direct measures of uncertainty.
+-   A natural interpretation of probability: in Bayesian statistics, probability represents a degree of belief in a hypothesis or parameter, aligning well with how we intuitively reason under uncertainty;\
+-   Great flexibility: the Bayesian framework handles incomplete, heterogeneous, or scarce data, as well as complex models (hierarchical, nonlinear, dynamic, etc.);\
+-   Integration of prior knowledge: previous studies or expert knowledge can be incorporated transparently and formally;\
+-   Explicit uncertainty quantification: Bayesian inference provides not only parameter estimates but also direct measures of uncertainty.
 
 ## What you will learn in this book {.unnumbered}
 
@@ -115,20 +117,20 @@ This book was written in `RStudio` (<http://www.rstudio.com/ide/>) using the `bo
 
 
 
-I used `R` version R-4.5.2_2025-10-31 and the following packages:
+I used `R` version R-4.6.1_2026-06-24 and the following packages:
 
 
 
 |package   |version |source         |
 |:---------|:-------|:--------------|
-|bookdown  |0.43    |CRAN (R 4.5.0) |
-|brms      |2.22.0  |CRAN (R 4.5.0) |
-|lme4      |1.1-37  |CRAN (R 4.5.0) |
-|MCMCvis   |0.16.3  |CRAN (R 4.5.0) |
-|nimble    |1.3.0   |CRAN (R 4.5.0) |
-|posterior |1.6.1   |CRAN (R 4.5.0) |
-|tidyverse |2.0.0   |CRAN (R 4.5.0) |
-|visreg    |2.7.0   |CRAN (R 4.5.0) |
+|bookdown  |0.47    |CRAN (R 4.6.0) |
+|brms      |2.23.0  |CRAN (R 4.6.0) |
+|lme4      |2.0-6   |CRAN (R 4.6.1) |
+|MCMCvis   |0.16.5  |CRAN (R 4.6.0) |
+|nimble    |1.4.2   |CRAN (R 4.6.0) |
+|posterior |1.7.0   |CRAN (R 4.6.0) |
+|tidyverse |2.0.0   |CRAN (R 4.6.0) |
+|visreg    |NA      |NA             |
 
 
 
@@ -151,3 +153,5 @@ I am grateful to the Master's students I have taught for over ten years - they h
 Thanks to the people who kindly agreed to read parts of this book.
 
 Finally, this book is dedicated to Eleni, Gabriel, and Mélina.
+
+\mainmatter

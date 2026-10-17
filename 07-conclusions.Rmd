@@ -1,4 +1,4 @@
-# Conclusions {-}
+# Conclusions {.unnumbered .unlisted}
 
 ## What we covered {-}
 

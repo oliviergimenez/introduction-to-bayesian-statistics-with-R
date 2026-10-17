@@ -30,7 +30,7 @@ We can now write the function that computes the denominator. To do so, we will u
 den <- integrate(num, 0, 1)$value
 ```
 
-We then obtain a numerical approximation of the posterior distribution of winter survival, as in Figure \@ref(fig:posterior-numerique-plot):
+We then obtain a numerical approximation of the posterior distribution of winter survival, as in Figure \@ref(fig:posterior-numerique-plot).
 
 
 ``` r
@@ -98,7 +98,7 @@ where $X$ is $\theta$ and $f$ is the identity. This posterior mean can be estima
 sample_from_posterior <- rbeta(1000, 20, 39)
 # compute the mean by Monte Carlo integration
 mean(sample_from_posterior)
-#> [1] 0.3405089
+#> [1] 0.3417336
 ```
 
 We can verify that the resulting mean is close to the theoretical expectation of a beta distribution:
@@ -115,7 +115,7 @@ Another useful numerical summary is a credible interval within which the paramet
 ``` r
 quantile(sample_from_posterior, probs = c(2.5/100, 97.5/100))
 #>      2.5%     97.5% 
-#> 0.2270862 0.4702974
+#> 0.2315222 0.4699047
 ```
 
 By the way, there is a difference between a credible interval in Bayesian statistics and a confidence interval in frequentist statistics. A 95% confidence interval means that if we repeated the experiment a very large number of times (tag coypus with GPS and record the number of winter survivors), about 95% of the intervals constructed in this way would contain the true parameter value $\theta$. But we cannot say that the probability that the parameter lies within a given interval is 95%. A 95% credible interval, in contrast, means that there is a 95% probability that the parameter lies within that interval. The interpretation of a credible interval is a bit more intuitive than that of a confidence interval.
@@ -189,7 +189,7 @@ The Metropolis algorithm works as follows:
 
 3. Compute the ratio of posterior densities between the candidate position and the current position:
 $R = \displaystyle \frac{\Pr(\text{candidate value}|\text{data})}{\Pr(\text{current value}|\text{data})}$.
-To compute numerator and denominator, we simply apply Bayes’ theorem, and this is where the magic of MCMC happens: because $\Pr(\text{data})$ appears in both numerator and denominator, it cancels, and we no longer need to compute it. We have replaced the computation of an integral by simulations.
+To compute the numerator and denominator, we simply apply the Bayes’ theorem, and this is where the magic of MCMC happens: because $\Pr(\text{data})$ appears in both numerator and denominator, it cancels, and we no longer need to compute it. We have replaced the computation of an integral by simulations.
 
 4. If the posterior density at the candidate position is larger than at the current position, i.e. if the candidate value is more plausible, we accept it immediately. Otherwise, we accept it with probability $R$, and reject it with probability $1 - R$. For example, if the candidate value is ten times less plausible, we accept it with probability 0.1. We use a uniform random number between 0 and 1 (call it $X$): if $X < R$, we accept the candidate value; otherwise, we stay at the current value. In practice, we aim for an acceptance rate between 0.2 and 0.4, which can be adjusted by calibrating the proposal variance; this helps explore the whole parameter space.
 
@@ -257,7 +257,7 @@ for (t in 2:steps){ # for each iteration, starting at the 2nd
   R <- exp(logR) 
 
   # Step 4: accept or reject the proposal
-  # random draw between 0 and 1: the acceptance "roulette"
+  # random draw between 0 and 1
   X <- runif(1, 0, 1) 
   # if the proposal is more plausible (or not too much worse)
   if (X < R){ 
@@ -286,7 +286,7 @@ tail(theta.post)
 #> [1] 0.4076667 0.4076667 0.4076667 0.4076667 0.2914464 0.2914464
 ```
 
-We can now visualize the chain’s evolution with a trace plot, i.e. a curve showing the simulated values of `theta` across iterations (Figure \@ref(fig:traceplot)):
+We can now visualize the chain’s evolution with a trace plot, i.e. a curve showing the simulated values of `theta` across iterations (Figure \@ref(fig:traceplot)).
 
 <div class="figure" style="text-align: center">
 <img src="02-mcmcmethods_files/figure-html/traceplot-1.png" alt="Trace plot of simulated values of the survival probability across iterations." width="90%" />
@@ -340,18 +340,18 @@ theta.post2 <- metropolis(steps = 100, inits = 0.2) # start at 0.2
 
 Note that we often talk about “running multiple MCMC chains” to diagnose convergence. In practice, these are independent realizations of the same Markov chain—like flipping the same coin multiple times, except with a more complicated distribution than Bernoulli.
 
-We then plot both chains together, as in Figure \@ref(fig:traceplot2):
+We then plot both chains together, as in Figure \@ref(fig:traceplot2).
 
 <div class="figure" style="text-align: center">
 <img src="02-mcmcmethods_files/figure-html/traceplot2-1.png" alt="Trace plot of simulated values of the survival probability across iterations. Two chains were run with different initial values, 0.5 in blue and 0.2 in yellow." width="90%" />
 <p class="caption">(\#fig:traceplot2)Trace plot of simulated values of the survival probability across iterations. Two chains were run with different initial values, 0.5 in blue and 0.2 in yellow.</p>
 </div>
 
-Note that we do not obtain exactly the same results because the algorithm is stochastic. We observe the parallel evolution of two chains started from different initial values. If the two chains quickly meet and then oscillate around the same values, this indicates good convergence toward the desired stationary distribution. This is a key step in MCMC convergence diagnostics, which we will cover later in this chapter. To observe convergence over a longer period, we run a chain with 1,000 iterations. This gives a smoother trace plot showing chain stability, as in Figure \@ref(fig:traceplot3):
+Note that we do not obtain exactly the same results because the algorithm is stochastic. We observe the parallel evolution of two chains started from different initial values. If the two chains quickly meet and then oscillate around the same values, this indicates good convergence toward the desired stationary distribution. This is a key step in MCMC convergence diagnostics, which we will cover later in this chapter. To observe convergence over a longer period, we run a chain with 1,000 iterations. This gives a smoother trace plot showing chain stability, as in Figure \@ref(fig:traceplot3).
 
 <div class="figure" style="text-align: center">
-<img src="02-mcmcmethods_files/figure-html/traceplot3-1.png" alt="Trace plot of simulated values of the survival probability \\(\\theta\\) across 1000 iterations." width="90%" />
-<p class="caption">(\#fig:traceplot3)Trace plot of simulated values of the survival probability \\(\\theta\\) across 1000 iterations.</p>
+<img src="02-mcmcmethods_files/figure-html/traceplot3-1.png" alt="Trace plot of simulated values of the survival probability across 1000 iterations." width="90%" />
+<p class="caption">(\#fig:traceplot3)Trace plot of simulated values of the survival probability across 1000 iterations.</p>
 </div>
 
 <!-- Same thing with three chains and animation! You can find the code to reproduce this figure at <https://gist.github.com/oliviergimenez/5ee33af9c8d947b72a39ed1764040bf3>. -->
@@ -372,7 +372,7 @@ When applying an MCMC method, we need to determine how long it takes the Markov 
 
 In practice, we discard the first values of the Markov chain and use only values simulated after convergence. The initial observations that we discard are generally called the burn-in (or warm-up) period.
 
-The simplest way to determine the length of the burn-in period is to inspect trace plots. Let us return to our example and look at Figure \@ref(fig:burnin), a trace plot for a chain starting at 0.99:
+The simplest way to determine the length of the burn-in period is to inspect trace plots. Let us return to our example and look at Figure \@ref(fig:burnin), a trace plot for a chain starting at 0.99.
 
 <div class="figure" style="text-align: center">
 <img src="02-mcmcmethods_files/figure-html/burnin-1.png" alt="Trace plot for a chain starting at 0.99. The shaded area illustrates a possible burn-in period." width="90%" />
@@ -381,7 +381,7 @@ The simplest way to determine the length of the burn-in period is to inspect tra
 
 The chain starts at 0.99 and stabilizes quickly, with values oscillating around 0.3 from about iteration 100 onward. We can choose the shaded area as a burn-in period and discard the first 100 values. To be safe, one could use 250 or even 500 iterations as burn-in, provided it does not cost too much computation time, of course.
 
-Inspecting a trace plot from a single chain is useful, but we generally run multiple chains with different initial values to check that they all reach the same stationary distribution. This approach is formalized by the Brooks–Gelman–Rubin statistic (BGR), denoted $\hat{R}$, which measures the ratio between total variability (between chains plus within each chain) and within-chain variability. It is close in spirit to an $F$ test in an analysis of variance (here, a one-factor ANOVA where the factor levels are the chains). A value below 1.1 indicates likely convergence.
+Inspecting a trace plot from a single chain is useful, but we generally run multiple chains with different initial values to check that they all reach the same stationary distribution. This approach is formalized by the Brooks-Gelman-Rubin statistic (BGR), denoted $\hat{R}$, which measures the ratio between total variability (between chains plus within each chain) and within-chain variability. It is close in spirit to an $F$ test in an analysis of variance (here, a one-factor ANOVA where the factor levels are the chains). A value below 1.1 indicates likely convergence.
 
 Let us return to our example: we run two Markov chains with initial values 0.2 and 0.8, varying the number of iterations from 100 to 1000 in steps of 50, and we compute the BGR statistic using half the iterations as burn-in (Figure \@ref(fig:bgr)).
 
@@ -407,7 +407,7 @@ Here again, trace plots can diagnose autocorrelation issues. Returning to the su
 
 The very small and very large moves visible in the left and right panels lead to strong correlation between successive observations of the Markov chain, whereas a standard deviation equal to 1 (center) allows efficient exploration of the parameter space. This movement through parameter space is called mixing. Mixing is considered poor when the chain makes jumps that are too small or too large, and good otherwise.
 
-In addition to trace plots, autocorrelation function (ACF) plots provide a convenient way to visualize the strength of autocorrelation in a given sample. ACF plots show the correlation between successively sampled values separated by an increasing number of iterations, called the lag. In Figure \@ref(fig:acf), we obtain ACF plots for different proposal standard deviations using `forecast::ggAcf()`:
+In addition to trace plots, autocorrelation function (ACF) plots provide a convenient way to visualize the strength of autocorrelation in a given sample. ACF plots show the correlation between successively sampled values separated by an increasing number of iterations, called the lag. In Figure \@ref(fig:acf), we obtain ACF plots for different proposal standard deviations using `forecast::ggAcf()`.
 
 <div class="figure" style="text-align: center">
 <img src="02-mcmcmethods_files/figure-html/acf-1.png" alt="Autocorrelation functions (ACF) for different proposal standard deviations. Low autocorrelation is a sign of good mixing. A burn-in of 300 iterations is applied." width="90%" />

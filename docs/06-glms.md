@@ -2,11 +2,11 @@
 
 ## Introduction 
 
-This chapter presents the application of Bayesian statistics to extensions of the linear model seen in the previous chapter: generalized linear models (GLMs) and generalized linear mixed models (GLMMs). We will start with a GLM that will allow us to revisit our running example on coypu (ragondin) survival and binary data. We will then use a GLMM to analyze count data. We will then use a GLMM to analyze count data. We will use `NIMBLE` and `brms` and compare with the frequentist approach.
+This chapter presents the application of Bayesian statistics to extensions of the linear model seen in the previous chapter: generalized linear models (GLMs) and generalized linear mixed models (GLMMs). We will start with a GLM that will allow us to revisit our running example on coypu survival and binary data. We will then use a GLMM to analyze count data.  We will use `NIMBLE` and `brms` and compare with the frequentist approach.
 
 ## Generalized linear models (GLMs)
 
-In Chapter \@ref(lms), we introduced linear regression \(y_i \sim N(\mu_i,\sigma^2)\) with \(\mu_i = \beta_0 + \beta_1 x_i\), where we model the mean \(\mu\) of the response variable \(y\) as a function of an explanatory variable \(x\). This so-called linear model is well suited to a continuous response variable. But what happens when the response variable is discrete? Let us go back to our coypu example in which we study the number of animals that survive. If we apply linear regression to these data, we will obtain a decimal number of coypu, which is a bit annoying for a count that is, by definition, discrete. Moreover, if we introduce an explanatory variable \(x_i\) such as body mass to explain variation in the number of coypu that survive, we may end up with a negative survival probability, or one greater than one. Why? Because nothing forces the linear model to consider only values that are positive and less than one.
+In Chapter \@ref(lms), we introduced linear regression \(y_i \sim N(\mu_i,\sigma^2)\) with \(\mu_i = \beta_0 + \beta_1 x_i\), where we model the mean \(\mu\) of the response variable \(y\) as a function of an explanatory variable \(x\). This linear model is well suited to a continuous response variable. But what happens when the response variable is discrete? Let us go back to our coypu example in which we study the number of animals that survive. If we apply linear regression to these data, we will obtain a decimal number of coypu, which is a bit annoying for a count that is, by definition, discrete. Moreover, if we introduce an explanatory variable \(x_i\) such as body mass to explain variation in the number of coypu that survive, we may end up with a negative survival probability, or one greater than one. Why? Because nothing forces the linear model to consider only values that are positive and less than one.
 
 We saw the solution in Chapter \@ref(principles). We set \(z_i = 1\) when coypu \(i\) survived, and \(z_i = 0\) otherwise, and we assume that the survival event is like a coin flip with probability \(\theta\); in other words, each \(z_i\) follows a Bernoulli distribution with parameter \(\theta\). If we assume that individuals are independent and share the same distribution, then the total number of coypu that survive the winter \(\displaystyle\sum_{i=1}^n{z_i} = y\) follows a binomial distribution \(y \sim \text{Bin}(n, \theta)\), with \(\theta\) the survival probability.
 
@@ -19,12 +19,12 @@ We also saw in Chapters \@ref(mcmc) and \@ref(software) that we can use the logi
 
 
 To formalize things a bit, we have:
-\begin{align}
+\begin{align*}
 z_i &\sim \text{Bernoulli}(\theta_i) &\text{[likelihood]}\\
 \text{logit}(\theta_i) &= \beta_0 + \beta_1 \; x_i &\text{[linear relationship]}\\
 \theta_i &= \text{logit}^{-1}(\beta_0 + \beta_1 \; x_i) = \dfrac {e^{\beta_0 + \beta_1 \; x_i}} {1+e^{\beta_0 + \beta_1 \; x_i}} &\text{[transformed relationship]}\\
-  \beta_0, \beta_1 &\sim \text{Normal}(0, 1.5) &\text{[prior on the parameters]} \\
-\end{align}
+  \beta_0, \beta_1 &\sim \text{Normal}(0, 1.5) &\text{[prior on the parameters]}
+\end{align*}
 
 To illustrate all this, we can go back to the coypu data and add individual body mass data; to do so, we recreate the raw data, i.e. the \(z_i\):
 
@@ -59,7 +59,8 @@ fit_logit <- brm(survival ~ mass,
                  family = bernoulli())
 ```
 
-By the way, interpreting the coefficients of logistic regression is not easy. People often introduce the notion of odds ratios to help, but personally it does not speak to me any more than that. I always come back to a graphical representation of the relationship between the probability of success (survival here) and the explanatory variables (body mass here), as in Figure \@ref(fig:logit-vs-gaussian). We observe a positive trend here, but it is due only to the randomness of the simulation (since the data were generated without any effect of body mass). Another intuitive way to deal with this is to use the rule of 4 proposed by Andrew Gelman and colleagues. The trick is to divide the slope of the logistic regression by 4. This gives an approximate estimate of the expected change in probability for a one-unit change in the explanatory variable, at the point where the curve is steepest. If the slope is estimated at 0.23, for example, then the maximum slope of the logistic curve (around the inflection point, where it changes shape) is approximately \(0.23/4 = 0.06\). This means that an increase of one unit in the explanatory variable (here, the coypu’s body mass increases by 1 kg) increases the survival probability by about 6% at the point where the slope is strongest (we go from a survival probability of 0.5 to 0.53), as illustrated in Figure \@ref(fig:gelman-rule):
+By the way, interpreting the coefficients of logistic regression is not easy. People often introduce the notion of odds ratios to help, but personally it does not speak to me any more than that. I always come back to a graphical representation of the relationship between the probability of success (survival here) and the explanatory variables (body mass here), as in Figure \@ref(fig:logit-vs-gaussian). We observe a positive trend here, but it is due only to the randomness of the simulation (since the data were generated without any effect of body mass). Another intuitive way to deal with this is to use the rule of 4 proposed by Andrew Gelman and colleagues. The trick is to divide the slope of the logistic regression by 4. This gives an approximate estimate of the expected change in probability for a one-unit change in the explanatory variable, at the point where the curve is steepest. If the slope is estimated at 0.23, for example, then the maximum slope of the logistic curve (around the inflection point, where it changes shape) is approximately \(0.23/4 = 0.06\). This means that an increase of one unit in the explanatory variable (here, the coypu’s body mass increases by 1 kg) increases the survival probability by about 6% at the point where the slope is strongest (we go from a survival probability of 0.5 to 0.53), as illustrated in Figure \@ref(fig:gelman-rule).
+
 
 
 <div class="figure" style="text-align: center">
@@ -92,6 +93,7 @@ To illustrate a GLMM concretely, imagine the situation where we want to estimate
 <img src="06-glms_files/figure-html/protocole-1.png" alt="Diagram of the coypu data under a sampling protocol with 10 points in 10 transects. The study area is in black. The top panel shows the number of coypu, and the bottom panel shows temperature." width="90%" />
 <p class="caption">(\#fig:protocole)Diagram of the coypu data under a sampling protocol with 10 points in 10 transects. The study area is in black. The top panel shows the number of coypu, and the bottom panel shows temperature.</p>
 </div>
+
 
 Starting from this protocol, let us simulate data with the following script. We will make it a bit more challenging by assuming that, among our ten transects, we had sampling issues on three of them, for which we could only sample two or three points:
 
@@ -134,7 +136,7 @@ head(sim_simple)
 #> 6        1    20.55515        42
 ```
 
-I have commented the code, which should make it easier to read. Nevertheless, a few explanations of the different steps are in order. We begin with a loop `for (tr in 1:transects)` that simulates the data for each of the ten transects, one by one. Each time, we draw a transect-specific random effect (`ref`), which slightly shifts the intercept of the relationship between temperature and the number of coypu depending on the transect. Next, we generate a temperature sequence (`t`) with a randomly drawn starting point and a small slope that changes temperature slightly from one point to the next. From this temperature, we compute the expected intensity of the counting process (`ans`) by assuming a linear relationship (on the log scale), and then we generate the observed data (`an`) by drawing values from a Poisson distribution with mean `ans`. Finally, we gather everything into a table (`sim_simple`) so we can analyze it. Figure \@ref(fig:plotsimple) illustrates the data we obtain:
+I have commented the code, which should make it easier to read. Nevertheless, a few explanations of the different steps are in order. We begin with a loop `for (tr in 1:transects)` that simulates the data for each of the ten transects, one by one. Each time, we draw a transect-specific random effect (`ref`), which slightly shifts the intercept of the relationship between temperature and the number of coypu depending on the transect. Next, we generate a temperature sequence (`t`) with a randomly drawn starting point and a small slope that changes temperature slightly from one point to the next. From this temperature, we compute the expected intensity of the counting process (`ans`) by assuming a linear relationship (on the log scale), and then we generate the observed data (`an`) by drawing values from a Poisson distribution with mean `ans`. Finally, we gather everything into a table (`sim_simple`) so we can analyze it. Figure \@ref(fig:plotsimple) illustrates the data we obtain.  
 
 <div class="figure" style="text-align: center">
 <img src="06-glms_files/figure-html/plotsimple-1.png" alt="Relationship between the number of coypu and temperature by transect, with multiple count points (10 for all transects, except transects 4, 5, and 8 for which we have 3, 2, and 3 points) per transect." width="90%" />
@@ -143,21 +145,21 @@ I have commented the code, which should make it easier to read. Nevertheless, a 
 
 ### The GLM approach
 
-We want to analyse these data. Here we are not dealing with binary data as in the beginning of this chapter, but with **count data**. To model this type of response, we use a **Poisson** distribution with a **log link**,
+We want to analyse these data. Here we are not dealing with binary data as in the beginning of this chapter, but with count data. To model this type of response, we use a Poisson distribution with a log link,
 \(\log(\theta_i) = \beta_0 + \beta_1\, \text{temp}_i\), where \(\text{temp}_i\) is temperature:
 
-\begin{align}
+\begin{align*}
   y_i &\sim \text{Poisson}(\theta_i) &\text{[likelihood]}\\
   \log(\theta_i) &= \beta_{0} + \beta_1 \; \text{temp}_{i} &\text{[linear predictor]} \\
   \theta_i &= \exp(\beta_0 + \beta_1 \; \text{temp}_{i}) &\text{[transformed mean]} \\
-  \beta_0, \beta_1 &\sim \text{Normal}(0, 1.5) &\text{[priors]} \\
-\end{align}
+  \beta_0, \beta_1 &\sim \text{Normal}(0, 1.5) &\text{[priors]}
+\end{align*}
 
 This distribution is relatively easy to handle because, among other things, it has a single parameter \(\text{theta}\) that gives the rate of occurrence of the event being modelled, and because on average the expected number of coypus here should be equal to that parameter.
 
-In a Poisson GLM, the coefficients \(\beta_0\) and \(\beta_1\) are interpreted on the **log scale**. More precisely, a one-unit increase in temperature multiplies the mean number of coypus by \(\exp(\beta_1)\). For instance, if \(\beta_1 = 0.3\), then a one-degree increase corresponds to an expected increase of about \(35\%\) in the mean number of coypus, because \(\exp(0.3) \approx 1.35\). We can also visualise the relationship between coypu counts and temperature, as in Figures \@ref(fig:pooling-coypus) and \@ref(fig:partial-coypus) below.
+In a Poisson GLM, the coefficients \(\beta_0\) and \(\beta_1\) are interpreted on the log scale. More precisely, a one-unit increase in temperature multiplies the mean number of coypus by \(\exp(\beta_1)\). For instance, if \(\beta_1 = 0.3\), then a one-degree increase corresponds to an expected increase of about \(35\%\) in the mean number of coypus, because \(\exp(0.3) \approx 1.35\). We can also visualise the relationship between coypu counts and temperature, as in Figures \@ref(fig:pooling-coypus) and \@ref(fig:partial-coypus) below.
 
-In a first model, let us ignore the grouping / multilevel structure in the data (here: transects). We fit a single curve through the point cloud: this is the **complete pooling** model:
+In a first model, let us ignore the grouping / multilevel structure in the data (here: transects). We fit a single curve through the point cloud: this is the complete pooling model:
 
 
 
@@ -187,22 +189,22 @@ summary(fit_complete)
 #> 
 #> Regression Coefficients:
 #>           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept     4.13      0.01     4.11     4.16 1.00     5374     5177
-#> Temp          0.10      0.01     0.07     0.13 1.00     5936     5368
+#> Intercept     4.14      0.01     4.11     4.16 1.00     5812     4819
+#> Temp          0.10      0.01     0.07     0.13 1.00     7160     5405
 #> 
 #> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
 #> scale reduction factor on split chains (at convergence, Rhat = 1).
 ```
 
-Here we ignore that observations are collected by transect, and we incorrectly assume that all observations are independent. The risk is to draw misleading conclusions: we might think there is a single relationship while differences are actually due to transect-to-transect variation, or conversely we might miss a true trend. A model check shows in Figure \@ref(fig:ppcheck-complete) that the fit is poor:
+Here we ignore that observations are collected by transect, and we incorrectly assume that all observations are independent. The risk is to draw misleading conclusions: we might think there is a single relationship while differences are actually due to transect-to-transect variation, or conversely we might miss a true trend. A model check shows in Figure \@ref(fig:ppcheck-complete) that the fit is poor.
 
 <div class="figure" style="text-align: center">
 <img src="06-glms_files/figure-html/ppcheck-complete-1.png" alt="Model-check for the complete pooling model. The x-axis shows possible values of the observed or simulated response. The y-axis shows the estimated density. Simulated distributions (blue) are compared with the observed data (black). Poor overlap indicates a lack of fit." width="90%" />
 <p class="caption">(\#fig:ppcheck-complete)Model-check for the complete pooling model. The x-axis shows possible values of the observed or simulated response. The y-axis shows the estimated density. Simulated distributions (blue) are compared with the observed data (black). Poor overlap indicates a lack of fit.</p>
 </div>
 
-To account for the structure in the data, we can fit another model in which transect is treated as a **fixed effect**. In other words, we fit a separate curve for each transect, with its own intercept, but a common slope:
+To account for the structure in the data, we can fit another model in which transect is treated as a fixed effect. In other words, we fit a separate curve for each transect, with its own intercept, but a common slope:
 
 
 
@@ -228,26 +230,26 @@ summary(fit_nopool)
 #> 
 #> Regression Coefficients:
 #>                     Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept               3.90      0.05     3.81     3.99 1.00     3659     4650
-#> Temp                    0.20      0.06     0.08     0.32 1.00     2684     3611
-#> as.factorTransect2      0.04      0.12    -0.21     0.28 1.00     3001     3973
-#> as.factorTransect3     -0.12      0.07    -0.26     0.03 1.00     4207     5527
-#> as.factorTransect4      0.05      0.11    -0.16     0.26 1.00     3737     4859
-#> as.factorTransect5      0.09      0.10    -0.12     0.29 1.00     5687     5484
-#> as.factorTransect6      0.49      0.10     0.29     0.68 1.00     3009     4224
-#> as.factorTransect7      0.19      0.09     0.02     0.37 1.00     3322     4124
-#> as.factorTransect8      0.08      0.09    -0.09     0.26 1.00     5512     5480
-#> as.factorTransect9      0.28      0.08     0.13     0.43 1.00     3452     4601
-#> as.factorTransect10     0.64      0.06     0.53     0.77 1.00     3729     4715
+#> Intercept               3.91      0.05     3.81     4.00 1.00     2918     4330
+#> Temp                    0.20      0.06     0.08     0.32 1.00     2561     3436
+#> as.factorTransect2      0.03      0.12    -0.21     0.28 1.00     2489     4140
+#> as.factorTransect3     -0.12      0.07    -0.26     0.03 1.00     3531     4598
+#> as.factorTransect4      0.05      0.11    -0.17     0.26 1.00     3398     4518
+#> as.factorTransect5      0.08      0.10    -0.13     0.28 1.00     5262     5441
+#> as.factorTransect6      0.49      0.10     0.29     0.68 1.00     2939     4277
+#> as.factorTransect7      0.19      0.09     0.02     0.37 1.00     3070     4120
+#> as.factorTransect8      0.08      0.09    -0.09     0.25 1.00     5399     5846
+#> as.factorTransect9      0.28      0.08     0.13     0.43 1.00     3452     4994
+#> as.factorTransect10     0.64      0.06     0.52     0.77 1.00     3028     4996
 #> 
 #> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
 #> scale reduction factor on split chains (at convergence, Rhat = 1).
 ```
 
-Here I told `brms` to treat transect as a categorical variable (a factor), via `as.factor(Transect)` in the call to `brm()`. By default, the first factor level (here transect 1) is used as the reference. This means that the intercept \(\beta_0\) estimated in the model corresponds to transect 1, and the coefficients for other transects represent (on the log scale) deviations relative to transect 1. For example, the intercept for transect 1 is estimated as 3.9. The shift between transect 1 and transect 2 is estimated as 0.04. Therefore, the intercept for transect 2 is: 3.94.
+Here I told `brms` to treat transect as a categorical variable (a factor), via `as.factor(Transect)` in the call to `brm()`. By default, the first factor level (here transect 1) is used as the reference. This means that the intercept \(\beta_0\) estimated in the model corresponds to transect 1, and the coefficients for other transects represent (on the log scale) deviations relative to transect 1. For example, the intercept for transect 1 is estimated as 3.91. The shift between transect 1 and transect 2 is estimated as 0.03. Therefore, the intercept for transect 2 is: 3.94.
 
-We can repeat this for each transect to obtain transect-specific intercepts, and then exponentiate them to recover the expected mean number of coypus (on the original scale) at **average temperature** (which equals 0 here because temperature has been standardised):
+We can repeat this for each transect to obtain transect-specific intercepts, and then exponentiate them to recover the expected mean number of coypus (on the original scale) at average temperature (which equals 0 here because temperature has been standardised):
 
 
 ``` r
@@ -280,28 +282,28 @@ df_intercepts <- data.frame(
 # display
 df_intercepts
 #>                                Transect Intercept_log Mean_count
-#> Transect1                     Transect1          3.90      49.60
-#> as.factorTransect2   as.factorTransect2          3.94      51.48
+#> Transect1                     Transect1          3.91      49.66
+#> as.factorTransect2   as.factorTransect2          3.94      51.41
 #> as.factorTransect3   as.factorTransect3          3.79      44.15
-#> as.factorTransect4   as.factorTransect4          3.95      51.94
-#> as.factorTransect5   as.factorTransect5          3.99      54.02
-#> as.factorTransect6   as.factorTransect6          4.39      80.75
-#> as.factorTransect7   as.factorTransect7          4.10      60.22
-#> as.factorTransect8   as.factorTransect8          3.98      53.74
-#> as.factorTransect9   as.factorTransect9          4.19      65.76
-#> as.factorTransect10 as.factorTransect10          4.55      94.53
+#> as.factorTransect4   as.factorTransect4          3.95      51.97
+#> as.factorTransect5   as.factorTransect5          3.99      53.92
+#> as.factorTransect6   as.factorTransect6          4.39      80.72
+#> as.factorTransect7   as.factorTransect7          4.10      60.24
+#> as.factorTransect8   as.factorTransect8          3.99      53.80
+#> as.factorTransect9   as.factorTransect9          4.19      65.74
+#> as.factorTransect10 as.factorTransect10          4.55      94.59
 ```
 
 We indeed estimate one intercept per transect (so 10 intercepts), and a common slope (the temperature effect) shared by all transects. Note that the `Mean_count` values are Poisson means. They are continuous (possibly non-integer) even though the observed data are integer counts. This is a key feature of Poisson models: the response is discrete, but the model is parameterised through a continuous mean.
 
-The fit is better, as shown in Figure \@ref(fig:ppcheck-nopool):
+The fit is better, as shown in Figure \@ref(fig:ppcheck-nopool).
 
 <div class="figure" style="text-align: center">
 <img src="06-glms_files/figure-html/ppcheck-nopool-1.png" alt="Model-check for the no pooling model. The x-axis shows possible values of the observed or simulated response. The y-axis shows the estimated density. Simulated distributions (blue) are compared with the observed data (black)." width="90%" />
 <p class="caption">(\#fig:ppcheck-nopool)Model-check for the no pooling model. The x-axis shows possible values of the observed or simulated response. The y-axis shows the estimated density. Simulated distributions (blue) are compared with the observed data (black).</p>
 </div>
 
-This **no pooling** model improves on the **complete pooling** model (Figure \@ref(fig:pooling-coypus)), but it remains unsatisfying. No pooling means fitting an independent model for each transect, without sharing information across groups. This creates two issues: (i) we cannot generalise conclusions beyond the specific transects observed, and (ii) we potentially waste information by assuming that each transect has nothing to learn from the others. This strategy becomes especially inefficient when some groups have few observations.
+This no pooling model improves on the complete pooling model (Figure \@ref(fig:pooling-coypus)), but it remains unsatisfying. No pooling means fitting an independent model for each transect, without sharing information across groups. This creates two issues: (i) we cannot generalise conclusions beyond the specific transects observed, and (ii) we potentially waste information by assuming that each transect has nothing to learn from the others. This strategy becomes especially inefficient when some groups have few observations.
 
 <div class="figure" style="text-align: center">
 <img src="06-glms_files/figure-html/pooling-coypus-1.png" alt="Comparison between complete pooling (black) and no pooling (red) models to predict coypu counts as a function of temperature, by transect. The no pooling model fits an independent curve for each transect, whereas complete pooling assumes a common relationship." width="90%" />
@@ -310,7 +312,7 @@ This **no pooling** model improves on the **complete pooling** model (Figure \@r
 
 ### The GLMM approach
 
-Let us return to our objective: assess the effect of temperature on coypu abundance while accounting for the hierarchical structure of the data (segments nested within transects). So far, the complete pooling and no pooling models represented two extremes: either all transects share exactly the same temperature–abundance relationship, or each transect has a completely independent relationship (via a transect-specific intercept). **Generalised linear mixed models (GLMMs)** implement a more realistic compromise, often called **partial pooling**.
+Let us return to our objective: assess the effect of temperature on coypu abundance while accounting for the hierarchical structure of the data (segments nested within transects). So far, the complete pooling and no pooling models represented two extremes: either all transects share exactly the same temperature–abundance relationship, or each transect has a completely independent relationship (via a transect-specific intercept). Generalised linear mixed models (GLMMs) implement a more realistic compromise, often called partial pooling.
 
 We build a GLMM where each transect has its own intercept—i.e., its own baseline abundance—but these intercepts are not treated as unrelated. Instead, they are modelled as random deviations around a global intercept \(\beta_0\), drawn from a common normal distribution. This means that the transect-specific intercepts \(\beta_{0j}\) (with \(j = 1,\dots,10\)) are viewed as coming from a larger population of possible transects, where baseline abundance varies across space. We capture this heterogeneity with a random effect, written here as \(\beta_{0j} \sim \text{Normal}(\beta_0, \sigma)\), where \(\sigma\) is the between-transect variability.
 
@@ -320,14 +322,14 @@ This hierarchical structure shares information across groups, which is particula
 
 Formally, the GLMM can be written as:
 
-\begin{align}
+\begin{align*}
   y_i &\sim \text{Poisson}(\theta_i) &\text{[likelihood]}\\
   \log(\theta_i) &= \beta_{0j} + \beta_1 \; \text{temp}_{i} &\text{[linear predictor]} \\
   \beta_{0j} &\sim \text{Normal}(\beta_0, \sigma) &\text{[random effect]} \\
   \beta_0 &\sim \text{Normal}(0, 1.5) &\text{[prior for the mean intercept]} \\
   \sigma &\sim \text{Exp}(1) &\text{[prior for the random-effect SD]} \\
-  \beta_1 &\sim \text{Normal}(0, 1.5) &\text{[prior for the slope]} \\
-\end{align}
+  \beta_1 &\sim \text{Normal}(0, 1.5) &\text{[prior for the slope]}
+\end{align*}
 
 #### Fitting the model with `brms`
 
@@ -361,12 +363,12 @@ summary(fit_partial)
 #> Multilevel Hyperparameters:
 #> ~Transect (Number of levels: 10) 
 #>               Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> sd(Intercept)     0.27      0.08     0.16     0.47 1.00     2119     3183
+#> sd(Intercept)     0.27      0.08     0.16     0.48 1.00     1559     2169
 #> 
 #> Regression Coefficients:
 #>           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept     4.09      0.09     3.92     4.27 1.00     2087     2747
-#> Temp          0.17      0.05     0.06     0.27 1.00     3559     4119
+#> Intercept     4.09      0.09     3.90     4.27 1.00     1691     2155
+#> Temp          0.17      0.05     0.06     0.27 1.00     3160     4342
 #> 
 #> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
@@ -375,7 +377,7 @@ summary(fit_partial)
 
 This summary reports posterior estimates for the fixed effects and the standard deviations of the random effects. The line `sd(Intercept)` corresponds to \(\sigma\), close to the value 0.3 used to simulate the data (the credible interval includes the true value). The lines `Intercept` and `Temp` provide estimates of \(\beta_0\) and \(\beta_1\) on the log scale. We will see below how to check that these estimates are close to the values used in simulation.
 
-We can also inspect posterior densities and trace plots (Figure \@ref(fig:model-diagnostics)):
+We can also inspect posterior densities and trace plots (Figure \@ref(fig:model-diagnostics)).
 
 
 ``` r
@@ -387,7 +389,7 @@ plot(fit_partial)
 <p class="caption">(\#fig:model-diagnostics)Convergence diagnostics for the partial pooling model. In the histograms (left column), the x-axis shows possible parameter values (intercept, slope, or SD) and the y-axis shows their frequency in the posterior sample. In the trace plots (right column), the x-axis shows the MCMC iteration and the y-axis shows the sampled parameter value.</p>
 </div>
 
-We can now update Figure \@ref(fig:pooling-coypus) with Figure \@ref(fig:partial-coypus):
+We can now update Figure \@ref(fig:pooling-coypus) with Figure \@ref(fig:partial-coypus).
 
 <div class="figure" style="text-align: center">
 <img src="06-glms_files/figure-html/partial-coypus-1.png" alt="Comparison among complete pooling (black), no pooling (red), and partial pooling (blue) models to predict coypu counts as a function of temperature, by transect. No pooling fits a separate curve for each transect, complete pooling assumes a common relationship, and partial pooling provides a compromise via a transect random effect." width="90%" />
@@ -396,9 +398,9 @@ We can now update Figure \@ref(fig:pooling-coypus) with Figure \@ref(fig:partial
 
 We see that the partial pooling fit is very similar to the no pooling fit, and much better than complete pooling. There is a small difference for transects with few sampling points (transects 4, 5, and 8): for those, partial pooling is closer to complete pooling. In the absence of much information for these transects, it is reasonable that their estimates are pulled toward the overall mean rather than toward extreme, transect-specific values.
 
-This is the information-sharing mechanism known as **borrowing strength**. It leads to **shrinkage**, which buffers the tendency of the no pooling (fixed-effect) model to overfit. In that sense, partial pooling also provides a form of **regularisation**.
+This is the information-sharing mechanism known as borrowing strength. It leads to shrinkage, which buffers the tendency of the no pooling (fixed-effect) model to overfit. In that sense, partial pooling also provides a form of regularisation.
 
-Model fit is validated in Figure \@ref(fig:ppcheck-partial):
+Model fit is validated in Figure \@ref(fig:ppcheck-partial).
 
 <div class="figure" style="text-align: center">
 <img src="06-glms_files/figure-html/ppcheck-partial-1.png" alt="Model-check for the partial pooling model. The x-axis shows possible values of the observed or simulated response. The y-axis shows the estimated density. Simulated distributions (blue) are compared with the observed data (black)." width="90%" />
@@ -534,7 +536,7 @@ model <- nimbleCode({
 
 Let us comment briefly on this code. In the loop `for (i in 1:n)`, we define a Poisson likelihood for each observation, `count[i] ~ dpois(theta[i])`. The intensity `theta[i]` (the expected number of coypus) depends on two components: `intercept[transect[i]]` is the intercept specific to the transect to which observation \(i\) belongs, and `beta1 * x[i]` is the linear temperature effect.
 
-The term `intercept[transect[i]]` illustrates **nested indexing**: for each observation \(i\), we retrieve the appropriate intercept from a vector of transect-specific intercepts (`intercept[j]`) using the index `transect[i]`. The vector `transect` contains, for each observation \(i\), the identifier of the transect it belongs to. For example, if observation 5 belongs to transect 3, then `transect[5] = 3` and we use `intercept[3]`. This avoids writing a double loop over transects: each observation dynamically picks the intercept that corresponds to its group.
+The term `intercept[transect[i]]` illustrates nested indexing: for each observation \(i\), we retrieve the appropriate intercept from a vector of transect-specific intercepts (`intercept[j]`) using the index `transect[i]`. The vector `transect` contains, for each observation \(i\), the identifier of the transect it belongs to. For example, if observation 5 belongs to transect 3, then `transect[5] = 3` and we use `intercept[3]`. This avoids writing a double loop over transects: each observation dynamically picks the intercept that corresponds to its group.
 
 The block `for (j in 1:nbtransects){ intercept[j] ~ dnorm(beta0, sd = sigma) }` defines the hierarchical structure: transect intercepts are not estimated independently (as in a fixed-effect model), but are treated as random draws around a global mean `beta0`, with between-transect variability `sigma`.
 
@@ -544,13 +546,13 @@ We read constants and data:
 ``` r
 my.constants <- list(
   n = nrow(sim_simple), # number of observations
-  nbtransects = transects # number of transects
+  nbtransects = transects, # number of transects
+  transect = as.numeric(sim_simple$Transect) # transect ID
 )
 
 my.data <- list(
   x = as.vector(sim_simple$Temp), # standardised covariate
-  count = sim_simple$Ragondins, # counts
-  transect = as.numeric(sim_simple$Transect) # transect ID
+  count = sim_simple$Ragondins # counts
 )
 ```
 
@@ -580,8 +582,8 @@ We also specify parameters to monitor and MCMC settings:
 
 ``` r
 parameters.to.save <- c("beta1", "beta0", "sigma")
-n.iter   <- 5000 # total iterations
-n.burnin <- 1000 # burn-in
+n.iter   <- 30000 # total iterations
+n.burnin <- 5000 # burn-in
 n.chains <- 2 # number of chains
 ```
 
@@ -598,8 +600,7 @@ mcmc.output <- nimbleMCMC(
   niter = n.iter,
   nburnin = n.burnin,
   nchains = n.chains,
-  progressBar = FALSE
-)
+  progressBar = FALSE)
 ```
 
 The results are:
@@ -610,9 +611,9 @@ The results are:
 ``` r
 MCMCsummary(object = mcmc.output, round = 2)
 #>       mean   sd 2.5%  50% 97.5% Rhat n.eff
-#> beta0 4.07 0.09 3.88 4.07  4.24 1.00  4587
-#> beta1 0.17 0.05 0.07 0.16  0.28 1.03    77
-#> sigma 0.26 0.08 0.16 0.25  0.46 1.00   856
+#> beta0 4.07 0.09 3.88 4.07  4.24    1 25420
+#> beta1 0.16 0.05 0.06 0.16  0.27    1   460
+#> sigma 0.26 0.08 0.16 0.25  0.46    1  5198
 ```
 
 As with `brms`, coefficients are estimated on the standardised temperature scale. To return to the original scale we use:
@@ -741,7 +742,7 @@ tibble(
 #>   Model                WAIC
 #>   <chr>               <dbl>
 #> 1 With temperature     542.
-#> 2 Without temperature  552.
+#> 2 Without temperature  551.
 ```
 
 #### Frequentist fit with `lme4`
@@ -766,7 +767,7 @@ fit_lme4 <- glmer(
 )
 ```
 
-Results:
+Here are the results:
 
 
 ``` r
@@ -801,24 +802,18 @@ summary(fit_lme4)
 #> Temp -0.106
 ```
 
-How to read the output?
-
-| Item | Meaning |
-|------|---------|
-| `(Intercept)` | Mean log-abundance for a typical transect at mean Temp. |
-| `Temp` | Linear effect of temperature. |
-| `Random effects` | SD (`Std.Dev`) of the random intercept. |
+How to read the output? The `(Intercept)` corresponds to the mean log-abundance expected for a typical transect at the mean temperature. The coefficient associated with `Temp` describes the linear effect of temperature on log-abundance: a positive value indicates that abundance tends to increase with temperature, whereas a negative value indicates a decrease. Finally, the `Random effects` section reports the variability among transects, summarized here by the standard deviation (`Std.Dev`) of the random intercept.
 
 You will notice that parameter estimates are very close to those obtained with `brms` and `NIMBLE`.
 
-## Summary
+## In summary
 
 + Generalised linear models (GLMs) extend linear models to situations where a normal error assumption is not appropriate.
 
-+ The general idea is to use a distribution adapted to the response -- Bernoulli/binomial for binary responses (0/1), Poisson for counts (0, 1, 2, ...) -- and to link the mean of that distribution to predictors through a link function (such as logit or log).
++ The general idea is to use a distribution adapted to the response -- Bernoulli/binomial for binary responses (0/1), Poisson for counts (0, 1, 2, etc.) -- and to link the mean of that distribution to predictors through a link function (such as logit or log).
 
 + Adding random effects allows us to model hierarchical grouping structures (e.g., sites, individuals, transects), capturing heterogeneity while sharing information across groups.
 
 + Generalised linear mixed models (GLMMs) jointly estimate fixed effects (population-level) and random effects (group-level, assumed drawn from a common distribution).
 
-+ A *complete pooling* model ignores group structure and assumes all data follow the same relationship. This can bias conclusions if groups truly differ. A *no pooling* model fits separate relationships per group with no information sharing, leading to highly variable estimates when some groups have small sample sizes. *Partial pooling* (GLMMs / hierarchical models) is a compromise: groups have their own parameters, but these are linked by a common distribution. This improves stability while still respecting between-group differences.
++ A *complete pooling* model ignores group structure and assumes all data follow the same relationship. This can bias conclusions if groups truly differ. A *no pooling* model fits separate relationships for each group with no information sharing, leading to highly uncertain and variable group-specific estimates when some groups have small sample sizes. *Partial pooling* (GLMMs / hierarchical models) is a compromise: groups have their own parameters, but these are linked through a common distribution. This shrinks poorly informed group-specific estimates toward the overall mean, reducing their variance while still allowing groups to differ from one another.

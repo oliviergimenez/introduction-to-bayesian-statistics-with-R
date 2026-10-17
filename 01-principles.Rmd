@@ -6,7 +6,7 @@ In this chapter, we lay the foundations by revisiting a few probability concepts
 
 ## Bayes’ theorem
 
-Let us not delay any further and get to the heart of the matter. Bayesian statistics relies on Bayes’ theorem (or Bayes’ formula), whose first formulation is attributed to the mathematician and Reverend Thomas Bayes. This theorem was published in 1763, two years after Bayes’ death, thanks to the efforts of his friend Richard Price. It was also discovered independently by Pierre-Simon Laplace.
+Let us not delay any further and get to it. Bayesian statistics relies on Bayes’ theorem (or Bayes’ formula), whose first formulation is attributed to the mathematician and Reverend Thomas Bayes. This theorem was published in 1763, two years after Bayes’ death, thanks to the efforts of his friend Richard Price. It was also discovered independently by Pierre-Simon Laplace.
 
 Bayes’ theorem concerns conditional probabilities, which can sometimes be a bit tricky to understand. The conditional probability of an event A given an event B, denoted $\Pr(A \mid B)$, is the probability that A occurs, revised by taking into account the additional information that event B has occurred. For example, imagine that one of your friends rolls a (fair) die and asks you for the probability that the result is a six (A). Your answer is 1/6 because each face of the die has the same chance of appearing. Now, imagine that you are told that the number obtained is even (B) before you answer. Since there are only three even numbers, and only one of them is six, you can revise your answer: $\Pr(A \mid B) = 1/3$.
 
@@ -23,13 +23,13 @@ Rather than using letters at the risk of getting confused, I find it easier to r
 $$\Pr(\text{hypothesis} \mid \text{data}) = \frac{ \Pr(\text{data} \mid \text{hypothesis}) \; \Pr(\text{hypothesis})}{\Pr(\text{data})}.$$
 
 The hypothesis can be a parameter such as the probability that a disease occurs, or regression coefficients linking this probability to risk factors (for example, place of residence, smoking). Bayes’ theorem tells us how to obtain the probability of a hypothesis from the available data.  
-This is relevant because, think about it: this is exactly what the scientific method does. We want to know how plausible a hypothesis is given data that we have collected, and perhaps compare several hypotheses with one another. From this point of view, Bayesian reasoning aligns with scientific reasoning, which probably explains why the Bayesian framework feels so natural for doing and understanding statistics.
+This is relevant because, think about it, this is exactly what the scientific method does. We want to know how plausible a hypothesis is given data that we have collected, and perhaps compare several hypotheses with one another. From this point of view, Bayesian reasoning aligns with scientific reasoning, which probably explains why the Bayesian framework feels so natural for doing and understanding statistics.
 
 You might then ask why Bayesian statistics is not the norm. For a long time, implementing Bayes’ theorem was limited by computational difficulties, as we will see in the next chapter. Fortunately, increases in computing power and the development of new algorithms have led to a marked rise of the Bayesian approach over the past thirty years.
 
 ## What is Bayesian statistics? {#statbayes}
 
-Typical statistical problems consist in estimating one (or several) parameters from available data. Let us denote this parameter (or these parameters) generically, say $\theta$. To estimate $theta$, you are probably more familiar with the frequentist approach than with the Bayesian approach. The frequentist approach, in particular maximum likelihood estimation, assumes that parameters are fixed but unknown. Classical estimators are therefore generally point values; for instance, an estimator of the probability of obtaining a face of a die is the number of times that face was observed divided by the number of times the die was rolled. The Bayesian approach assumes that parameters are not fixed and follow an unknown distribution. A probability distribution is a mathematical expression that gives the probability that a random variable takes certain values. It can be discrete (for example, the Bernoulli distribution, the binomial distribution, or the Poisson distribution) or continuous (such as the normal or Gaussian distribution).
+Typical statistical problems consist in estimating one (or several) parameters from available data. Let us denote this parameter (or these parameters) generically, say $\theta$. To estimate $\theta$, you are probably more familiar with the frequentist approach than with the Bayesian approach. The frequentist approach, in particular maximum likelihood estimation, assumes that parameters are fixed but unknown. Classical estimators are therefore generally point values; for instance, an estimator of the probability of obtaining a face of a die is the number of times that face was observed divided by the number of times the die was rolled. The Bayesian approach assumes that parameters are not fixed and follow an unknown distribution. A probability distribution is a mathematical expression that gives the probability that a random variable takes certain values. It can be discrete (for example, the Bernoulli distribution, the binomial distribution, or the Poisson distribution) or continuous (such as the normal or Gaussian distribution).
 
 The Bayesian approach rests on the idea that you start with some knowledge about the system even before studying it yourself. Then, you collect data and update this prior knowledge based on the observations. This updating process relies on Bayes’ theorem. In simplified form, taking $A = \theta$ and $B = \text{data}$, Bayes’ theorem makes it possible to estimate the parameter $\theta$ from the data as follows:
 
@@ -49,7 +49,7 @@ This quantity normalizes the posterior distribution so that it integrates to 1. 
 $\displaystyle \int{\frac{\Pr(\text{data} \mid \theta) \times \Pr(\theta)}{\Pr(\text{data})} \, d\theta } = 1$.
 And since $\Pr(\text{data})$ does not depend on $\theta$, we have
 $\Pr(\text{data}) = \int{\Pr(\text{data} \mid \theta) \times \Pr(\theta) \, d\theta}$.
-This is an integral whose dimension equals the number of parameters $\text{theta}$ to estimate: for two parameters, a double integral; for three parameters, a triple integral; and so on. However, beyond three dimensions, it becomes difficult, even impossible, to compute this integral. This is one of the reasons why the Bayesian approach was not used earlier, and why we need algorithms to estimate posterior distributions, as I explain in Chapter \@ref(mcmc). In the meantime, we will work through a relatively simple example in which the posterior distribution has an explicit form.
+This is an integral whose dimension equals the number of parameters to estimate: for two parameters, a double integral; for three parameters, a triple integral; and so on. However, beyond three dimensions, it becomes difficult, even impossible, to compute this integral. This is one of the reasons why the Bayesian approach was not used earlier, and why we need algorithms to estimate posterior distributions, as I explain in Chapter \@ref(mcmc). In the meantime, we will work through a relatively simple example in which the posterior distribution has an explicit form.
 
 ## A running example
 
@@ -152,15 +152,15 @@ In the classical (or frequentist) approach, we estimate the survival probability
 
 How do we justify this rather intuitive idea mathematically? Read carefully the end of the previous paragraph. The idea of looking for the value that gives the largest probability amounts to maximizing something. But what exactly? The probability of the data, given a certain model parameterized by $\theta$—in other words, the likelihood, or $\Pr(\text{data}|\theta)$, which we saw in Section \@ref(statbayes). Classical estimation therefore relies on maximizing the likelihood—or rather the likelihood function, i.e. the likelihood considered as a function of $\theta$.
 
-In our case, we have a binomial experiment: we follow $n$ coypus over the winter, each having a probability $\theta$ of surviving. We know the probability of each possible outcome (the probability mass function). For example, the probability that no coypu survives is $(1-\theta)^n$, because each of the $n$ individuals dies with probability $1-\text{theta}$. If we take, for example, a survival probability of 0.5, we have $(1-0.5)^{57} \approx 0$. We can compute this probability in R with the `dbinom()` function:
+In our case, we have a binomial experiment: we follow $n$ coypus over the winter, each having a probability $\theta$ of surviving. We know the probability of each possible outcome (the probability mass function). For example, the probability that no coypu survives is $(1-\theta)^n$, because each of the $n$ individuals dies with probability $1-\theta$. If we take, for example, a survival probability of 0.5, we have $(1-0.5)^{57} \approx 0$. We can compute this probability in R with the `dbinom()` function:
 
 ```{r,collapse=TRUE}
 dbinom(x = 0, size = 57, prob = 1 - 0.5)
 ```
 
-where the first argument `x = 0` corresponds to no coypu alive. Conversely, the probability that all survive is $\theta^n$, which has the same value. You can check in `R` with `dbinom(x = 57, size = 57, prob = 0.5)`. If exactly one coypu survives, then one of the $n$ survives with probability $\theta$, and the other $n-1$ die with probability $(1-\theta)^{n-1}$. Since any of the $n$ coypus can be the one that survives, we obtain a total probability of $n,\theta,(1-\theta)^{n-1}$. We can compute this probability with `dbinom(x = 1, size = 57, prob = 0.5)`. More generally, the probability that $y$ individuals survive is given by $\displaystyle \binom{n}{y}\theta^y(1-\theta)^{n-y}$. If we consider this expression as a function of $\theta$ (and not of $y$), we obtain the likelihood function $\displaystyle \mathcal{L}(\theta) = \binom{n}{y} \theta^y (1 - \theta)^{n - y}$. The term $\displaystyle \binom{n}{y}$ is called the binomial coefficient and is read “$y$ out of $n$”. It corresponds to the number of different ways to choose $y$ survivors among the $n$ coypus, without regard to their order.
+where the first argument `x = 0` corresponds to no coypu alive. Conversely, the probability that all survive is $\theta^n$, which has the same value. You can check in `R` with `dbinom(x = 57, size = 57, prob = 0.5)`. If exactly one coypu survives, then one of the $n$ survives with probability $\theta$, and the other $n-1$ die with probability $(1-\theta)^{n-1}$. Since any of the $n$ coypus can be the one that survives, we obtain a total probability of $n\theta(1-\theta)^{n-1}$. We can compute this probability with `dbinom(x = 1, size = 57, prob = 0.5)`. More generally, the probability that $y$ individuals survive is given by $\displaystyle \binom{n}{y}\theta^y(1-\theta)^{n-y}$. If we consider this expression as a function of $\theta$ (and not of $y$), we obtain the likelihood function $\displaystyle \mathcal{L}(\theta) = \binom{n}{y} \theta^y (1 - \theta)^{n - y}$. The term $\displaystyle \binom{n}{y}$ is called the binomial coefficient and is read “$y$ out of $n$”. It corresponds to the number of different ways to choose $y$ survivors among the $n$ coypus, without regard to their order.
 
-We can plot this likelihood in `R` as in Figure \@ref(fig:survie-vraisemblance-mle):
+We can plot this likelihood in `R` as in Figure \@ref(fig:survie-vraisemblance-mle). Our goal is to find the value of $\theta$ that maximizes this function. 
 
 ```{r survie-vraisemblance-mle, echo = FALSE, fig.cap = "Likelihood function for the winter survival probability of the coypu, computed from $y=19$ survivors out of $n=57$ individuals monitored by GPS. The maximum likelihood estimate is indicated by the red dashed line.", dpi = 600}
 y <- 19
@@ -181,12 +181,12 @@ df %>%
   theme_minimal()
 ```
 
-Our goal is to find the value of $\theta$ that maximizes this function. In other words, we look for the survival value (on the x-axis in Figure \@ref(fig:survie-vraisemblance-mle)) that maximizes the likelihood (on the y-axis). This value corresponds to the maximum likelihood estimator, often denoted $\hat{\theta}$. To do this, it is often more convenient to work with the logarithm of the likelihood (the log-likelihood), because sums are numerically more stable and easier to differentiate than products:
+In other words, we look for the survival value (on the x-axis in Figure \@ref(fig:survie-vraisemblance-mle)) that maximizes the likelihood (on the y-axis). This value corresponds to the maximum likelihood estimator, often denoted $\hat{\theta}$. To do this, it is often more convenient to work with the logarithm of the likelihood (the log-likelihood), because sums are numerically more stable and easier to differentiate than products:
 
 $$
 \ell(\theta) = \log \mathcal{L}(\theta) = \log \binom{n}{y} + y \log \theta + (n - y) \log (1 - \theta).
 $$
-The first term, $\displaystyle \log \binom{n}{y}$, does not depend on $\theta$, so we can ignore it in what follows. We then differentiate the log-likelihood with respect to $\text{theta}$:
+The first term, $\displaystyle \log \binom{n}{y}$, does not depend on $\theta$, so we can ignore it in what follows. We then differentiate the log-likelihood with respect to $\theta$:
 
 $$
 \displaystyle \frac{d\ell(\theta)}{d\theta} = \frac{y}{\theta} - \frac{n - y}{1 - \theta}.
@@ -217,7 +217,7 @@ The direct calculation $\hat{\theta}=y/n$ and the result of calling the glm func
 
 ## And in the Bayesian framework?
 
-In the Bayesian approach, we start by expressing our prior knowledge about the quantity we want to estimate—here, the winter survival probability `theta`. We know that `theta` is a continuous variable between 0 and 1. A natural prior distribution in this case is the beta distribution. The beta distribution is defined by two parameters, $a$ and $b$, which control its shape:
+In the Bayesian approach, we start by expressing our prior knowledge about the quantity we want to estimate—here, the winter survival probability $\theta$. We know that $\theta$ is a continuous variable between 0 and 1. A natural prior distribution in this case is the beta distribution. The beta distribution is defined by two parameters, $a$ and $b$, which control its shape:
 
 $$
 q(\theta \mid a, b) = \frac{1}{\text{Beta}(a, b)}{\theta^{a - 1}} {(1-\theta)^{b - 1}}
@@ -229,7 +229,7 @@ $$
 \text{Beta}(a, b) = \frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}, \quad \Gamma(n) = (n-1)!
 $$
 
-You can forget these equations if you are not comfortable with them. Let us instead visualize this distribution as in Figure \@ref(fig:beta-exemples):
+You can forget these equations if you are not comfortable with them. Let us instead visualize this distribution as in Figure \@ref(fig:beta-exemples). 
 
 ```{r beta-exemples, echo = FALSE, fig.cap = "Examples of beta distributions for different values of parameters $a$ and $b$. In each panel, the shaded areas illustrate the probability of observing a value within a given interval.", dpi = 600}
 
@@ -344,7 +344,7 @@ $$
 
 In other words, we again obtain a beta distribution, with updated parameters $a + y$ and $b + n - y$. We say that the binomial and beta distributions are conjugate: when we use a beta distribution as the prior for a probability parameter in a binomial model, the resulting posterior distribution is also a beta distribution. If we use a uniform prior between 0 and 1 (i.e. Beta(1,1)), we obtain that the posterior distribution of winter survival is
 $\text{Beta}(1+19, 1+57-19) = \text{Beta}(20, 39)$.
-Moreover, the posterior distribution is known, which greatly facilitates computations and interpretation. For example, we know that the mean of $\text{Beta}(a, b)$ is $\displaystyle \frac{a}{a+b}$, i.e. $\frac{20}{59} \approx 0.339$. We can compare this value to the maximum likelihood estimator $19/57 \approx 0.333$. We can also visualize the posterior distribution as in Figure @ref(fig:posterior-survie), since we know the equation of the beta density:
+Moreover, the posterior distribution is known, which greatly facilitates computations and interpretation. For example, we know that the mean of $\text{Beta}(a, b)$ is $\displaystyle \frac{a}{a+b}$, i.e. $\frac{20}{59} \approx 0.339$. We can compare this value to the maximum likelihood estimator $19/57 \approx 0.333$. We can also visualize the posterior distribution as in Figure \@ref(fig:posterior-survie), since we know the equation of the beta density:
 
 ```{r posterior-survie, echo = FALSE, fig.cap = "Uniform prior (red) and posterior distribution (black) of the coypu winter survival probability. The blue dashed line corresponds to the maximum likelihood estimate.", dpi = 600}
 df_post <- data.frame(

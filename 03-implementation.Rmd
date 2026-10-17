@@ -140,7 +140,7 @@ And the 95% credible interval:
 quantile(mcmc.output$chain1[,"theta"], probs = c(2.5, 97.5)/100)
 ```
 
-Let us now visualize the posterior distribution of $\theta$ as a histogram:
+Let us now visualize the posterior distribution of $\theta$ as a histogram (\@ref(fig:posterior-theta)):
 
 ```{r posterior-theta, fig.cap="Histogram of the posterior distribution of the survival probability (\\(\\theta\\))."}
 mcmc.output$chain1[,"theta"] %>%
@@ -164,7 +164,7 @@ To obtain the most common numerical summaries, we use `MCMCsummary()`:
 MCMCsummary(object = mcmc.output, round = 2)
 ```
 
-We can also draw a caterpillar plot with `MCMCplot()` to visualize posterior distributions:
+We can also draw a caterpillar plot with `MCMCplot()` to visualize posterior distributions (\@ref(fig:caterpilla-theta)):
 
 ```{r caterpilla-theta, fig.cap="Caterpillar plot of the posterior distribution of the survival probability (\\(\\theta\\))."}
 MCMCplot(object = mcmc.output, params = 'theta')
@@ -172,7 +172,7 @@ MCMCplot(object = mcmc.output, params = 'theta')
 
 The point represents the posterior median, the thick bar the 50% credible interval, and the thin bar the 95% credible interval.
 
-We can plot the MCMC chain (trace plot) and the associated posterior density with `MCMCtrace()`:
+We can plot the MCMC chain (trace plot) and the associated posterior density with `MCMCtrace()` (\@ref(fig:trace-theta)):
 
 ```{r trace-theta, fig.cap="Trace plot and posterior density of the survival probability (\\(\\theta\\))."}
 MCMCtrace(object = mcmc.output,
@@ -181,7 +181,7 @@ MCMCtrace(object = mcmc.output,
           params = "theta")
 ```
 
-These plots are used to assess chain convergence and to detect potential estimation issues (see Chapter \@ref(mcmc)). We can also add the diagnostics discussed earlier:
+These plots are used to assess chain convergence and to detect potential estimation issues (see Chapter \@ref(mcmc)). We can also add the diagnostics discussed earlier (\@ref(fig:trace-theta2)):
 
 ```{r trace-theta2, fig.cap="Trace plot and posterior density of the survival probability (\\(\\theta\\)) with convergence diagnostics."}
 MCMCtrace(object = mcmc.output,
@@ -221,7 +221,7 @@ mean(lambda)
 quantile(lambda, probs = c(2.5, 97.5)/100)
 ```
 
-Life expectancy is approximately one year. We can also visualize the posterior distribution of life expectancy:
+Life expectancy is approximately one year. We can also visualize the posterior distribution of life expectancy (\@ref(fig:hist-life-nimble)):
 
 ```{r hist-life-nimble, fig.cap="Histogram of the posterior distribution of life expectancy."}
 lambda %>%
@@ -350,7 +350,7 @@ draws_fit %>%
 ```
 
 In `brms`, we can assess the convergence of the MCMC chains (Figure \@ref(fig:trace-surviebrms)):
-```{r trace-surviebrms, fig.cap = "Histogram of the posterior distribution and trace plot of the survival probability on the logit scale (b). In the histogram, the x-axis represents the possible values of the intercept (logit scale) and the y-axis the frequency of the simulated values. In the trace plot, the x-axis corresponds to the MCMC iteration number and the y-axis to the simulated values of the intercept (logit scale).", dpi = 600}
+```{r trace-surviebrms, fig.cap = "Histogram of the posterior distribution and trace plot of the survival probability on the logit scale (b). In the histogram (left), the x-axis represents the possible values of the intercept (logit scale) and the y-axis the frequency of the simulated values. In the trace plot (right), the x-axis corresponds to the MCMC iteration number and the y-axis to the simulated values of the intercept (logit scale).", dpi = 600}
 plot(bayes.brms)
 ```
 
@@ -367,7 +367,7 @@ summarize_draws(lambda) # summary of draws: mean, median, intervals
 ```
 
 Life expectancy is approximately one year. We can also visualize the posterior distribution of life expectancy (Figure \@ref(fig:hist-life)):
-```{r hist-life, fig.cap = "Histogram of the posterior distribution of life expectancy. The x-axis represents the different possible values of life expectancy. The vertical axis indicates the number of simulated draws (Count) for each value.", dpi = 600}
+```{r hist-life, fig.cap = "Histogram of the posterior distribution of life expectancy. The x-axis represents the different possible values of life expectancy. The vertical axis indicates the number of simulated draws (count) for each value.", dpi = 600}
 lambda %>%
   as_tibble() %>%
   ggplot() +
@@ -416,7 +416,7 @@ You can check that the results are close to those obtained with the default prio
 summary(bayes.brms)
 ```
 
-## Summary
+## In summary
 
 - `NIMBLE` makes it possible to model both simple situations and complex models, with great flexibility.
 

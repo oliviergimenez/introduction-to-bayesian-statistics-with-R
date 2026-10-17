@@ -1,4 +1,11 @@
 \usepackage{booktabs}
+\usepackage{float}
+
+% Réduire légèrement la taille du code et des sorties R
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{
+  commandchars=\\\{\},
+  fontsize=\footnotesize
+}
 
 \newenvironment{rmdblock}[1]
   {\begin{shaded*}
@@ -14,12 +21,16 @@
   \end{itemize}
   \end{shaded*}
   }
+
 \newenvironment{rmdnote}
   {\begin{rmdblock}{note}}
   {\end{rmdblock}}
+
 \newenvironment{rmdtip}
   {\begin{rmdblock}{tip}}
   {\end{rmdblock}}
+
 \newenvironment{rmdwarning}
   {\begin{rmdblock}{warning}}
   {\end{rmdblock}}
+  

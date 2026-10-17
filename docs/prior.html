@@ -7,7 +7,7 @@
 <title>Chapter 4 Prior distributions | Introduction to Bayesian Statistics with R</title>
 <meta name="author" content="Olivier Gimenez">
 <meta name="description" content="4.1 Introduction In this chapter, we will explore a fundamental aspect of Bayesian statistics: the role of prior distributions, or priors. We will see how these priors interact with the data via...">
-<meta name="generator" content="bookdown 0.43 with bs4_book()">
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
 <meta property="og:title" content="Chapter 4 Prior distributions | Introduction to Bayesian Statistics with R">
 <meta property="og:type" content="book">
 <meta property="og:url" content="https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/prior.html">
@@ -18,7 +18,7 @@
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Roboto-0.4.10/font.css" rel="stylesheet">
-<script src="libs/bs3compat-0.9.0/transition.js"></script><script src="libs/bs3compat-0.9.0/tabs.js"></script><script src="libs/bs3compat-0.9.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
 <script src="libs/bs4_book-1.0.0/bs4_book.js"></script><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-MTKSQWQE5K"></script><script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -34,7 +34,6 @@
     div.csl-bib-body { }
     div.csl-entry {
       clear: both;
-          margin-bottom: 0em;
         }
     .hanging div.csl-entry {
       margin-left:2em;
@@ -145,7 +144,7 @@ Figure 4.1: Combined effect of the prior and sample size on the posterior distri
 </h3>
 <p>Let us go back to our running example on estimating a survival probability, but making it slightly more complex to account for a common issue when studying animal populations: imperfect detection of individuals. Indeed, depending on behavior or field conditions, an animal may very well be alive and present, but not detected at the time of sampling. To correct this bias, capture–recapture protocols are often used, which rely on individual identification of animals, via a ring, a coat pattern, a genetic profile, etc.</p>
 <p>An individual can thus be detected (1) or not (0), and we code for example 101 which means: seen the first year, missed the second, then seen again the third. In the simplest model, we assume a constant survival probability <span class="math inline">\(\theta\)</span> and a constant detection probability <span class="math inline">\(p\)</span>. The likelihood for history 101 is therefore: <span class="math inline">\(\Pr(101)=\theta\,(1-p)\,\theta\,p\)</span>. To obtain the full likelihood, we perform this calculation for each individual and assume that all share the same <span class="math inline">\(\theta\)</span> and <span class="math inline">\(p\)</span>, and that they are independent.</p>
-<p>To take a break from coypus, let us look at the White-throated Dipper (<em>Cinclus cinclus</em>), a bird studied for more than 40 years by Gilbert Marzolin, a mathematics teacher passionate about ornithology with whom I had the chance to work. We have capture–recapture data here over 7 years (1981–1987) for more than 200 birds.</p>
+<p>To take a break from coypus, let us look at the White-throated Dipper (<em>Cinclus cinclus</em>), a bird studied for more than 40 years by Gilbert Marzolin, a mathematics teacher passionate about ornithology with whom I had the chance to work. We have capture–recapture data here over 7 years (1981-1987) for more than 200 birds.</p>
 <p>We will start with a non-informative prior on survival probability, say a <span class="math inline">\(\text{Beta}(1,1)\)</span>. This will be our model A. As an alternative prior, we can draw on accumulated knowledge for similar species. In passerines, for instance, there is a relationship between body mass and survival probability: on average, heavier birds live longer. This allometric relationship was quantified by <span class="citation">McCarthy (<a href="r%C3%A9f%C3%A9rences.html#ref-mccarthy2007">2007</a>)</span> via a linear regression (see Chapter <a href="lms.html#lms">5</a>), based on survival and mass data for 27 European passerine species. Using this regression for passerines in the specific case of the dipper, and knowing that the dipper weighs on average 59.8 grams, we can predict its annual survival probability. The model thus provides an estimate of 0.57 with a standard error of 0.075. These values allow us to define an informative prior, in the form of a normal distribution centered at 0.57 with variance <span class="math inline">\(0.075^2\)</span>. This will be our model B.</p>
 <p>We thus obtain the following results for the dipper:</p>
 <div class="inline-table"><table class="table table-sm">
@@ -215,7 +214,7 @@ Figure 4.1: Combined effect of the prior and sample size on the posterior distri
 Figure 4.2: Comparison of posterior estimates of dipper survival according to the type of prior and study duration. Each point represents the posterior mean, with its 95% credible interval. The grey line indicates the survival value from the meta-analysis for passerines (0.57).
 </p>
 </div>
-<p>This example shows that information from the literature (here an allometric mass–survival relationship obtained via a meta-analysis) can be used to build a relevant informative prior, capable of substantially improving the precision of estimates, especially when data are limited. This approach offers a low-cost alternative to lengthening field protocols, provided of course that the (relatively simple) question remains the estimation of a single survival.</p>
+<p>This example shows that information from the literature (here an allometric mass-survival relationship obtained via a meta-analysis) can be used to build a relevant informative prior, capable of substantially improving the precision of estimates, especially when data are limited. This approach offers a low-cost alternative to lengthening field protocols, provided of course that the (relatively simple) question remains the estimation of a single survival.</p>
 </div>
 <div id="moment-matching-method" class="section level3" number="4.4.2">
 <h3>
@@ -244,12 +243,12 @@ Figure 4.2: Comparison of posterior estimates of dipper survival according to th
 <span><span class="co"># empirical mean of the draws </span></span>
 <span><span class="co"># (should be close to 0.57)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">ech_prior</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.5706608</span></span>
+<span><span class="co">#&gt; [1] 0.5706556</span></span>
 <span><span class="co"># empirical standard deviation of the draws </span></span>
 <span><span class="co"># (should be close to 0.075)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">ech_prior</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.07393642</span></span></code></pre></div>
-<p>We can therefore adopt a prior <span class="math inline">\(\text{Beta}(a=24.3,\,b=18.3)\)</span> to incorporate the mean information and its variability obtained from the allometric survival–mass relationship.</p>
+<span><span class="co">#&gt; [1] 0.07523938</span></span></code></pre></div>
+<p>We can therefore adopt a prior <span class="math inline">\(\text{Beta}(a=24.3,\,b=18.3)\)</span> to incorporate the mean information and its variability obtained from the allometric survival-mass relationship.</p>
 <p>The moment-matching method does not apply only to probabilities. It can also be used to construct a prior for a real-valued parameter, for example the effect of coypu body mass on survival (see Chapter <a href="lms.html#lms">5</a>). Suppose an expert says: “I am 80% sure that parameter <span class="math inline">\(\theta\)</span> lies between –0.15 and 0.25.” This sentence defines an 80% credible interval: <span class="math inline">\(\Pr(\theta \in [-0.15,0.25]) = 0.80\)</span>. We seek a normal prior <span class="math inline">\(\theta \sim N(\mu,\sigma^2)\)</span> that reflects exactly this information.</p>
 <p>We can start with the mean <span class="math inline">\(\mu\)</span>. The interval is symmetric, so we can directly deduce that the mean <span class="math inline">\(\mu\)</span> of the prior is the midpoint of the interval: <span class="math inline">\(\displaystyle{\mu = \frac{-0.15+0.25}{2}}=0.05\)</span>.</p>
 <p>Now let us move to the standard deviation <span class="math inline">\(\sigma\)</span>. The expert states that 80% of the values of <span class="math inline">\(\theta\)</span> are between –0.15 and 0.25. For a normal distribution, this proportion can be written as <span class="math inline">\(\Pr(\mu - z\,\sigma \leq \theta \leq \mu + z \, \sigma) = 0.80\)</span>. This means that 80% of the mass of the distribution is contained in an interval centered on <span class="math inline">\(\mu\)</span> and of width <span class="math inline">\(2z\sigma\)</span>. For a level of 80%, the value of <span class="math inline">\(z\)</span> is about 1.2816 (obtained via <code>qnorm(0.90)</code>, where 0.90 is the upper quantile <span class="math inline">\(1−\alpha/2 = 1-20/2\)</span> with <span class="math inline">\((1−\alpha)\% = 80\%\)</span> and thus <span class="math inline">\(\alpha = 0.20\)</span>). Finally, we obtain <span class="math inline">\(\sigma = \displaystyle \frac{0.25-(-0.15)}{2 \times 1.2816} \approx 0.156\)</span>. Here is the calculation in <code>R</code>:</p>
@@ -321,9 +320,9 @@ Figure 4.4: Comparison of two priors obtained for the probability <span class="m
 </div>
 <p>There are also invariant priors, that is, priors whose shape accounts for the scale of the parameter. Jeffreys’ prior is an example: it maximizes the information brought by the data, while remaining invariant under reparameterization. For example, for a probability <span class="math inline">\(\theta\)</span>, Jeffreys’ prior is <span class="math inline">\(\text{Beta}(0.5, 0.5)\)</span>. This prior is less flat than a uniform <span class="math inline">\(\text{Beta}(1, 1)\)</span>. It is often used when one wants an objective approach, without introducing subjective information. In practice, however, Jeffreys’ prior is difficult to compute, and we will prefer the simulation-based approach to ensure that transformed parameters have reasonable priors.</p>
 </div>
-<div id="summary-1" class="section level2" number="4.6">
+<div id="in-summary-3" class="section level2" number="4.6">
 <h2>
-<span class="header-section-number">4.6</span> Summary<a class="anchor" aria-label="anchor" href="#summary-1"><i class="fas fa-link"></i></a>
+<span class="header-section-number">4.6</span> In summary<a class="anchor" aria-label="anchor" href="#in-summary-3"><i class="fas fa-link"></i></a>
 </h2>
 <ul>
 <li><p>The richer the data are, the less the prior influences the posterior estimate.</p></li>
@@ -331,46 +330,6 @@ Figure 4.4: Comparison of two priors obtained for the probability <span class="m
 <li><p>Moment-matching methods offer a practical way to transform and encode knowledge into the parameters of distributions that can serve as priors (beta or normal, for example).</p></li>
 <li><p>When should you use which type of prior?</p></li>
 </ul>
-<div class="inline-table"><table class="table table-sm">
-<colgroup>
-<col width="10%">
-<col width="32%">
-<col width="28%">
-<col width="29%">
-</colgroup>
-<thead><tr class="header">
-<th>Type of prior</th>
-<th>Recommended use</th>
-<th>Advantages</th>
-<th>Precautions</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>Informative</td>
-<td>When one has solid information (expertise, meta-analysis, etc.)</td>
-<td>Incorporates available knowledge, useful with little data</td>
-<td>Risk of bias if poorly calibrated</td>
-</tr>
-<tr class="even">
-<td>Weakly informative</td>
-<td>By default if one wants to guide inference without constraining it</td>
-<td>Protects against implausible values, improves numerical stability</td>
-<td>Must be adapted to the scale of the parameter</td>
-</tr>
-<tr class="odd">
-<td>Non-informative</td>
-<td>Exploratory cases, or to let the data speak</td>
-<td>Does not a priori favor any particular value</td>
-<td>Can be misleading on transformed scales (logit, log)</td>
-</tr>
-<tr class="even">
-<td>Reference / Jeffreys</td>
-<td>When one seeks an invariant approach (a <span class="math inline">\(\text{Beta}(0.5,0.5)\)</span> in the running example)</td>
-<td>Invariant under changes of parameterization</td>
-<td>Sometimes difficult to compute or to interpret</td>
-</tr>
-</tbody>
-</table></div>
 </div>
 </div>
   <div class="chapter-nav">
@@ -390,7 +349,7 @@ Figure 4.4: Comparison of two priors obtained for the probability <span class="m
 </ul>
 </li>
 <li><a class="nav-link" href="#surprise"><span class="header-section-number">4.5</span> Beware of so-called non-informative priors</a></li>
-<li><a class="nav-link" href="#summary-1"><span class="header-section-number">4.6</span> Summary</a></li>
+<li><a class="nav-link" href="#in-summary-3"><span class="header-section-number">4.6</span> In summary</a></li>
 </ul>
 
       <div class="book-extra">
@@ -408,7 +367,7 @@ Figure 4.4: Comparison of two priors obtained for the probability <span class="m
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>Introduction to Bayesian Statistics with R</strong>: using NIMBLE and brms" was written by Olivier Gimenez. It was last built on 2026-08-05.</p>
+    <p>"<strong>Introduction to Bayesian Statistics with R</strong>: using NIMBLE and brms" was written by Olivier Gimenez. It was last built on 2026-10-17.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

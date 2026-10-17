@@ -11,7 +11,7 @@ This chapter presents the application of Bayesian statistics to linear regressio
 
 To change things a bit, I suggest using `NIMBLE` and `brms` on an example different from survival estimation. Let us focus on linear regression.  
 
-Let us start by laying out the foundations of our linear model. We have $n$ measurements of a response variable $y_i$ with $i$ ranging from 1 to $n$. Think for example of the mass (in kilograms) of our coypus in the running example. We associate each measurement with an explanatory variable $x_i$, for example the average outdoor temperature in winter (in degrees Celsius) for our coypus. We want to study the effect of temperature on mass. The simplest assumption is a linear relationship between the two, so we use a linear regression model. The model includes an intercept $\beta_0$, and a slope $\beta_1$ that describes the effect of $x_i$ on $y_i$, or of temperature on coypu mass. We also need a parameter to describe residual variability represented by a variance parameter $\sigma^2$, which captures the part of variation in the $y_i$ not explained by the $x_i$. You have probably already encountered this model in the form: $y_i = \beta_0 + \beta_1 x_i + \varepsilon_i$ where the errors $\varepsilon_i$ are assumed independent and normally distributed with mean 0 and variance $\sigma^2$. 
+Let us start by laying out the foundations of our linear model. We have $n$ measurements of a response variable $y_i$ with $i$ ranging from 1 to $n$. Think for example of the mass (in kilograms) of our coypus in the running example. We associate each measurement with an explanatory variable $x_i$, for example the average temperature in winter (in degrees Celsius). We want to study the effect of temperature on mass. The simplest assumption is a linear relationship between the two, so we use a linear regression model. The model includes an intercept $\beta_0$, and a slope $\beta_1$ that describes the effect of $x_i$ on $y_i$, or of temperature on coypu mass. We also need a parameter to describe residual variability represented by a variance parameter $\sigma^2$, which captures the part of variation in the $y_i$ not explained by the $x_i$. You have probably already encountered this model in the form: $y_i = \beta_0 + \beta_1 x_i + \varepsilon_i$ where the errors $\varepsilon_i$ are assumed independent and normally distributed with mean 0 and variance $\sigma^2$. 
 
 The intercept $\beta_0$ gives us the mass when the temperature is 0 degrees ($x_i = 0$). The parameter $\beta_1$ tells us the change in the response variable for a one‑unit increase (here 1 degree Celsius) in the explanatory variable (hence the term “slope” for this parameter). In general, it is (strongly) recommended to center (subtract the mean) and scale (divide by the standard deviation) the values of the explanatory variable for numerical and interpretational reasons. Numerical first, because it allows algorithms, whether frequentist or Bayesian, not to get lost in corners of the parameter space. Interpretation next, because the intercept $\beta_0$ is then interpreted as the value of the response variable for an average value of the explanatory variable. 
 
@@ -25,7 +25,7 @@ Let us return to our example. To simulate data according to the linear regressio
 
 ``` r
 beta0 <- 0.1 # true value of the intercept
-beta1 <- 1 # true value of the coefficient of x
+beta1 <- 1 # true value of the slope
 sigma <- 0.5 # standard deviation of the errors
 ```
 
@@ -70,7 +70,7 @@ Let's take a look at the numerical summaries and the convergence diagnostics:
 ``` r
 summary(lm.brms)
 #>  Family: gaussian 
-#>   Links: mu = identity; sigma = identity 
+#>   Links: mu = identity 
 #> Formula: y ~ x 
 #>    Data: data (Number of observations: 100) 
 #>   Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
@@ -78,12 +78,12 @@ summary(lm.brms)
 #> 
 #> Regression Coefficients:
 #>           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept     0.06      0.06    -0.05     0.17 1.00     4366     3028
-#> x             1.10      0.06     0.99     1.21 1.00     4188     3147
+#> Intercept     0.06      0.06    -0.06     0.18 1.00     3809     2666
+#> x             1.10      0.05     0.99     1.21 1.00     4240     3283
 #> 
 #> Further Distributional Parameters:
 #>       Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> sigma     0.57      0.04     0.49     0.65 1.00     4090     3050
+#> sigma     0.57      0.04     0.50     0.66 1.00     3461     2677
 #> 
 #> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
@@ -136,7 +136,8 @@ ggplot(lines_df, aes(x = x, y = y, group = line)) +
 <p class="caption">(\#fig:fig-prior-regression-vague)Simulation of regression lines drawn from the prior distributions. Each line corresponds to a draw of the parameters: intercept and slope ~ N(0, 100).</p>
 </div>
 
-In Figure \@ref(fig:fig-prior-regression-vague), we see that we obtain aberrant values for the $y_i$, with coypus weighing more than 400 kilograms, and (very) negative values for the mass. We have just done a “prior predictive check”, as in Chapter \@ref(prior). In Figure \@ref(fig:fig-prior-regression), we do the same thing with our weakly informative prior $N(0, 1.5)$:
+In Figure \@ref(fig:fig-prior-regression-vague), we see that we obtain aberrant values for the $y_i$, with coypus weighing more than 400 kilograms, and (very) negative values for the mass. We have just done a “prior predictive check”, as in Chapter \@ref(prior). In Figure \@ref(fig:fig-prior-regression), we do the same thing with our weakly informative prior $N(0, 1.5)$.
+
 <div class="figure" style="text-align: center">
 <img src="05-regression_files/figure-html/fig-prior-regression-1.png" alt="Simulation of regression lines drawn from the prior distributions. Each line corresponds to a draw of the parameters: intercept and slope ~ N(0, 1.5)." width="90%" />
 <p class="caption">(\#fig:fig-prior-regression)Simulation of regression lines drawn from the prior distributions. Each line corresponds to a draw of the parameters: intercept and slope ~ N(0, 1.5).</p>
@@ -158,12 +159,12 @@ By default, one often takes $\lambda = 1$. With $\lambda = 1$, the mean and the 
 </div>
 
 We can formalize this model as follows:
-\begin{align}
+\begin{align*}
 y_i &\sim \text{Normal}(\mu_i, \sigma^2) &\text{[likelihood]}\\
 \mu_i &= \beta_0 + \beta_1 \; x_i &\text{[linear relationship]}\\
 \beta_0, \beta_1 &\sim \text{Normal}(0, 1.5) &\text{[prior on parameters]} \\
-\sigma &\sim \text{Exp}(1) &\text{[prior on parameters]} \\
-\end{align}
+\sigma &\sim \text{Exp}(1) &\text{[prior on parameters]}
+\end{align*}
 
 Let us specify these priors:
 
@@ -191,7 +192,7 @@ We check that the numerical summaries obtained are close to those obtained with 
 ``` r
 summary(lm.brms)
 #>  Family: gaussian 
-#>   Links: mu = identity; sigma = identity 
+#>   Links: mu = identity 
 #> Formula: y ~ x 
 #>    Data: data (Number of observations: 100) 
 #>   Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
@@ -199,12 +200,12 @@ summary(lm.brms)
 #> 
 #> Regression Coefficients:
 #>           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept     0.06      0.06    -0.05     0.18 1.00     3562     2765
-#> x             1.10      0.06     0.99     1.21 1.00     3870     2731
+#> Intercept     0.06      0.06    -0.05     0.17 1.00     3960     2754
+#> x             1.10      0.06     0.99     1.21 1.00     3884     3062
 #> 
 #> Further Distributional Parameters:
 #>       Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> sigma     0.57      0.04     0.49     0.66 1.00     3540     2633
+#> sigma     0.57      0.04     0.49     0.66 1.00     3740     2528
 #> 
 #> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
@@ -285,7 +286,7 @@ MCMCtrace(object = lm.nimble,
           n.eff = TRUE)
 ```
 
-<img src="05-regression_files/figure-html/unnamed-chunk-19-1.png" width="90%" style="display: block; margin: auto;" />
+<img src="05-regression_files/figure-html/unnamed-chunk-19-1.png" alt="" width="90%" style="display: block; margin: auto;" />
 
 Everything looks good. Mixing is correct, and the convergence diagnostics are in the green. 
 
@@ -539,7 +540,7 @@ T_obs <- mean(lm.brms$data$y)
 # compute Bayesian p-value
 bayes_pval <- mean(T_sim >= T_obs)
 bayes_pval
-#> [1] 0.49075
+#> [1] 0.48675
 ```
 
 ## Model comparison
@@ -552,7 +553,7 @@ One strategy is to build a single model that includes the variables deemed relev
 
 To evaluate a model’s predictive ability, one can rely on data already used for fitting (internal prediction) or, more reliably, on new data (external prediction). The latter approach, however, requires splitting the data into a training set and a test set. If that is not possible, it is still possible to estimate predictive performance on the training data themselves using tools such as WAIC or LOO-CV.
 
-WAIC (Watanabe–Akaike Information Criterion) and LOO-CV (Leave-One-Out cross-validation) allow models to be compared by estimating their ability to predict new data. They combine the fit to the observed data with a penalization for model complexity. A lower WAIC or LOO-CV value indicates a better model. WAIC is based on a theoretical approximation, whereas LOO-CV relies on cross-validation. LOO-CV is generally more accurate, especially for complex models or limited sample sizes, but it is also more computationally costly. In practice, when models are well specified and the sample is large, WAIC and LOO-CV often give very similar results for a given model.
+WAIC (Watanabe-Akaike Information Criterion) and LOO-CV (Leave-One-Out cross-validation) allow models to be compared by estimating their ability to predict new data. They combine the fit to the observed data with a penalization for model complexity. A lower WAIC or LOO-CV value indicates a better model. WAIC is based on a theoretical approximation, whereas LOO-CV relies on cross-validation. LOO-CV is generally more accurate, especially for complex models or limited sample sizes, but it is also more computationally costly. In practice, when models are well specified and the sample is large, WAIC and LOO-CV often give very similar results for a given model.
 
 Let us return to the linear regression example. We would like to test the hypothesis that the variable $x$ does explain an important part of the variation in $y$. This amounts to comparing models with and without this variable.
 
@@ -586,10 +587,10 @@ waic0 <- waic(fit0)
 # Compare
 waic1$estimates['waic',]
 #>  Estimate        SE 
-#> 172.50456  13.13435
+#> 172.29946  13.16046
 waic0$estimates['waic',]
 #>  Estimate        SE 
-#> 333.97491  17.23233
+#> 333.97861  17.15701
 ```
 
 Phew, that is indeed the case. The function `loo()` can be used to compute the LOO-CV (an approximation, in fact):
@@ -601,9 +602,9 @@ loo0 <- loo(fit0)
 
 # Compare
 loo_compare(loo0, loo1)
-#>      elpd_diff se_diff
-#> fit1   0.0       0.0  
-#> fit0 -80.7       9.1
+#>  model elpd_diff se_diff p_worse diag_diff diag_elpd
+#>   fit1       0.0     0.0      NA                    
+#>   fit0     -80.8     9.1    1.00
 ```
 
 In this `R` output, `elpd_diff` gives the difference in LOO-CV between each model and the one with the largest value. Thus, the best model is on the first line with an elpd_diff equal to zero; here, it is the model with the covariate. We therefore reach the same conclusion as with WAIC.
@@ -693,6 +694,6 @@ We reach the same conclusion as with `brms`. Note that `NIMBLE` does not directl
 
 + Simulating data from a model is an excellent way to understand how it works and to test your code.
 
-+ Weakly informative prior distributions (such as $N(0, 1.5)$ for the coefficients or $\text{Exp}(1)$ for $\sigma$) help constrain realistic values while still allowing the model the freedom to learn from the data.
++ Weakly informative prior distributions (such as $N(0, 1.5)$ for the regression coefficients or $\text{Exp}(1)$ for $\sigma$) help constrain realistic values while still allowing the model the freedom to learn from the data.
 
-+ Model validation and comparison can be performed using posterior predictive checks and criteria such as WAIC. These tools make it possible to evaluate model quality with respect to the data and to arbitrate between competing models.
++ Model validation and comparison can be performed using posterior predictive checks and criteria such as WAIC. These tools make it possible to evaluate model quality with respect to the data and to choose between competing models.

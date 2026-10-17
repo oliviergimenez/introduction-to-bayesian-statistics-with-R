@@ -7,7 +7,7 @@
 <title>Conclusions | Introduction to Bayesian Statistics with R</title>
 <meta name="author" content="Olivier Gimenez">
 <meta name="description" content="What we covered I hope that with this book I have (at least a little) demystified Bayesian statistics and MCMC methods. I also hope to have given you the tools to understand the difference between...">
-<meta name="generator" content="bookdown 0.43 with bs4_book()">
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
 <meta property="og:title" content="Conclusions | Introduction to Bayesian Statistics with R">
 <meta property="og:type" content="book">
 <meta property="og:url" content="https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/conclusions.html">
@@ -18,7 +18,7 @@
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Roboto-0.4.10/font.css" rel="stylesheet">
-<script src="libs/bs3compat-0.9.0/transition.js"></script><script src="libs/bs3compat-0.9.0/tabs.js"></script><script src="libs/bs3compat-0.9.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
 <script src="libs/bs4_book-1.0.0/bs4_book.js"></script><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-MTKSQWQE5K"></script><script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -34,7 +34,6 @@
     div.csl-bib-body { }
     div.csl-entry {
       clear: both;
-          margin-bottom: 0em;
         }
     .hanging div.csl-entry {
       margin-left:2em;
@@ -91,7 +90,7 @@
         </div>
       </nav>
 </div>
-  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="conclusions" class="section level1 unnumbered">
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="conclusions" class="section level1 unnumbered unlisted">
 <h1>Conclusions<a class="anchor" aria-label="anchor" href="#conclusions"><i class="fas fa-link"></i></a>
 </h1>
 <div id="what-we-covered" class="section level2 unnumbered">
@@ -115,7 +114,7 @@
 <p>On that note, remember to run simulations. Simulating data from your model often helps you understand it better, as in Chapters <a href="lms.html#lms">5</a> and <a href="glms.html#glms">6</a>. It is an excellent way to test your assumptions and diagnose potential issues.</p>
 <p>Choose the <code>R</code> environment you are comfortable with; I illustrated <code>brms</code> and <code>NIMBLE</code> (Chapter <a href="mcmc.html#mcmc">2</a>), but other solutions exist.</p>
 <p>When fitting the model, start simple. A model with all parameters constant is a good baseline. This ensures that the data are read and formatted correctly, that there are no outliers (an extra zero, a misplaced comma), and that the priors do not generate unexpected behavior (see Chapter <a href="prior.html#prior">4</a>). This approach is particularly important in Bayesian statistics to ensure good performance and convergence of the MCMC algorithm (Chapter <a href="mcmc.html#mcmc">2</a>), while also giving you an idea of the time required to run the analysis. Once everything looks good, gradually add complexity, random effects for example (Chapter <a href="glms.html#glms">6</a>), until you reach the model structure that seems most appropriate to answer your question. This likely implies several iterations of fitting, comparing, and validating your models (Chapters <a href="lms.html#lms">5</a> and <a href="glms.html#glms">6</a>).</p>
-<p>For further practical guidance, I recommend reading the papers “Ten quick tips to get you started with Bayesian statistics” <span class="citation">(<a href="r%C3%A9f%C3%A9rences.html#ref-gimenez2025">Gimenez et al. 2025</a>)</span> and “Bayesian workflow” <span class="citation">(<a href="r%C3%A9f%C3%A9rences.html#ref-gelman2020bayesian">Andrew Gelman et al. 2026</a>)</span>.</p>
+<p>For further practical guidance, I recommend reading the papers “Ten quick tips to get you started with Bayesian statistics” <span class="citation">(<a href="r%C3%A9f%C3%A9rences.html#ref-gimenez2025">Gimenez et al. 2025</a>)</span> and “Bayesian workflow” <span class="citation">(<a href="r%C3%A9f%C3%A9rences.html#ref-gelman2020bayesian">Gelman et al. 2026</a>)</span>.</p>
 </div>
 <div id="to-conclude" class="section level2 unnumbered">
 <h2>To conclude<a class="anchor" aria-label="anchor" href="#to-conclude"><i class="fas fa-link"></i></a>
@@ -153,7 +152,7 @@
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>Introduction to Bayesian Statistics with R</strong>: using NIMBLE and brms" was written by Olivier Gimenez. It was last built on 2026-08-05.</p>
+    <p>"<strong>Introduction to Bayesian Statistics with R</strong>: using NIMBLE and brms" was written by Olivier Gimenez. It was last built on 2026-10-17.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

@@ -70,7 +70,7 @@ software
 introduction-3
 nimble
 brms
-summary
+in-summary-2
 prior
 introduction-4
 roleprior
@@ -79,7 +79,7 @@ informativeprior
 meta-analysis
 moment-matching-method
 surprise
-summary-1
+in-summary-3
 lms
 introduction-5
 linear-regression
@@ -91,7 +91,7 @@ fitting-with-nimble
 maximum-likelihood-fitting
 model-evaluation
 model-comparison
-in-summary-2
+in-summary-4
 glms
 introduction-6
 generalized-linear-models-glms
@@ -103,4 +103,4 @@ the-glmm-approach
 fitting-the-model-with-brms
 fitting-the-model-with-nimble
 frequentist-fit-with-lme4
-summary-2
+in-summary-5

@@ -49,7 +49,7 @@ Let us go back to our running example on estimating a survival probability, but 
 
 An individual can thus be detected (1) or not (0), and we code for example 101 which means: seen the first year, missed the second, then seen again the third. In the simplest model, we assume a constant survival probability \(\theta\) and a constant detection probability \(p\). The likelihood for history 101 is therefore: $\Pr(101)=\theta\,(1-p)\,\theta\,p$. To obtain the full likelihood, we perform this calculation for each individual and assume that all share the same \(\theta\) and \(p\), and that they are independent.
 
-To take a break from coypus, let us look at the White-throated Dipper (*Cinclus cinclus*), a bird studied for more than 40 years by Gilbert Marzolin, a mathematics teacher passionate about ornithology with whom I had the chance to work. We have capture–recapture data here over 7 years (1981–1987) for more than 200 birds.
+To take a break from coypus, let us look at the White-throated Dipper (*Cinclus cinclus*), a bird studied for more than 40 years by Gilbert Marzolin, a mathematics teacher passionate about ornithology with whom I had the chance to work. We have capture–recapture data here over 7 years (1981-1987) for more than 200 birds.
 
 We will start with a non-informative prior on survival probability, say a $\text{Beta}(1,1)$. This will be our model A. As an alternative prior, we can draw on accumulated knowledge for similar species. In passerines, for instance, there is a relationship between body mass and survival probability: on average, heavier birds live longer. This allometric relationship was quantified by @mccarthy2007 via a linear regression (see Chapter \@ref(lms)), based on survival and mass data for 27 European passerine species. Using this regression for passerines in the specific case of the dipper, and knowing that the dipper weighs on average 59.8 grams, we can predict its annual survival probability. The model thus provides an estimate of 0.57 with a standard error of 0.075. These values allow us to define an informative prior, in the form of a normal distribution centered at 0.57 with variance $0.075^2$. This will be our model B.
 
@@ -76,7 +76,7 @@ This time, the informative prior makes a real difference. The width of the inter
 <p class="caption">(\#fig:comparaison-prior-survie)Comparison of posterior estimates of dipper survival according to the type of prior and study duration. Each point represents the posterior mean, with its 95% credible interval. The grey line indicates the survival value from the meta-analysis for passerines (0.57).</p>
 </div>
 
-This example shows that information from the literature (here an allometric mass–survival relationship obtained via a meta-analysis) can be used to build a relevant informative prior, capable of substantially improving the precision of estimates, especially when data are limited. This approach offers a low-cost alternative to lengthening field protocols, provided of course that the (relatively simple) question remains the estimation of a single survival.
+This example shows that information from the literature (here an allometric mass-survival relationship obtained via a meta-analysis) can be used to build a relevant informative prior, capable of substantially improving the precision of estimates, especially when data are limited. This approach offers a low-cost alternative to lengthening field protocols, provided of course that the (relatively simple) question remains the estimation of a single survival.
 
 
 
@@ -113,14 +113,14 @@ ech_prior <- rbeta(n = 10000, shape1 = 24.3, shape2 = 18.3)
 # empirical mean of the draws 
 # (should be close to 0.57)
 mean(ech_prior)
-#> [1] 0.5706608
+#> [1] 0.5706556
 # empirical standard deviation of the draws 
 # (should be close to 0.075)
 sd(ech_prior)
-#> [1] 0.07393642
+#> [1] 0.07523938
 ```
 
-We can therefore adopt a prior \(\text{Beta}(a=24.3,\,b=18.3)\) to incorporate the mean information and its variability obtained from the allometric survival–mass relationship.
+We can therefore adopt a prior \(\text{Beta}(a=24.3,\,b=18.3)\) to incorporate the mean information and its variability obtained from the allometric survival-mass relationship.
 
 The moment-matching method does not apply only to probabilities. It can also be used to construct a prior for a real-valued parameter, for example the effect of coypu body mass on survival (see Chapter \@ref(lms)). Suppose an expert says: “I am 80% sure that parameter $\theta$ lies between –0.15 and 0.25.” This sentence defines an 80% credible interval: $\Pr(\theta \in [-0.15,0.25]) = 0.80$. We seek a normal prior $\theta \sim N(\mu,\sigma^2)$ that reflects exactly this information.
 
@@ -205,7 +205,7 @@ Here the induced distribution on $\theta$ is uniform, covering mainly the range 
 
 There are also invariant priors, that is, priors whose shape accounts for the scale of the parameter. Jeffreys' prior is an example: it maximizes the information brought by the data, while remaining invariant under reparameterization. For example, for a probability $\theta$, Jeffreys' prior is $\text{Beta}(0.5, 0.5)$. This prior is less flat than a uniform $\text{Beta}(1, 1)$. It is often used when one wants an objective approach, without introducing subjective information. In practice, however, Jeffreys' prior is difficult to compute, and we will prefer the simulation-based approach to ensure that transformed parameters have reasonable priors.
 
-## Summary
+## In summary
 
 + The richer the data are, the less the prior influences the posterior estimate.
 
@@ -215,9 +215,38 @@ There are also invariant priors, that is, priors whose shape accounts for the sc
 
 + When should you use which type of prior?
 
-| Type of prior            | Recommended use                                                                 | Advantages                                                              | Precautions                                                              |
-|--------------------------|----------------------------------------------------------------------------------|-------------------------------------------------------------------------|--------------------------------------------------------------------------|
-| Informative              | When one has solid information (expertise, meta-analysis, etc.)                 | Incorporates available knowledge, useful with little data               | Risk of bias if poorly calibrated                                        |
-| Weakly informative       | By default if one wants to guide inference without constraining it              | Protects against implausible values, improves numerical stability       | Must be adapted to the scale of the parameter                            |
-| Non-informative          | Exploratory cases, or to let the data speak                                     | Does not a priori favor any particular value                            | Can be misleading on transformed scales (logit, log)                     |
-| Reference / Jeffreys     | When one seeks an invariant approach (a $\text{Beta}(0.5,0.5)$ in the running example) | Invariant under changes of parameterization                             | Sometimes difficult to compute or to interpret                           |
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{0.15\textwidth} p{0.30\textwidth} p{0.25\textwidth} p{0.23\textwidth}}
+\toprule
+\textbf{Type of prior} &
+\textbf{Recommended use} &
+\textbf{Advantages} &
+\textbf{Precautions} \\
+\midrule
+
+Informative &
+When one has solid information (expertise, meta-analysis, etc.). &
+Incorporates available knowledge, useful with little data. &
+Risk of bias if poorly calibrated. \\[0.8em]
+
+Weakly informative &
+By default if one wants to guide inference without constraining it. &
+Protects against implausible values, improves numerical stability. &
+Must be adapted to the scale of the parameter. \\[0.8em]
+
+Non-informative &
+Exploratory cases, or to let the data speak. &
+Does not a priori favor any particular value. &
+Can be misleading on transformed scales (logit, log). \\[0.8em]
+
+Reference / Jeffreys &
+When one seeks an invariant approach (a $\mathrm{Beta}(0.5,0.5)$ in the running example). &
+Invariant under changes of parameterization. &
+Sometimes difficult to compute or to interpret. \\
+\bottomrule
+\end{tabular}
+\end{table}
+

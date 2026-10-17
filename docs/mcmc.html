@@ -7,7 +7,7 @@
 <title>Chapter 2 MCMC methods | Introduction to Bayesian Statistics with R</title>
 <meta name="author" content="Olivier Gimenez">
 <meta name="description" content="2.1 Introduction I hope I did not lose you (too much) in the previous chapter with all those equations. In this new chapter, we go behind the scenes of Bayesian statistics by introducing Markov...">
-<meta name="generator" content="bookdown 0.43 with bs4_book()">
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
 <meta property="og:title" content="Chapter 2 MCMC methods | Introduction to Bayesian Statistics with R">
 <meta property="og:type" content="book">
 <meta property="og:url" content="https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/mcmc.html">
@@ -18,7 +18,7 @@
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Roboto-0.4.10/font.css" rel="stylesheet">
-<script src="libs/bs3compat-0.9.0/transition.js"></script><script src="libs/bs3compat-0.9.0/tabs.js"></script><script src="libs/bs3compat-0.9.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
 <script src="libs/bs4_book-1.0.0/bs4_book.js"></script><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-MTKSQWQE5K"></script><script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -34,7 +34,6 @@
     div.csl-bib-body { }
     div.csl-entry {
       clear: both;
-          margin-bottom: 0em;
         }
     .hanging div.csl-entry {
       margin-left:2em;
@@ -117,7 +116,7 @@ So we will have to compute this integral. Let us start by writing an <code>R</co
 <p>We can now write the function that computes the denominator. To do so, we will use <code>R</code>’s <code><a href="https://rdrr.io/r/stats/integrate.html">integrate()</a></code> function, which computes the integral of a one-variable function. The <code><a href="https://rdrr.io/r/stats/integrate.html">integrate()</a></code> function uses quadrature techniques to approximate the area under the curve defined by the function to integrate, by breaking it into small pieces and summing them.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">den</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/integrate.html">integrate</a></span><span class="op">(</span><span class="va">num</span>, <span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span><span class="op">$</span><span class="va">value</span></span></code></pre></div>
-<p>We then obtain a numerical approximation of the posterior distribution of winter survival, as in Figure <a href="mcmc.html#fig:posterior-numerique-plot">2.1</a>:</p>
+<p>We then obtain a numerical approximation of the posterior distribution of winter survival, as in Figure <a href="mcmc.html#fig:posterior-numerique-plot">2.1</a>.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Create a grid of values for survival (between 0 and 1)</span></span>
 <span><span class="va">grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0.01</span><span class="op">)</span></span>
@@ -175,7 +174,7 @@ where <span class="math inline">\(X\)</span> is <span class="math inline">\(\the
 <span><span class="va">sample_from_posterior</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Beta.html">rbeta</a></span><span class="op">(</span><span class="fl">1000</span>, <span class="fl">20</span>, <span class="fl">39</span><span class="op">)</span></span>
 <span><span class="co"># compute the mean by Monte Carlo integration</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">sample_from_posterior</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.3405089</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.3417336</span></span></code></pre></div>
 <p>We can verify that the resulting mean is close to the theoretical expectation of a beta distribution:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fl">20</span><span class="op">/</span><span class="op">(</span><span class="fl">20</span><span class="op">+</span><span class="fl">39</span><span class="op">)</span> <span class="co"># expectation of the Beta(20,39) distribution</span></span>
@@ -184,7 +183,7 @@ where <span class="math inline">\(X\)</span> is <span class="math inline">\(\the
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">sample_from_posterior</span>, probs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2.5</span><span class="op">/</span><span class="fl">100</span>, <span class="fl">97.5</span><span class="op">/</span><span class="fl">100</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;      2.5%     97.5% </span></span>
-<span><span class="co">#&gt; 0.2270862 0.4702974</span></span></code></pre></div>
+<span><span class="co">#&gt; 0.2315222 0.4699047</span></span></code></pre></div>
 <p>By the way, there is a difference between a credible interval in Bayesian statistics and a confidence interval in frequentist statistics. A 95% confidence interval means that if we repeated the experiment a very large number of times (tag coypus with GPS and record the number of winter survivors), about 95% of the intervals constructed in this way would contain the true parameter value <span class="math inline">\(\theta\)</span>. But we cannot say that the probability that the parameter lies within a given interval is 95%. A 95% credible interval, in contrast, means that there is a 95% probability that the parameter lies within that interval. The interpretation of a credible interval is a bit more intuitive than that of a confidence interval.</p>
 <p>Now, what is a Markov chain? A Markov chain is a random sequence of numbers in which each number depends only on the previous one. One example is the weather in my city, Montpellier, in the south of France, where a sunny day is very likely to be followed by another sunny day, say with probability 0.8, and a rainy day is rarely followed by another rainy day, say with probability 0.1. The dynamics of this Markov chain are captured by the transition matrix:</p>
 <p><span class="math display">\[
@@ -238,7 +237,7 @@ where <span class="math inline">\(X\)</span> is <span class="math inline">\(\the
 <li><p>To decide the next step, propose moving away from the current parameter value—this is the candidate value. We add to the current value a draw from a normal distribution with some variance—this is the proposal distribution. The Metropolis algorithm is a special case of Metropolis–Hastings with symmetric proposals.</p></li>
 <li><p>Compute the ratio of posterior densities between the candidate position and the current position:
 <span class="math inline">\(R = \displaystyle \frac{\Pr(\text{candidate value}|\text{data})}{\Pr(\text{current value}|\text{data})}\)</span>.
-To compute numerator and denominator, we simply apply Bayes’ theorem, and this is where the magic of MCMC happens: because <span class="math inline">\(\Pr(\text{data})\)</span> appears in both numerator and denominator, it cancels, and we no longer need to compute it. We have replaced the computation of an integral by simulations.</p></li>
+To compute the numerator and denominator, we simply apply the Bayes’ theorem, and this is where the magic of MCMC happens: because <span class="math inline">\(\Pr(\text{data})\)</span> appears in both numerator and denominator, it cancels, and we no longer need to compute it. We have replaced the computation of an integral by simulations.</p></li>
 <li><p>If the posterior density at the candidate position is larger than at the current position, i.e. if the candidate value is more plausible, we accept it immediately. Otherwise, we accept it with probability <span class="math inline">\(R\)</span>, and reject it with probability <span class="math inline">\(1 - R\)</span>. For example, if the candidate value is ten times less plausible, we accept it with probability 0.1. We use a uniform random number between 0 and 1 (call it <span class="math inline">\(X\)</span>): if <span class="math inline">\(X &lt; R\)</span>, we accept the candidate value; otherwise, we stay at the current value. In practice, we aim for an acceptance rate between 0.2 and 0.4, which can be adjusted by calibrating the proposal variance; this helps explore the whole parameter space.</p></li>
 <li><p>Repeat steps 2 to 4 a certain number of times—these are the iterations.</p></li>
 </ol>
@@ -287,7 +286,7 @@ To compute numerator and denominator, we simply apply Bayes’ theorem, and this
 <span>  <span class="va">R</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">logR</span><span class="op">)</span> </span>
 <span></span>
 <span>  <span class="co"># Step 4: accept or reject the proposal</span></span>
-<span>  <span class="co"># random draw between 0 and 1: the acceptance "roulette"</span></span>
+<span>  <span class="co"># random draw between 0 and 1</span></span>
 <span>  <span class="va">X</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span> </span>
 <span>  <span class="co"># if the proposal is more plausible (or not too much worse)</span></span>
 <span>  <span class="kw">if</span> <span class="op">(</span><span class="va">X</span> <span class="op">&lt;</span> <span class="va">R</span><span class="op">)</span><span class="op">{</span> </span>
@@ -309,7 +308,7 @@ To compute numerator and denominator, we simply apply Bayes’ theorem, and this
 <span><span class="co">#&gt; [1] 0.5000000 0.5000000 0.3021903 0.3021903 0.1853669 0.1853669</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">tail</a></span><span class="op">(</span><span class="va">theta.post</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.4076667 0.4076667 0.4076667 0.4076667 0.2914464 0.2914464</span></span></code></pre></div>
-<p>We can now visualize the chain’s evolution with a trace plot, i.e. a curve showing the simulated values of <code>theta</code> across iterations (Figure <a href="mcmc.html#fig:traceplot">2.3</a>):</p>
+<p>We can now visualize the chain’s evolution with a trace plot, i.e. a curve showing the simulated values of <code>theta</code> across iterations (Figure <a href="mcmc.html#fig:traceplot">2.3</a>).</p>
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:traceplot"></span>
 <img src="02-mcmcmethods_files/figure-html/traceplot-1.png" alt="Trace plot of simulated values of the survival probability across iterations." width="90%"><p class="caption">
@@ -353,18 +352,18 @@ Figure 2.3: Trace plot of simulated values of the survival probability across it
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">theta.post2</span> <span class="op">&lt;-</span> <span class="fu">metropolis</span><span class="op">(</span>steps <span class="op">=</span> <span class="fl">100</span>, inits <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span> <span class="co"># start at 0.2</span></span></code></pre></div>
 <p>Note that we often talk about “running multiple MCMC chains” to diagnose convergence. In practice, these are independent realizations of the same Markov chain—like flipping the same coin multiple times, except with a more complicated distribution than Bernoulli.</p>
-<p>We then plot both chains together, as in Figure <a href="mcmc.html#fig:traceplot2">2.4</a>:</p>
+<p>We then plot both chains together, as in Figure <a href="mcmc.html#fig:traceplot2">2.4</a>.</p>
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:traceplot2"></span>
 <img src="02-mcmcmethods_files/figure-html/traceplot2-1.png" alt="Trace plot of simulated values of the survival probability across iterations. Two chains were run with different initial values, 0.5 in blue and 0.2 in yellow." width="90%"><p class="caption">
 Figure 2.4: Trace plot of simulated values of the survival probability across iterations. Two chains were run with different initial values, 0.5 in blue and 0.2 in yellow.
 </p>
 </div>
-<p>Note that we do not obtain exactly the same results because the algorithm is stochastic. We observe the parallel evolution of two chains started from different initial values. If the two chains quickly meet and then oscillate around the same values, this indicates good convergence toward the desired stationary distribution. This is a key step in MCMC convergence diagnostics, which we will cover later in this chapter. To observe convergence over a longer period, we run a chain with 1,000 iterations. This gives a smoother trace plot showing chain stability, as in Figure <a href="mcmc.html#fig:traceplot3">2.5</a>:</p>
+<p>Note that we do not obtain exactly the same results because the algorithm is stochastic. We observe the parallel evolution of two chains started from different initial values. If the two chains quickly meet and then oscillate around the same values, this indicates good convergence toward the desired stationary distribution. This is a key step in MCMC convergence diagnostics, which we will cover later in this chapter. To observe convergence over a longer period, we run a chain with 1,000 iterations. This gives a smoother trace plot showing chain stability, as in Figure <a href="mcmc.html#fig:traceplot3">2.5</a>.</p>
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:traceplot3"></span>
-<img src="02-mcmcmethods_files/figure-html/traceplot3-1.png" alt="Trace plot of simulated values of the survival probability \\(\\theta\\) across 1000 iterations." width="90%"><p class="caption">
-Figure 2.5: Trace plot of simulated values of the survival probability \(\theta\) across 1000 iterations.
+<img src="02-mcmcmethods_files/figure-html/traceplot3-1.png" alt="Trace plot of simulated values of the survival probability across 1000 iterations." width="90%"><p class="caption">
+Figure 2.5: Trace plot of simulated values of the survival probability across 1000 iterations.
 </p>
 </div>
 <!-- Same thing with three chains and animation! You can find the code to reproduce this figure at <https://gist.github.com/oliviergimenez/5ee33af9c8d947b72a39ed1764040bf3>. -->
@@ -383,7 +382,7 @@ Figure 2.5: Trace plot of simulated values of the survival probability \(\theta\
 <span class="header-section-number">2.4.1</span> Burn-in<a class="anchor" aria-label="anchor" href="#burn-in"><i class="fas fa-link"></i></a>
 </h3>
 <p>In practice, we discard the first values of the Markov chain and use only values simulated after convergence. The initial observations that we discard are generally called the burn-in (or warm-up) period.</p>
-<p>The simplest way to determine the length of the burn-in period is to inspect trace plots. Let us return to our example and look at Figure <a href="mcmc.html#fig:burnin">2.6</a>, a trace plot for a chain starting at 0.99:</p>
+<p>The simplest way to determine the length of the burn-in period is to inspect trace plots. Let us return to our example and look at Figure <a href="mcmc.html#fig:burnin">2.6</a>, a trace plot for a chain starting at 0.99.</p>
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:burnin"></span>
 <img src="02-mcmcmethods_files/figure-html/burnin-1.png" alt="Trace plot for a chain starting at 0.99. The shaded area illustrates a possible burn-in period." width="90%"><p class="caption">
@@ -391,7 +390,7 @@ Figure 2.6: Trace plot for a chain starting at 0.99. The shaded area illustrates
 </p>
 </div>
 <p>The chain starts at 0.99 and stabilizes quickly, with values oscillating around 0.3 from about iteration 100 onward. We can choose the shaded area as a burn-in period and discard the first 100 values. To be safe, one could use 250 or even 500 iterations as burn-in, provided it does not cost too much computation time, of course.</p>
-<p>Inspecting a trace plot from a single chain is useful, but we generally run multiple chains with different initial values to check that they all reach the same stationary distribution. This approach is formalized by the Brooks–Gelman–Rubin statistic (BGR), denoted <span class="math inline">\(\hat{R}\)</span>, which measures the ratio between total variability (between chains plus within each chain) and within-chain variability. It is close in spirit to an <span class="math inline">\(F\)</span> test in an analysis of variance (here, a one-factor ANOVA where the factor levels are the chains). A value below 1.1 indicates likely convergence.</p>
+<p>Inspecting a trace plot from a single chain is useful, but we generally run multiple chains with different initial values to check that they all reach the same stationary distribution. This approach is formalized by the Brooks-Gelman-Rubin statistic (BGR), denoted <span class="math inline">\(\hat{R}\)</span>, which measures the ratio between total variability (between chains plus within each chain) and within-chain variability. It is close in spirit to an <span class="math inline">\(F\)</span> test in an analysis of variance (here, a one-factor ANOVA where the factor levels are the chains). A value below 1.1 indicates likely convergence.</p>
 <p>Let us return to our example: we run two Markov chains with initial values 0.2 and 0.8, varying the number of iterations from 100 to 1000 in steps of 50, and we compute the BGR statistic using half the iterations as burn-in (Figure <a href="mcmc.html#fig:bgr">2.7</a>).</p>
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:bgr"></span>
@@ -415,7 +414,7 @@ Figure 2.8: Trace plots for different values of the proposal standard deviation 
 </p>
 </div>
 <p>The very small and very large moves visible in the left and right panels lead to strong correlation between successive observations of the Markov chain, whereas a standard deviation equal to 1 (center) allows efficient exploration of the parameter space. This movement through parameter space is called mixing. Mixing is considered poor when the chain makes jumps that are too small or too large, and good otherwise.</p>
-<p>In addition to trace plots, autocorrelation function (ACF) plots provide a convenient way to visualize the strength of autocorrelation in a given sample. ACF plots show the correlation between successively sampled values separated by an increasing number of iterations, called the lag. In Figure <a href="mcmc.html#fig:acf">2.9</a>, we obtain ACF plots for different proposal standard deviations using <code><a href="https://pkg.robjhyndman.com/forecast/reference/autoplot.acf.html">forecast::ggAcf()</a></code>:</p>
+<p>In addition to trace plots, autocorrelation function (ACF) plots provide a convenient way to visualize the strength of autocorrelation in a given sample. ACF plots show the correlation between successively sampled values separated by an increasing number of iterations, called the lag. In Figure <a href="mcmc.html#fig:acf">2.9</a>, we obtain ACF plots for different proposal standard deviations using <code><a href="https://pkg.robjhyndman.com/forecast/reference/autoplot.acf.html">forecast::ggAcf()</a></code>.</p>
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:acf"></span>
 <img src="02-mcmcmethods_files/figure-html/acf-1.png" alt="Autocorrelation functions (ACF) for different proposal standard deviations. Low autocorrelation is a sign of good mixing. A burn-in of 300 iterations is applied." width="90%"><p class="caption">
@@ -510,7 +509,7 @@ Figure 2.9: Autocorrelation functions (ACF) for different proposal standard devi
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>Introduction to Bayesian Statistics with R</strong>: using NIMBLE and brms" was written by Olivier Gimenez. It was last built on 2026-08-05.</p>
+    <p>"<strong>Introduction to Bayesian Statistics with R</strong>: using NIMBLE and brms" was written by Olivier Gimenez. It was last built on 2026-10-17.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

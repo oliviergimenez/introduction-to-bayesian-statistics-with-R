@@ -1,7 +1,12 @@
+bookdown::pdf_book:
+  includes:
+    in_header: preamble.tex
+  keep_tex: true
+
 bookdown::bs4_book:
 #  template: "templates/bs4_book_fr.html"
   includes:
-#    in_header: assets/lang-fr.js   
+#    in_header: assets/lang-fr.js
     in_header: header.html
   css: style.css
   theme:

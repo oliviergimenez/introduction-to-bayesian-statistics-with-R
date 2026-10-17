@@ -101,7 +101,7 @@ Alternatively, you can write an `R` function that generates random initial value
 inits <- function() list(theta = runif(1,0,1))
 inits()
 #> $theta
-#> [1] 0.3109711
+#> [1] 0.1388004
 ```
 
 I prefer using functions because the code is more compact and automatically adapts to the number of chains. If you use a function to generate initial values, it is always good practice to set a random seed beforehand so that you can reproduce the results:
@@ -154,15 +154,15 @@ Let’s take a look at the results, starting by examining what the `mcmc.output`
 ``` r
 str(mcmc.output)
 #> List of 3
-#>  $ chain1: num [1:1700, 1] 0.407 0.201 0.451 0.273 0.254 ...
+#>  $ chain1: num [1:1700, 1] 0.382 0.363 0.388 0.322 0.394 ...
 #>   ..- attr(*, "dimnames")=List of 2
 #>   .. ..$ : NULL
 #>   .. ..$ : chr "theta"
-#>  $ chain2: num [1:1700, 1] 0.507 0.382 0.256 0.365 0.177 ...
+#>  $ chain2: num [1:1700, 1] 0.368 0.313 0.329 0.293 0.302 ...
 #>   ..- attr(*, "dimnames")=List of 2
 #>   .. ..$ : NULL
 #>   .. ..$ : chr "theta"
-#>  $ chain3: num [1:1700, 1] 0.317 0.244 0.317 0.362 0.357 ...
+#>  $ chain3: num [1:1700, 1] 0.32 0.353 0.422 0.37 0.344 ...
 #>   ..- attr(*, "dimnames")=List of 2
 #>   .. ..$ : NULL
 #>   .. ..$ : chr "theta"
@@ -176,12 +176,12 @@ dim(mcmc.output$chain1)
 #> [1] 1700    1
 head(mcmc.output$chain1)
 #>          theta
-#> [1,] 0.4070527
-#> [2,] 0.2005720
-#> [3,] 0.4513129
-#> [4,] 0.2725412
-#> [5,] 0.2539956
-#> [6,] 0.4019970
+#> [1,] 0.3818704
+#> [2,] 0.3630239
+#> [3,] 0.3879788
+#> [4,] 0.3223448
+#> [5,] 0.3942563
+#> [6,] 0.3906090
 ```
 
 Each element of the list is a matrix. The rows correspond to the 1700 samples from the posterior distribution of $\theta$ (which corresponds to `n.iter - n.burnin` iterations). The columns represent the parameters we monitor, here `theta`.
@@ -191,7 +191,7 @@ From there, we can compute the posterior mean of $\theta$:
 
 ``` r
 mean(mcmc.output$chain1[,"theta"])
-#> [1] 0.3391349
+#> [1] 0.3406959
 ```
 
 And the 95% credible interval:
@@ -200,10 +200,10 @@ And the 95% credible interval:
 ``` r
 quantile(mcmc.output$chain1[,"theta"], probs = c(2.5, 97.5)/100)
 #>      2.5%     97.5% 
-#> 0.2308179 0.4541410
+#> 0.2264308 0.4651776
 ```
 
-Let us now visualize the posterior distribution of $\theta$ as a histogram:
+Let us now visualize the posterior distribution of $\theta$ as a histogram (\@ref(fig:posterior-theta)):
 
 
 ``` r
@@ -234,10 +234,10 @@ To obtain the most common numerical summaries, we use `MCMCsummary()`:
 ``` r
 MCMCsummary(object = mcmc.output, round = 2)
 #>       mean   sd 2.5%  50% 97.5% Rhat n.eff
-#> theta 0.34 0.06 0.22 0.34  0.46    1  4831
+#> theta 0.34 0.06 0.23 0.34  0.46    1  5245
 ```
 
-We can also draw a caterpillar plot with `MCMCplot()` to visualize posterior distributions:
+We can also draw a caterpillar plot with `MCMCplot()` to visualize posterior distributions (\@ref(fig:caterpilla-theta)):
 
 
 ``` r
@@ -251,7 +251,7 @@ MCMCplot(object = mcmc.output, params = 'theta')
 
 The point represents the posterior median, the thick bar the 50% credible interval, and the thin bar the 95% credible interval.
 
-We can plot the MCMC chain (trace plot) and the associated posterior density with `MCMCtrace()`:
+We can plot the MCMC chain (trace plot) and the associated posterior density with `MCMCtrace()` (\@ref(fig:trace-theta)):
 
 
 ``` r
@@ -266,7 +266,7 @@ MCMCtrace(object = mcmc.output,
 <p class="caption">(\#fig:trace-theta)Trace plot and posterior density of the survival probability (\(\theta\)).</p>
 </div>
 
-These plots are used to assess chain convergence and to detect potential estimation issues (see Chapter \@ref(mcmc)). We can also add the diagnostics discussed earlier:
+These plots are used to assess chain convergence and to detect potential estimation issues (see Chapter \@ref(mcmc)). We can also add the diagnostics discussed earlier (\@ref(fig:trace-theta2)):
 
 
 ``` r
@@ -306,7 +306,7 @@ We thus obtain 5100 simulated values from the posterior distribution of $\lambda
 
 ``` r
 head(lambda)
-#> [1] 1.1125791 0.6224394 1.2569220 0.7692513 0.7296935 1.0973206
+#> [1] 1.0387733 0.9868877 1.0561841 0.8832881 1.0743977 1.0637753
 ```
 
 We can then extract the usual summaries:
@@ -314,13 +314,13 @@ We can then extract the usual summaries:
 
 ``` r
 mean(lambda)
-#> [1] 0.9372371
+#> [1] 0.9357207
 quantile(lambda, probs = c(2.5, 97.5)/100)
 #>      2.5%     97.5% 
-#> 0.6691676 1.2999116
+#> 0.6710034 1.2972763
 ```
 
-Life expectancy is approximately one year. We can also visualize the posterior distribution of life expectancy:
+Life expectancy is approximately one year. We can also visualize the posterior distribution of life expectancy (\@ref(fig:hist-life-nimble)):
 
 
 ``` r
@@ -414,7 +414,7 @@ summary(bayes.brms)
 #> 
 #> Regression Coefficients:
 #>           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept    -0.70      0.28    -1.28    -0.17 1.00     1732     2305
+#> Intercept    -0.70      0.29    -1.26    -0.15 1.00     1643     2640
 #> 
 #> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
@@ -448,10 +448,10 @@ We thus obtain a direct estimate of the posterior mean of the survival probabili
 
 ``` r
 mean(theta)
-#> [1] 0.3354256
+#> [1] 0.3353537
 quantile(theta, probas = c(2.5,97.5)/100)
 #>        0%       25%       50%       75%      100% 
-#> 0.1555931 0.2932298 0.3331265 0.3770575 0.5527164
+#> 0.1447884 0.2918958 0.3331822 0.3773780 0.5705659
 ```
 
 Or more directly with the function `posterior::summarise_draws()`:
@@ -461,7 +461,7 @@ summarise_draws(theta)
 #> # A tibble: 1 × 10
 #>   variable   mean median     sd    mad    q5   q95  rhat ess_bulk ess_tail
 #>   <chr>     <dbl>  <dbl>  <dbl>  <dbl> <dbl> <dbl> <dbl>    <dbl>    <dbl>
-#> 1 Intercept 0.335  0.333 0.0617 0.0619 0.235 0.440  1.00    1732.    2305.
+#> 1 Intercept 0.335  0.333 0.0625 0.0632 0.237 0.441  1.00    1643.    2640.
 ```
 
 To visualize the posterior distribution of survival probability, we just need to use (Figure \@ref(fig:hist-surviebrms)):
@@ -485,8 +485,8 @@ plot(bayes.brms)
 ```
 
 <div class="figure" style="text-align: center">
-<img src="03-implementation_files/figure-html/trace-surviebrms-1.png" alt="Histogram of the posterior distribution and trace plot of the survival probability on the logit scale (b). In the histogram, the x-axis represents the possible values of the intercept (logit scale) and the y-axis the frequency of the simulated values. In the trace plot, the x-axis corresponds to the MCMC iteration number and the y-axis to the simulated values of the intercept (logit scale)." width="90%" />
-<p class="caption">(\#fig:trace-surviebrms)Histogram of the posterior distribution and trace plot of the survival probability on the logit scale (b). In the histogram, the x-axis represents the possible values of the intercept (logit scale) and the y-axis the frequency of the simulated values. In the trace plot, the x-axis corresponds to the MCMC iteration number and the y-axis to the simulated values of the intercept (logit scale).</p>
+<img src="03-implementation_files/figure-html/trace-surviebrms-1.png" alt="Histogram of the posterior distribution and trace plot of the survival probability on the logit scale (b). In the histogram (left), the x-axis represents the possible values of the intercept (logit scale) and the y-axis the frequency of the simulated values. In the trace plot (right), the x-axis corresponds to the MCMC iteration number and the y-axis to the simulated values of the intercept (logit scale)." width="90%" />
+<p class="caption">(\#fig:trace-surviebrms)Histogram of the posterior distribution and trace plot of the survival probability on the logit scale (b). In the histogram (left), the x-axis represents the possible values of the intercept (logit scale) and the y-axis the frequency of the simulated values. In the trace plot (right), the x-axis corresponds to the MCMC iteration number and the y-axis to the simulated values of the intercept (logit scale).</p>
 </div>
 
 This graph displays trace plots (right) as well as posterior densities (left). 
@@ -503,7 +503,7 @@ summarize_draws(lambda) # summary of draws: mean, median, intervals
 #> # A tibble: 1 × 10
 #>   variable   mean median    sd   mad    q5   q95  rhat ess_bulk ess_tail
 #>   <chr>     <dbl>  <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>    <dbl>    <dbl>
-#> 1 Intercept 0.928  0.910 0.161 0.153 0.691  1.22  1.00    1732.    2305.
+#> 1 Intercept 0.928  0.910 0.164 0.156 0.694  1.22  1.00    1643.    2640.
 ```
 
 Life expectancy is approximately one year. We can also visualize the posterior distribution of life expectancy (Figure \@ref(fig:hist-life)):
@@ -517,8 +517,8 @@ lambda %>%
 ```
 
 <div class="figure" style="text-align: center">
-<img src="03-implementation_files/figure-html/hist-life-1.png" alt="Histogram of the posterior distribution of life expectancy. The x-axis represents the different possible values of life expectancy. The vertical axis indicates the number of simulated draws (Count) for each value." width="90%" />
-<p class="caption">(\#fig:hist-life)Histogram of the posterior distribution of life expectancy. The x-axis represents the different possible values of life expectancy. The vertical axis indicates the number of simulated draws (Count) for each value.</p>
+<img src="03-implementation_files/figure-html/hist-life-1.png" alt="Histogram of the posterior distribution of life expectancy. The x-axis represents the different possible values of life expectancy. The vertical axis indicates the number of simulated draws (count) for each value." width="90%" />
+<p class="caption">(\#fig:hist-life)Histogram of the posterior distribution of life expectancy. The x-axis represents the different possible values of life expectancy. The vertical axis indicates the number of simulated draws (count) for each value.</p>
 </div>
 
 There are a whole bunch of parameters that are set by default in `brms`; it is important to be aware of them. This concerns priors in particular. In `brms`, default priors are often non-informative or weakly informative, but it is always good to examine them explicitly. The following command displays a summary of the priors used in an already fitted model:
@@ -564,14 +564,14 @@ summary(bayes.brms)
 #> 
 #> Regression Coefficients:
 #>           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept    -0.69      0.27    -1.24    -0.18 1.00     1664     2306
+#> Intercept    -0.68      0.29    -1.26    -0.13 1.00     1360     1960
 #> 
 #> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
 #> scale reduction factor on split chains (at convergence, Rhat = 1).
 ```
 
-## Summary
+## In summary
 
 - `NIMBLE` makes it possible to model both simple situations and complex models, with great flexibility.
 

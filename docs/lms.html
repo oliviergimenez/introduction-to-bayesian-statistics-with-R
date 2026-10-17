@@ -7,7 +7,7 @@
 <title>Chapter 5 Regression | Introduction to Bayesian Statistics with R</title>
 <meta name="author" content="Olivier Gimenez">
 <meta name="description" content="5.1 Introduction This chapter presents the application of Bayesian statistics to linear regression. We will use an example that allows us to go a bit further than our running example on survival....">
-<meta name="generator" content="bookdown 0.43 with bs4_book()">
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
 <meta property="og:title" content="Chapter 5 Regression | Introduction to Bayesian Statistics with R">
 <meta property="og:type" content="book">
 <meta property="og:url" content="https://oliviergimenez.github.io/introduction-to-bayesian-statistics-with-R/lms.html">
@@ -18,7 +18,7 @@
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Roboto-0.4.10/font.css" rel="stylesheet">
-<script src="libs/bs3compat-0.9.0/transition.js"></script><script src="libs/bs3compat-0.9.0/tabs.js"></script><script src="libs/bs3compat-0.9.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
 <script src="libs/bs4_book-1.0.0/bs4_book.js"></script><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-MTKSQWQE5K"></script><script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -34,7 +34,6 @@
     div.csl-bib-body { }
     div.csl-entry {
       clear: both;
-          margin-bottom: 0em;
         }
     .hanging div.csl-entry {
       margin-left:2em;
@@ -110,7 +109,7 @@
 <span class="header-section-number">5.2.1</span> The model<a class="anchor" aria-label="anchor" href="#the-model"><i class="fas fa-link"></i></a>
 </h3>
 <p>To change things a bit, I suggest using <code>NIMBLE</code> and <code>brms</code> on an example different from survival estimation. Let us focus on linear regression.</p>
-<p>Let us start by laying out the foundations of our linear model. We have <span class="math inline">\(n\)</span> measurements of a response variable <span class="math inline">\(y_i\)</span> with <span class="math inline">\(i\)</span> ranging from 1 to <span class="math inline">\(n\)</span>. Think for example of the mass (in kilograms) of our coypus in the running example. We associate each measurement with an explanatory variable <span class="math inline">\(x_i\)</span>, for example the average outdoor temperature in winter (in degrees Celsius) for our coypus. We want to study the effect of temperature on mass. The simplest assumption is a linear relationship between the two, so we use a linear regression model. The model includes an intercept <span class="math inline">\(\beta_0\)</span>, and a slope <span class="math inline">\(\beta_1\)</span> that describes the effect of <span class="math inline">\(x_i\)</span> on <span class="math inline">\(y_i\)</span>, or of temperature on coypu mass. We also need a parameter to describe residual variability represented by a variance parameter <span class="math inline">\(\sigma^2\)</span>, which captures the part of variation in the <span class="math inline">\(y_i\)</span> not explained by the <span class="math inline">\(x_i\)</span>. You have probably already encountered this model in the form: <span class="math inline">\(y_i = \beta_0 + \beta_1 x_i + \varepsilon_i\)</span> where the errors <span class="math inline">\(\varepsilon_i\)</span> are assumed independent and normally distributed with mean 0 and variance <span class="math inline">\(\sigma^2\)</span>.</p>
+<p>Let us start by laying out the foundations of our linear model. We have <span class="math inline">\(n\)</span> measurements of a response variable <span class="math inline">\(y_i\)</span> with <span class="math inline">\(i\)</span> ranging from 1 to <span class="math inline">\(n\)</span>. Think for example of the mass (in kilograms) of our coypus in the running example. We associate each measurement with an explanatory variable <span class="math inline">\(x_i\)</span>, for example the average temperature in winter (in degrees Celsius). We want to study the effect of temperature on mass. The simplest assumption is a linear relationship between the two, so we use a linear regression model. The model includes an intercept <span class="math inline">\(\beta_0\)</span>, and a slope <span class="math inline">\(\beta_1\)</span> that describes the effect of <span class="math inline">\(x_i\)</span> on <span class="math inline">\(y_i\)</span>, or of temperature on coypu mass. We also need a parameter to describe residual variability represented by a variance parameter <span class="math inline">\(\sigma^2\)</span>, which captures the part of variation in the <span class="math inline">\(y_i\)</span> not explained by the <span class="math inline">\(x_i\)</span>. You have probably already encountered this model in the form: <span class="math inline">\(y_i = \beta_0 + \beta_1 x_i + \varepsilon_i\)</span> where the errors <span class="math inline">\(\varepsilon_i\)</span> are assumed independent and normally distributed with mean 0 and variance <span class="math inline">\(\sigma^2\)</span>.</p>
 <p>The intercept <span class="math inline">\(\beta_0\)</span> gives us the mass when the temperature is 0 degrees (<span class="math inline">\(x_i = 0\)</span>). The parameter <span class="math inline">\(\beta_1\)</span> tells us the change in the response variable for a one‑unit increase (here 1 degree Celsius) in the explanatory variable (hence the term “slope” for this parameter). In general, it is (strongly) recommended to center (subtract the mean) and scale (divide by the standard deviation) the values of the explanatory variable for numerical and interpretational reasons. Numerical first, because it allows algorithms, whether frequentist or Bayesian, not to get lost in corners of the parameter space. Interpretation next, because the intercept <span class="math inline">\(\beta_0\)</span> is then interpreted as the value of the response variable for an average value of the explanatory variable.</p>
 <p>In this section, rather than analyzing “real” data, we will, from the parameters <span class="math inline">\(\beta_0\)</span>, <span class="math inline">\(\beta_1\)</span> and <span class="math inline">\(\sigma\)</span>, simulate artificial data, as if they came from a real underlying process.</p>
 </div>
@@ -122,7 +121,7 @@
 <p>Let us return to our example. To simulate data according to the linear regression model, we start by fixing our parameters: <span class="math inline">\(\beta_0 = 0.1\)</span>, <span class="math inline">\(\beta_1 = 1\)</span> and <span class="math inline">\(\sigma^2 = 0.5\)</span> :</p>
 <div class="sourceCode" id="cb69"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">beta0</span> <span class="op">&lt;-</span> <span class="fl">0.1</span> <span class="co"># true value of the intercept</span></span>
-<span><span class="va">beta1</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="co"># true value of the coefficient of x</span></span>
+<span><span class="va">beta1</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="co"># true value of the slope</span></span>
 <span><span class="va">sigma</span> <span class="op">&lt;-</span> <span class="fl">0.5</span> <span class="co"># standard deviation of the errors</span></span></code></pre></div>
 <p>Then we simulate <span class="math inline">\(n = 100\)</span> values <span class="math inline">\(x_i\)</span> of our explanatory variable from a normal distribution with mean 0 and standard deviation 1, that is <span class="math inline">\(N(0,1)\)</span> :</p>
 <div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
@@ -156,7 +155,7 @@ Figure 5.1: Simulated data (n = 100) according to the model <span class="math in
 <div class="sourceCode" id="cb73"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">lm.brms</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  Family: gaussian </span></span>
-<span><span class="co">#&gt;   Links: mu = identity; sigma = identity </span></span>
+<span><span class="co">#&gt;   Links: mu = identity </span></span>
 <span><span class="co">#&gt; Formula: y ~ x </span></span>
 <span><span class="co">#&gt;    Data: data (Number of observations: 100) </span></span>
 <span><span class="co">#&gt;   Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;</span></span>
@@ -164,12 +163,12 @@ Figure 5.1: Simulated data (n = 100) according to the model <span class="math in
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Regression Coefficients:</span></span>
 <span><span class="co">#&gt;           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS</span></span>
-<span><span class="co">#&gt; Intercept     0.06      0.06    -0.05     0.17 1.00     4366     3028</span></span>
-<span><span class="co">#&gt; x             1.10      0.06     0.99     1.21 1.00     4188     3147</span></span>
+<span><span class="co">#&gt; Intercept     0.06      0.06    -0.06     0.18 1.00     3809     2666</span></span>
+<span><span class="co">#&gt; x             1.10      0.05     0.99     1.21 1.00     4240     3283</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Further Distributional Parameters:</span></span>
 <span><span class="co">#&gt;       Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS</span></span>
-<span><span class="co">#&gt; sigma     0.57      0.04     0.49     0.65 1.00     4090     3050</span></span>
+<span><span class="co">#&gt; sigma     0.57      0.04     0.50     0.66 1.00     3461     2677</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS</span></span>
 <span><span class="co">#&gt; and Tail_ESS are effective sample size measures, and Rhat is the potential</span></span>
@@ -218,7 +217,7 @@ Figure 5.2: Histograms of the posterior distributions (left column) and traces (
 Figure 5.3: Simulation of regression lines drawn from the prior distributions. Each line corresponds to a draw of the parameters: intercept and slope ~ N(0, 100).
 </p>
 </div>
-In Figure <a href="lms.html#fig:fig-prior-regression-vague">5.3</a>, we see that we obtain aberrant values for the <span class="math inline">\(y_i\)</span>, with coypus weighing more than 400 kilograms, and (very) negative values for the mass. We have just done a “prior predictive check”, as in Chapter <a href="prior.html#prior">4</a>. In Figure <a href="lms.html#fig:fig-prior-regression">5.4</a>, we do the same thing with our weakly informative prior <span class="math inline">\(N(0, 1.5)\)</span>:
+<p>In Figure <a href="lms.html#fig:fig-prior-regression-vague">5.3</a>, we see that we obtain aberrant values for the <span class="math inline">\(y_i\)</span>, with coypus weighing more than 400 kilograms, and (very) negative values for the mass. We have just done a “prior predictive check”, as in Chapter <a href="prior.html#prior">4</a>. In Figure <a href="lms.html#fig:fig-prior-regression">5.4</a>, we do the same thing with our weakly informative prior <span class="math inline">\(N(0, 1.5)\)</span>.</p>
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:fig-prior-regression"></span>
 <img src="05-regression_files/figure-html/fig-prior-regression-1.png" alt="Simulation of regression lines drawn from the prior distributions. Each line corresponds to a draw of the parameters: intercept and slope ~ N(0, 1.5)." width="90%"><p class="caption">
@@ -237,12 +236,12 @@ Figure 5.5: Comparison between two prior distributions for the standard deviatio
 </p>
 </div>
 <p>We can formalize this model as follows:
-<span class="math display">\[\begin{align}
+<span class="math display">\[\begin{align*}
 y_i &amp;\sim \text{Normal}(\mu_i, \sigma^2) &amp;\text{[likelihood]}\\
 \mu_i &amp;= \beta_0 + \beta_1 \; x_i &amp;\text{[linear relationship]}\\
 \beta_0, \beta_1 &amp;\sim \text{Normal}(0, 1.5) &amp;\text{[prior on parameters]} \\
-\sigma &amp;\sim \text{Exp}(1) &amp;\text{[prior on parameters]} \\
-\end{align}\]</span></p>
+\sigma &amp;\sim \text{Exp}(1) &amp;\text{[prior on parameters]}
+\end{align*}\]</span></p>
 <p>Let us specify these priors:</p>
 <div class="sourceCode" id="cb76"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">myprior</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
@@ -260,7 +259,7 @@ y_i &amp;\sim \text{Normal}(\mu_i, \sigma^2) &amp;\text{[likelihood]}\\
 <div class="sourceCode" id="cb78"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">lm.brms</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  Family: gaussian </span></span>
-<span><span class="co">#&gt;   Links: mu = identity; sigma = identity </span></span>
+<span><span class="co">#&gt;   Links: mu = identity </span></span>
 <span><span class="co">#&gt; Formula: y ~ x </span></span>
 <span><span class="co">#&gt;    Data: data (Number of observations: 100) </span></span>
 <span><span class="co">#&gt;   Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;</span></span>
@@ -268,12 +267,12 @@ y_i &amp;\sim \text{Normal}(\mu_i, \sigma^2) &amp;\text{[likelihood]}\\
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Regression Coefficients:</span></span>
 <span><span class="co">#&gt;           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS</span></span>
-<span><span class="co">#&gt; Intercept     0.06      0.06    -0.05     0.18 1.00     3562     2765</span></span>
-<span><span class="co">#&gt; x             1.10      0.06     0.99     1.21 1.00     3870     2731</span></span>
+<span><span class="co">#&gt; Intercept     0.06      0.06    -0.05     0.17 1.00     3960     2754</span></span>
+<span><span class="co">#&gt; x             1.10      0.06     0.99     1.21 1.00     3884     3062</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Further Distributional Parameters:</span></span>
 <span><span class="co">#&gt;       Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS</span></span>
-<span><span class="co">#&gt; sigma     0.57      0.04     0.49     0.66 1.00     3540     2633</span></span>
+<span><span class="co">#&gt; sigma     0.57      0.04     0.49     0.66 1.00     3740     2528</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS</span></span>
 <span><span class="co">#&gt; and Tail_ESS are effective sample size measures, and Rhat is the potential</span></span>
@@ -332,7 +331,7 @@ y_i &amp;\sim \text{Normal}(\mu_i, \sigma^2) &amp;\text{[likelihood]}\\
 <span>          ind <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>          Rhat <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>          n.eff <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<div class="inline-figure"><img src="05-regression_files/figure-html/unnamed-chunk-19-1.png" width="90%" style="display: block; margin: auto;"></div>
+<div class="inline-figure"><img src="05-regression_files/figure-html/unnamed-chunk-19-1.png" alt="" width="90%" style="display: block; margin: auto;"></div>
 <p>Everything looks good. Mixing is correct, and the convergence diagnostics are in the green.</p>
 </div>
 <div id="maximum-likelihood-fitting" class="section level3" number="5.2.6">
@@ -559,7 +558,7 @@ Figure 5.10: Posterior predictive checks produced with NIMBLE. The black curve c
 <span><span class="co"># compute Bayesian p-value</span></span>
 <span><span class="va">bayes_pval</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">T_sim</span> <span class="op">&gt;=</span> <span class="va">T_obs</span><span class="op">)</span></span>
 <span><span class="va">bayes_pval</span></span>
-<span><span class="co">#&gt; [1] 0.49075</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.48675</span></span></code></pre></div>
 </div>
 <div id="model-comparison" class="section level2" number="5.4">
 <h2>
@@ -569,7 +568,7 @@ Figure 5.10: Posterior predictive checks produced with NIMBLE. The black curve c
 <p>Before comparing models, it is essential to ask what the goal of the analysis is: is it to better understand a phenomenon (an explanatory approach), or rather to make predictions (a predictive approach)?</p>
 <p>One strategy is to build a single model that includes the variables deemed relevant, then fit it, examine it, test it, and improve it progressively. This approach aims less at identifying the best model than at exploring different variants to better understand the system under study.</p>
 <p>To evaluate a model’s predictive ability, one can rely on data already used for fitting (internal prediction) or, more reliably, on new data (external prediction). The latter approach, however, requires splitting the data into a training set and a test set. If that is not possible, it is still possible to estimate predictive performance on the training data themselves using tools such as WAIC or LOO-CV.</p>
-<p>WAIC (Watanabe–Akaike Information Criterion) and LOO-CV (Leave-One-Out cross-validation) allow models to be compared by estimating their ability to predict new data. They combine the fit to the observed data with a penalization for model complexity. A lower WAIC or LOO-CV value indicates a better model. WAIC is based on a theoretical approximation, whereas LOO-CV relies on cross-validation. LOO-CV is generally more accurate, especially for complex models or limited sample sizes, but it is also more computationally costly. In practice, when models are well specified and the sample is large, WAIC and LOO-CV often give very similar results for a given model.</p>
+<p>WAIC (Watanabe-Akaike Information Criterion) and LOO-CV (Leave-One-Out cross-validation) allow models to be compared by estimating their ability to predict new data. They combine the fit to the observed data with a penalization for model complexity. A lower WAIC or LOO-CV value indicates a better model. WAIC is based on a theoretical approximation, whereas LOO-CV relies on cross-validation. LOO-CV is generally more accurate, especially for complex models or limited sample sizes, but it is also more computationally costly. In practice, when models are well specified and the sample is large, WAIC and LOO-CV often give very similar results for a given model.</p>
 <p>Let us return to the linear regression example. We would like to test the hypothesis that the variable <span class="math inline">\(x\)</span> does explain an important part of the variation in <span class="math inline">\(y\)</span>. This amounts to comparing models with and without this variable.</p>
 <p>In <code>brms</code>, we fit these two models using weakly informative priors:</p>
 <div class="sourceCode" id="cb95"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb95-1"><a href="lms.html#cb95-1" tabindex="-1"></a><span class="co"># Model with covariate</span></span>
@@ -594,10 +593,10 @@ Figure 5.10: Posterior predictive checks produced with NIMBLE. The black curve c
 <span><span class="co"># Compare</span></span>
 <span><span class="va">waic1</span><span class="op">$</span><span class="va">estimates</span><span class="op">[</span><span class="st">'waic'</span>,<span class="op">]</span></span>
 <span><span class="co">#&gt;  Estimate        SE </span></span>
-<span><span class="co">#&gt; 172.50456  13.13435</span></span>
+<span><span class="co">#&gt; 172.29946  13.16046</span></span>
 <span><span class="va">waic0</span><span class="op">$</span><span class="va">estimates</span><span class="op">[</span><span class="st">'waic'</span>,<span class="op">]</span></span>
 <span><span class="co">#&gt;  Estimate        SE </span></span>
-<span><span class="co">#&gt; 333.97491  17.23233</span></span></code></pre></div>
+<span><span class="co">#&gt; 333.97861  17.15701</span></span></code></pre></div>
 <p>Phew, that is indeed the case. The function <code><a href="https://mc-stan.org/loo/reference/loo.html">loo()</a></code> can be used to compute the LOO-CV (an approximation, in fact):</p>
 <div class="sourceCode" id="cb97"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Leave-one-out cross-validation</span></span>
@@ -606,9 +605,9 @@ Figure 5.10: Posterior predictive checks produced with NIMBLE. The black curve c
 <span></span>
 <span><span class="co"># Compare</span></span>
 <span><span class="fu"><a href="https://mc-stan.org/loo/reference/loo_compare.html">loo_compare</a></span><span class="op">(</span><span class="va">loo0</span>, <span class="va">loo1</span><span class="op">)</span></span>
-<span><span class="co">#&gt;      elpd_diff se_diff</span></span>
-<span><span class="co">#&gt; fit1   0.0       0.0  </span></span>
-<span><span class="co">#&gt; fit0 -80.7       9.1</span></span></code></pre></div>
+<span><span class="co">#&gt;  model elpd_diff se_diff p_worse diag_diff diag_elpd</span></span>
+<span><span class="co">#&gt;   fit1       0.0     0.0      NA                    </span></span>
+<span><span class="co">#&gt;   fit0     -80.8     9.1    1.00</span></span></code></pre></div>
 <p>In this <code>R</code> output, <code>elpd_diff</code> gives the difference in LOO-CV between each model and the one with the largest value. Thus, the best model is on the first line with an elpd_diff equal to zero; here, it is the model with the covariate. We therefore reach the same conclusion as with WAIC.</p>
 <p>We can also obtain WAIC values with <code>NIMBLE</code>. To do so, we simply add <code>WAIC = TRUE</code> in the call to the function <code>nimbleMCMC</code>:</p>
 <div class="sourceCode" id="cb98"><pre class="downlit sourceCode r">
@@ -686,15 +685,15 @@ Figure 5.10: Posterior predictive checks produced with NIMBLE. The black curve c
 <span><span class="co">#&gt; [1] 333.3443</span></span></code></pre></div>
 <p>We reach the same conclusion as with <code>brms</code>. Note that <code>NIMBLE</code> does not directly provide a <code><a href="https://mc-stan.org/loo/reference/loo.html">loo()</a></code> function like <code>brms</code>, even though one could estimate LOO-CV “by hand”.</p>
 </div>
-<div id="in-summary-2" class="section level2" number="5.5">
+<div id="in-summary-4" class="section level2" number="5.5">
 <h2>
-<span class="header-section-number">5.5</span> In summary<a class="anchor" aria-label="anchor" href="#in-summary-2"><i class="fas fa-link"></i></a>
+<span class="header-section-number">5.5</span> In summary<a class="anchor" aria-label="anchor" href="#in-summary-4"><i class="fas fa-link"></i></a>
 </h2>
 <ul>
 <li><p>Linear regression makes it possible to model the relationship between a continuous response variable and one or more explanatory variables, while accounting for residual variability.</p></li>
 <li><p>Simulating data from a model is an excellent way to understand how it works and to test your code.</p></li>
-<li><p>Weakly informative prior distributions (such as <span class="math inline">\(N(0, 1.5)\)</span> for the coefficients or <span class="math inline">\(\text{Exp}(1)\)</span> for <span class="math inline">\(\sigma\)</span>) help constrain realistic values while still allowing the model the freedom to learn from the data.</p></li>
-<li><p>Model validation and comparison can be performed using posterior predictive checks and criteria such as WAIC. These tools make it possible to evaluate model quality with respect to the data and to arbitrate between competing models.</p></li>
+<li><p>Weakly informative prior distributions (such as <span class="math inline">\(N(0, 1.5)\)</span> for the regression coefficients or <span class="math inline">\(\text{Exp}(1)\)</span> for <span class="math inline">\(\sigma\)</span>) help constrain realistic values while still allowing the model the freedom to learn from the data.</p></li>
+<li><p>Model validation and comparison can be performed using posterior predictive checks and criteria such as WAIC. These tools make it possible to evaluate model quality with respect to the data and to choose between competing models.</p></li>
 </ul>
 </div>
 </div>
@@ -718,7 +717,7 @@ Figure 5.10: Posterior predictive checks produced with NIMBLE. The black curve c
 </li>
 <li><a class="nav-link" href="#model-evaluation"><span class="header-section-number">5.3</span> Model evaluation</a></li>
 <li><a class="nav-link" href="#model-comparison"><span class="header-section-number">5.4</span> Model comparison</a></li>
-<li><a class="nav-link" href="#in-summary-2"><span class="header-section-number">5.5</span> In summary</a></li>
+<li><a class="nav-link" href="#in-summary-4"><span class="header-section-number">5.5</span> In summary</a></li>
 </ul>
 
       <div class="book-extra">
@@ -736,7 +735,7 @@ Figure 5.10: Posterior predictive checks produced with NIMBLE. The black curve c
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>Introduction to Bayesian Statistics with R</strong>: using NIMBLE and brms" was written by Olivier Gimenez. It was last built on 2026-08-05.</p>
+    <p>"<strong>Introduction to Bayesian Statistics with R</strong>: using NIMBLE and brms" was written by Olivier Gimenez. It was last built on 2026-10-17.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">
