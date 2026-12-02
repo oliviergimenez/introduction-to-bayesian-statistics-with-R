@@ -2,7 +2,7 @@
 title: "Introduction to Bayesian Statistics with R"
 subtitle: "using NIMBLE and brms"
 author: "Olivier Gimenez"
-date: "2026-10-17"
+date: "2026-12-02"
 knit: "bookdown::render_book"
 site: bookdown::bookdown_site
 output:
@@ -34,7 +34,12 @@ description: "Introduction to Bayesian statistics with R"
 
 Bayesian statistics can be found almost everywhere in science. For example, in epidemiology to predict the spread of viruses, in ecology to understand the extinction of plant and animal species, or in computer science to filter unwanted emails. The widespread adoption of Bayesian methods over the past decades has largely been driven by advances in computing power. But it is also due to the nature of the approach itself, which closely matches how we learn, reason, and accumulate knowledge.
 
-In this book, I offer an introduction to Bayesian statistics. You are  reading the English version of a book published in French by Quae in March 2026 at <https://www.quae.com/produit/1988/9782759242580/introduction-a-la-statistique-bayesienne>.
+In this book, I offer an introduction to Bayesian statistics. You are reading the online version of a book [published in 2027 by Chapman & Hall](https://www.routledge.com/Introduction-to-Bayesian-Statistics-with-R-Using-NIMBLE-and-brms/Gimenez/p/book/9781041556275).
+
+<img src="images/cover.png" alt="" width="100%" style="display: block; margin: auto;" />
+
+
+The French edition was published by Quae in March 2026 at <https://www.quae.com/produit/1988/9782759242580/introduction-a-la-statistique-bayesienne>.
 
 <!-- ```{r echo=FALSE, fig.align='center', out.width='100%'} -->
 <!-- knitr::include_graphics("images/cover.png") -->
@@ -130,7 +135,7 @@ I used `R` version R-4.6.1_2026-06-24 and the following packages:
 |nimble    |1.4.2   |CRAN (R 4.6.0) |
 |posterior |1.7.0   |CRAN (R 4.6.0) |
 |tidyverse |2.0.0   |CRAN (R 4.6.0) |
-|visreg    |NA      |NA             |
+|visreg    |3.0.0   |CRAN (R 4.6.1) |
 
 
 
